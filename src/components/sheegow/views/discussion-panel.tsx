@@ -318,19 +318,19 @@ export function DiscussionPanel({
           <Input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="What is your question?"
+            placeholder={t("discussion.questionPlaceholder")}
             maxLength={300}
             className="bg-background"
-            aria-label="Question title"
+            aria-label={t("discussion.questionAria")}
           />
           <Textarea
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            placeholder="Add more detail — what you tried, what you expected, where you got stuck."
+            placeholder={t("discussion.detailPlaceholder")}
             rows={4}
             maxLength={20_000}
             className="bg-background"
-            aria-label="Question body"
+            aria-label={t("discussion.bodyAria")}
           />
           {lessons.length > 0 && (
             <div className="space-y-1.5">
@@ -339,7 +339,7 @@ export function DiscussionPanel({
               </label>
               <Select value={selectedLessonId} onValueChange={setSelectedLessonId}>
                 <SelectTrigger className="bg-background">
-                  <SelectValue placeholder="No specific lesson" />
+                  <SelectValue placeholder={t("discussion.noLesson")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">{t("discussion.noSpecificLesson")}</SelectItem>
@@ -607,11 +607,11 @@ function ThreadCard({
                 <Textarea
                   value={replyDraft}
                   onChange={(e) => onReplyDraftChange(e.target.value)}
-                  placeholder="Write a helpful reply…"
+                  placeholder={t("discussion.replyPlaceholder")}
                   rows={3}
                   maxLength={5_000}
                   className="bg-background text-sm"
-                  aria-label="Reply text"
+                  aria-label={t("discussion.replyAria")}
                 />
                 <div className="flex justify-end">
                   <Button

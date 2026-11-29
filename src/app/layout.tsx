@@ -7,7 +7,12 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { DeviceProvider } from "@/lib/device";
 import { I18nProvider } from "@/lib/i18n";
-import { DEFAULT_LOCALE, LOCALE_META, type Locale } from "@/lib/i18n/translations";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_META,
+  translations,
+  type Locale,
+} from "@/lib/i18n/translations";
 import { CompareTray } from "@/components/sheegow/compare-tray";
 import {
   OG_IMAGE,
@@ -156,7 +161,7 @@ export default async function RootLayout({
         <meta name="apple-mobile-web-app-title" content="SHEEGOW" />
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="apple-touch-icon" href="/icon-app.png" />
-        <link rel="apple-touch-icon" sizes="512x512" href="/icon-app.png" />
+        <link rel="apple-touch-icon" sizes="1216x1280" href="/icon-app.png" />
         {/* Service worker registration — CSP-1: nonce is required */}
         <script
           nonce={nonce}
@@ -173,7 +178,7 @@ export default async function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
         >
-          Skip to content
+          {translations[initialLocale]["common.skipToContent"]}
         </a>
         <ThemeProvider
           attribute="class"

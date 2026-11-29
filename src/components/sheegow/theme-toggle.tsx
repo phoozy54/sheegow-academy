@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/lib/i18n";
 
 /**
  * Detect whether we're rendering on the client without triggering the
@@ -30,6 +31,7 @@ function useIsClient() {
  * idea which theme the client will resolve to).
  */
 export function ThemeToggle() {
+  const t = useT();
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useIsClient();
 
@@ -39,9 +41,9 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={t("common.toggleTheme")}
       aria-pressed={isDark}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={t("common.toggleTheme")}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="relative h-9 w-9 text-muted-foreground hover:text-foreground"
     >
@@ -62,7 +64,7 @@ export function ThemeToggle() {
         }`}
         aria-hidden="true"
       />
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{t("common.toggleTheme")}</span>
     </Button>
   );
 }

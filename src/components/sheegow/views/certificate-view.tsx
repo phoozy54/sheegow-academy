@@ -50,7 +50,7 @@ export function CertificateView() {
         <LogIn className="mx-auto mb-3 h-8 w-8 text-indigo-500" />
         <h1 className="text-xl font-bold">{t("certificate.loginToView")}</h1>
         <Button className="mt-4" onClick={() => openAuthModal("login")}>
-          Log in
+          {t("auth.logIn")}
         </Button>
       </div>
     );
@@ -84,7 +84,7 @@ export function CertificateView() {
             {t("certificate.noCertificatesDesc")}
           </p>
           <Button className="mt-4" onClick={() => router.push("/courses")}>
-            Continue learning
+            {t("certificate.continueLearning")}
           </Button>
         </Card>
       ) : (

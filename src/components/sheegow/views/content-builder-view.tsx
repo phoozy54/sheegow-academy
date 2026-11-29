@@ -325,7 +325,7 @@ function LessonRow({
           )}
           <span className="truncate text-sm font-medium">{lesson.title}</span>
           <Badge variant="outline" className="capitalize text-[10px]">{lesson.type}</Badge>
-          {lesson.isPreview && <Badge variant="secondary" className="text-[10px]">Preview</Badge>}
+          {lesson.isPreview && <Badge variant="secondary" className="text-[10px]">{t("course.preview")}</Badge>}
           {unlockAt && (
             <Badge
               variant="outline"
@@ -432,7 +432,7 @@ function CreateLessonForm({ moduleId, onCreated }: { moduleId: string; onCreated
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <Label className="text-xs">{t("contentBuilder.lessonTitle")}</Label>
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Lesson title" />
+          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("content.lessonTitlePlaceholder")} />
         </div>
         <div>
           <Label className="text-xs">{t("contentBuilder.type")}</Label>
@@ -454,7 +454,7 @@ function CreateLessonForm({ moduleId, onCreated }: { moduleId: string; onCreated
         </div>
         <div className="sm:col-span-2">
           <Label className="text-xs">{t("contentBuilder.notesContent")}</Label>
-          <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={3} placeholder="Lesson notes, summary, or reading text" />
+          <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={3} placeholder={t("content.lessonBodyPlaceholder")} />
         </div>
         <div className="sm:col-span-2">
           <Label className="text-xs">{t("contentBuilder.unlockDate")}</Label>
@@ -586,7 +586,7 @@ function CreateQuizForm({
     <details className="rounded-lg border p-4">
       <summary className="cursor-pointer text-sm font-semibold">{t("contentBuilder.createQuiz")}</summary>
       <div className="mt-3 grid gap-3">
-        <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Quiz title" />
+        <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("content.quizTitlePlaceholder")} />
         <Select value={lessonId || "none"} onValueChange={(v) => setLessonId(v === "none" ? "" : v)}>
           <SelectTrigger><SelectValue placeholder={t("contentBuilder.attachToLesson")} /></SelectTrigger>
           <SelectContent>
@@ -596,7 +596,7 @@ function CreateQuizForm({
             ))}
           </SelectContent>
         </Select>
-        <Textarea value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Question" rows={2} />
+        <Textarea value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("content.questionPlaceholder")} rows={2} />
         <div className="grid gap-2 sm:grid-cols-2">
           {options.map((opt, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -666,11 +666,11 @@ function CreateAssignmentForm({
     <details className="rounded-lg border p-4">
       <summary className="cursor-pointer text-sm font-semibold">{t("contentBuilder.createHomework")}</summary>
       <div className="mt-3 grid gap-3">
-        <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Homework title" />
+        <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("content.homeworkTitlePlaceholder")} />
         <Select value={lessonId || "none"} onValueChange={(v) => setLessonId(v === "none" ? "" : v)}>
-          <SelectTrigger><SelectValue placeholder="Attach to lesson (optional)" /></SelectTrigger>
+          <SelectTrigger><SelectValue placeholder={t("content.attachLessonPlaceholder")} /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="none">No lesson</SelectItem>
+            <SelectItem value="none">{t("course.noLesson")}</SelectItem>
             {lessons.map((l) => (
               <SelectItem key={l.id} value={l.id}>{l.title}</SelectItem>
             ))}
@@ -680,7 +680,7 @@ function CreateAssignmentForm({
           value={instructions}
           onChange={(e) => setInstructions(e.target.value)}
           rows={4}
-          placeholder="Instructions for the student..."
+          placeholder={t("content.instructionsPlaceholder")}
         />
         <Button
           size="sm"

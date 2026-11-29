@@ -225,11 +225,11 @@ export function NotesPanel({
         <Textarea
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="Take notes here as you watch the lesson — markdown shortcuts work. Tips: use # for headings, - for bullets, > for quotes."
+          placeholder={t("notes.placeholder")}
           rows={10}
           maxLength={50_000}
           className="bg-background font-mono text-sm leading-relaxed"
-          aria-label="Lesson notes"
+          aria-label={t("notes.aria")}
         />
       )}
 

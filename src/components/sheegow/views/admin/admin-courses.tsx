@@ -248,7 +248,7 @@ export function AdminCourses() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search courses by title..."
+            placeholder={t("admin.searchTitlePlaceholder")}
             className="pl-9"
           />
         </div>
@@ -288,13 +288,13 @@ export function AdminCourses() {
             <Table className="min-w-[640px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="min-w-[200px] pl-4">Course</TableHead>
-                  <TableHead className="min-w-[100px]">Level</TableHead>
-                  <TableHead className="min-w-[90px]">Price</TableHead>
-                  <TableHead className="hidden min-w-[80px] md:table-cell">Duration</TableHead>
-                  <TableHead className="hidden min-w-[140px] lg:table-cell">Teacher</TableHead>
-                  <TableHead className="hidden min-w-[90px] md:table-cell">Status</TableHead>
-                  <TableHead className="pr-4 text-right">Actions</TableHead>
+                  <TableHead className="min-w-[200px] pl-4">{t("dashboard.course")}</TableHead>
+                  <TableHead className="min-w-[100px]">{t("common.level")}</TableHead>
+                  <TableHead className="min-w-[90px]">{t("common.price")}</TableHead>
+                  <TableHead className="hidden min-w-[80px] md:table-cell">{t("common.duration")}</TableHead>
+                  <TableHead className="hidden min-w-[140px] lg:table-cell">{t("common.teacher")}</TableHead>
+                  <TableHead className="hidden min-w-[90px] md:table-cell">{t("dashboard.status")}</TableHead>
+                  <TableHead className="pr-4 text-right">{t("common.actions")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -378,7 +378,7 @@ export function AdminCourses() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon" className="h-8 w-8">
                             <MoreVertical className="h-4 w-4" />
-                            <span className="sr-only">Open course actions</span>
+                            <span className="sr-only">{t("common.actions")}</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
@@ -445,7 +445,7 @@ export function AdminCourses() {
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="title">Course Title</Label>
+              <Label htmlFor="title">{t("dashboard.course")}</Label>
               <Input
                 id="title"
                 value={form.title}
@@ -458,27 +458,27 @@ export function AdminCourses() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description">{t("admin.bundles.labelDesc")}</Label>
               <Textarea
                 id="description"
                 value={form.description}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, description: e.target.value }))
                 }
-                placeholder="What is this course about?"
+                placeholder={t("admin.courseDescPlaceholder")}
                 rows={3}
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-1.5">
-                <Label htmlFor="level">Level</Label>
+                <Label htmlFor="level">{t("common.level")}</Label>
                 <Select
                   value={form.level}
                   onValueChange={(v) => setForm((f) => ({ ...f, level: v }))}
                 >
                   <SelectTrigger id="level" className="w-full">
-                    <SelectValue placeholder="Select level" />
+                    <SelectValue placeholder={t("admin.selectLevel")} />
                   </SelectTrigger>
                   <SelectContent>
                     {LEVELS.map((l) => (
@@ -490,7 +490,7 @@ export function AdminCourses() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="duration">Duration (weeks)</Label>
+                <Label htmlFor="duration">{t("common.duration")} ({t("course.duration")})</Label>
                 <Input
                   id="duration"
                   type="number"
@@ -525,7 +525,7 @@ export function AdminCourses() {
 
               <div className="space-y-2.5">
                 <div className="space-y-1.5">
-                  <Label htmlFor="price">Price (USD)</Label>
+                  <Label htmlFor="price">{t("common.price")} (USD)</Label>
                   <div className="relative">
                     <DollarSign className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
@@ -579,7 +579,7 @@ export function AdminCourses() {
 
             <div className="grid grid-cols-1 gap-4">
               <div className="space-y-1.5">
-                <Label htmlFor="teacher">Assigned Teacher</Label>
+                <Label htmlFor="teacher">{t("common.teacher")}</Label>
                 <Select
                   value={form.teacherId}
                   onValueChange={(v) =>
@@ -587,7 +587,7 @@ export function AdminCourses() {
                   }
                 >
                   <SelectTrigger id="teacher" className="w-full">
-                    <SelectValue placeholder="Unassigned" />
+                    <SelectValue placeholder={t("admin.unassigned")} />
                   </SelectTrigger>
                   <SelectContent>
                     {teachers.length === 0 ? (
@@ -607,7 +607,7 @@ export function AdminCourses() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="image">Image URL (optional)</Label>
+              <Label htmlFor="image">{t("admin.bundles.labelImage")}</Label>
               <Input
                 id="image"
                 type="url"
@@ -620,7 +620,7 @@ export function AdminCourses() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="whatYouLearn">What You&apos;ll Learn</Label>
+              <Label htmlFor="whatYouLearn">{t("course.whatYouLearn")}</Label>
               <Textarea
                 id="whatYouLearn"
                 value={form.whatYouLearn}
@@ -712,14 +712,14 @@ export function AdminCourses() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete this course?</AlertDialogTitle>
+            <AlertDialogTitle>{t("admin.courses.deleteTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
               This action cannot be undone. The course and all related
               enrollments will be permanently removed.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={deleting}>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={deleting}

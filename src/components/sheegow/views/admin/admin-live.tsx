@@ -313,7 +313,7 @@ export function AdminLive() {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, description: e.target.value }))
                 }
-                placeholder="What will students learn in this session?"
+                placeholder={t("admin.sessionDescPlaceholder")}
                 rows={3}
               />
             </div>

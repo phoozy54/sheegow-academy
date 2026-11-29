@@ -284,7 +284,7 @@ function EnrollmentCard({
         {/* Progress */}
         <div className="mb-4 mt-auto">
           <div className="mb-1.5 flex items-center justify-between text-xs">
-            <span className="font-medium text-muted-foreground">Progress</span>
+            <span className="font-medium text-muted-foreground">{t("common.progress")}</span>
             <span className="font-bold text-foreground">
               {enrollment.progress || 0}%
             </span>

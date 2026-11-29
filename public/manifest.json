@@ -47,7 +47,7 @@
     {
       "src": "/splash.png",
       "sizes": "1024x1024",
-      "type": "image/png",
+      "type": "image/jpeg",
       "form_factor": "wide",
       "label": "SHEEGOW ACADEMY — Live English Learning Platform"
     }

@@ -204,7 +204,7 @@ export function ContactView() {
                         id="name"
                         value={form.name}
                         onChange={update("name")}
-                        placeholder="Ahmed Hassan"
+                        placeholder={t("contact.namePlaceholder")}
                         required
                       />
                     </div>
@@ -242,7 +242,7 @@ export function ContactView() {
                         id="subject"
                         value={form.subject}
                         onChange={update("subject")}
-                        placeholder="Question about a course"
+                        placeholder={t("contact.subjectPlaceholder")}
                         required
                       />
                     </div>
@@ -256,7 +256,7 @@ export function ContactView() {
                       id="message"
                       value={form.message}
                       onChange={update("message")}
-                      placeholder="Tell us how we can help..."
+                      placeholder={t("contact.messagePlaceholder")}
                       rows={5}
                       maxLength={1000}
                       required
@@ -332,7 +332,7 @@ export function ContactView() {
             <Card id="map" className="overflow-hidden p-0">
               <div className="relative aspect-[16/9] w-full bg-gradient-to-br from-indigo-100 to-amber-50">
                 <iframe
-                  title="SHEEGOW ACADEMY location — Hargeisa, Somaliland"
+                  title={t("contact.mapTitle")}
                   src="https://www.google.com/maps?q=Hargeisa,Somaliland&output=embed"
                   className="absolute inset-0 h-full w-full border-0"
                   loading="lazy"

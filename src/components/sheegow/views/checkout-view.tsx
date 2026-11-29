@@ -575,7 +575,7 @@ export function CheckoutView({ courseId }: { courseId: string }) {
                         setCouponCode(e.target.value);
                         setCouponError("");
                       }}
-                      placeholder="SHEEGOW10"
+                      placeholder={t("checkout.couponPlaceholder")}
                       className="uppercase"
                     />
                     <Button
@@ -665,7 +665,7 @@ export function CheckoutView({ courseId }: { courseId: string }) {
 
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Original</span>
+                    <span className="text-muted-foreground">{t("checkout.original")}</span>
                     <span className="font-medium">
                       {formatPrice(pricing.original)}
                     </span>

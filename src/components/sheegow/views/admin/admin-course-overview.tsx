@@ -318,9 +318,9 @@ export function AdminCourseOverview() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search course or student..."
+              placeholder={t("admin.searchCoursePlaceholder")}
               className="pl-9"
-              aria-label="Search courses or students"
+              aria-label={t("admin.searchCourseAria")}
             />
           </div>
         </div>
@@ -328,7 +328,7 @@ export function AdminCourseOverview() {
         {courses.length === 0 ? (
           <Card className="p-10 text-center">
             <BookOpen className="mx-auto mb-3 h-10 w-10 text-indigo-300" />
-            <p className="font-semibold text-foreground">No courses found</p>
+            <p className="font-semibold text-foreground">{t("common.noCoursesFound")}</p>
             <p className="mt-1 text-sm text-muted-foreground">
               {search ? "Try a different search." : "Create a course to get started."}
             </p>
@@ -637,14 +637,14 @@ function CourseOverviewCard({
               <Table className="min-w-[900px]">
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="min-w-[180px] pl-4 sm:pl-5">Student</TableHead>
-                    <TableHead className="min-w-[90px]">Status</TableHead>
-                    <TableHead className="min-w-[140px]">Progress</TableHead>
-                    <TableHead className="min-w-[100px]">Lessons</TableHead>
-                    <TableHead className="min-w-[100px]">Quizzes</TableHead>
-                    <TableHead className="min-w-[110px]">Homework</TableHead>
-                    <TableHead className="min-w-[120px]">Certificate</TableHead>
-                    <TableHead className="min-w-[100px] pr-4">Last active</TableHead>
+                    <TableHead className="min-w-[180px] pl-4 sm:pl-5">{t("common.student")}</TableHead>
+                    <TableHead className="min-w-[90px]">{t("dashboard.status")}</TableHead>
+                    <TableHead className="min-w-[140px]">{t("common.progress")}</TableHead>
+                    <TableHead className="min-w-[100px]">{t("common.lessons")}</TableHead>
+                    <TableHead className="min-w-[100px]">{t("common.quizzes")}</TableHead>
+                    <TableHead className="min-w-[110px]">{t("common.homework")}</TableHead>
+                    <TableHead className="min-w-[120px]">{t("common.certificate")}</TableHead>
+                    <TableHead className="min-w-[100px] pr-4">{t("common.lastActive")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -723,6 +723,7 @@ function WorkItemRow({ item }: { item: CourseWorkItem }) {
 }
 
 function StudentRow({ student }: { student: CourseStudentRow }) {
+  const t = useT();
   const completed = student.status === "completed";
   return (
     <TableRow>
@@ -766,10 +767,10 @@ function StudentRow({ student }: { student: CourseStudentRow }) {
         {student.lessonsCompleted}/{student.lessonsTotal}
       </TableCell>
       <TableCell className="text-xs text-muted-foreground">
-        {student.quizzesPassed}/{student.quizzesAttempted} passed
+        {student.quizzesPassed}/{student.quizzesAttempted} {t("common.passed")}
       </TableCell>
       <TableCell className="text-xs text-muted-foreground">
-        {student.gradedSubmissions}/{student.submissions} graded
+        {student.gradedSubmissions}/{student.submissions} {t("common.graded")}
       </TableCell>
       <TableCell className="text-xs">
         {student.certificateIssuedAt ? (
@@ -778,7 +779,7 @@ function StudentRow({ student }: { student: CourseStudentRow }) {
             {formatDate(student.certificateIssuedAt)}
           </span>
         ) : (
-          <span className="text-muted-foreground">Not issued</span>
+          <span className="text-muted-foreground">{t("common.notIssued")}</span>
         )}
       </TableCell>
       <TableCell className="pr-4 text-[11px] text-muted-foreground">

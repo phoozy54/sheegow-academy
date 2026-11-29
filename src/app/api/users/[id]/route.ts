@@ -57,6 +57,16 @@ export async function PUT(req: Request, { params }: RouteContext) {
     const existing = await db.user.findUnique({ where: { id } });
     if (!existing) return jsonError("User not found", 404);
 
+    // Privilege guard: a normal admin must not edit or deactivate the
+    // founder account. Role changes were already super-admin-only, but the
+    // profile/isActive fields could previously reach the same result.
+    if (existing.role === "super_admin" && admin.role !== "super_admin") {
+      return jsonError(
+        "Only a super admin can modify a super admin account",
+        403
+      );
+    }
+
     const data: Record<string, unknown> = {};
 
     if (body.fullName !== undefined) {

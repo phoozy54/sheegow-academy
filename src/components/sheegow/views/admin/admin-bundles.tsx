@@ -479,7 +479,7 @@ export function AdminBundles() {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, title: e.target.value }))
                 }
-                placeholder="IELTS Preparation Bundle"
+                placeholder={t("admin.bundleTitlePlaceholder")}
                 required
               />
             </div>
@@ -493,7 +493,7 @@ export function AdminBundles() {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, description: e.target.value }))
                 }
-                placeholder="A complete IELTS preparation pathway: reading, writing, speaking and listening."
+                placeholder={t("admin.bundleDescPlaceholder")}
                 rows={3}
                 required
               />

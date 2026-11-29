@@ -1042,7 +1042,7 @@ function ReviewsSection({
               <Textarea
                 value={formComment}
                 onChange={(e) => setFormComment(e.target.value)}
-                placeholder="Share your experience with this course..."
+                placeholder={t("course.reviewPlaceholder")}
                 rows={4}
                 maxLength={500}
               />

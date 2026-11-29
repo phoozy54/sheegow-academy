@@ -107,7 +107,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link
               href="/"
-              aria-label="SHEEGOW ACADEMY — home"
+              aria-label={t("nav.homeAria")}
               className="mb-4 inline-flex"
               onClick={() => {
                 if (typeof window !== "undefined" && window.location.pathname === "/") {

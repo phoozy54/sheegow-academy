@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { api, ApiError } from "@/lib/api";
@@ -21,9 +22,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { Eye, EyeOff, Mail, Lock, User, X } from "lucide-react";
 import { BrandMark } from "./brand-mark";
+import { useT } from "@/lib/i18n";
 import { toast } from "sonner";
 
 export function AuthModal() {
+  const t = useT();
   const { authModal, closeAuthModal, openAuthModal, setUser } = useStore();
   const router = useRouter();
   const isLogin = authModal === "login";
@@ -63,19 +66,21 @@ export function AuthModal() {
       if (isLogin) {
         const { user } = await api.login({ identifier, password });
         setUser(user);
-        toast.success(`Welcome back, ${user.fullName.split(" ")[0]}!`);
+        toast.success(
+          t("auth.welcomeToast", { name: user.fullName.split(" ")[0] })
+        );
         closeAuthModal();
         resetForm();
         // All roles (student, teacher, admin) land on the unified dashboard.
         router.push("/dashboard");
       } else {
         if (!agree) {
-          toast.error("Please accept the terms to continue.");
+          toast.error(t("auth.termsRequired"));
           setLoading(false);
           return;
         }
         if (!isValidSomaliPhone(phone)) {
-          toast.error("Enter a Somali number starting with 61, 63 or 65.");
+          toast.error(t("auth.invalidPhone"));
           setLoading(false);
           return;
         }
@@ -90,14 +95,14 @@ export function AuthModal() {
           ref: readRefParam(),
         });
         setUser(user);
-        toast.success("Account created! Welcome to SHEEGOW ACADEMY.");
+        toast.success(t("auth.createdToast"));
         closeAuthModal();
         resetForm();
         router.push("/dashboard");
       }
     } catch (err) {
       const msg =
-        err instanceof ApiError ? err.message : "Something went wrong";
+        err instanceof ApiError ? err.message : t("auth.unexpectedError");
       toast.error(msg);
     } finally {
       setLoading(false);
@@ -132,7 +137,7 @@ export function AuthModal() {
           <DialogClose asChild>
             <button
               type="button"
-              aria-label="Close"
+              aria-label={t("common.close")}
               className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition-colors hover:bg-white/25"
             >
               <X className="h-4 w-4" />
@@ -144,12 +149,12 @@ export function AuthModal() {
             </span>
             <div className="min-w-0">
               <p className="text-lg font-extrabold leading-tight">
-                {isLogin ? "Welcome Back" : "Join SHEEGOW ACADEMY"}
+                {isLogin ? t("auth.welcomeBackTitle") : t("auth.joinTitle")}
               </p>
               <p className="text-xs text-indigo-200">
                 {isLogin
-                  ? "Log in to continue learning English"
-                  : "Start learning English with LIVE classes today"}
+                  ? t("auth.loginSubtitle")
+                  : t("auth.registerSubtitle")}
               </p>
             </div>
           </div>
@@ -158,26 +163,26 @@ export function AuthModal() {
         <div className="max-h-[calc(92vh-7rem)] overflow-y-auto px-6 pb-6 pt-5">
           <DialogHeader className="mb-4 space-y-1">
             <DialogTitle className="text-xl">
-              {isLogin ? "Log in to your account" : "Create your account"}
+              {isLogin ? t("auth.login") : t("auth.register")}
             </DialogTitle>
             <DialogDescription>
               {isLogin
-                ? "Enter your username, email or phone number and password."
-                : "Fill in your details to get started with live English classes."}
+                ? t("auth.loginDescription")
+                : t("auth.registerDescription")}
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {!isLogin && (
               <div className="space-y-1.5">
-                <Label htmlFor="fullName">Full Name</Label>
+                <Label htmlFor="fullName">{t("auth.fullName")}</Label>
                 <div className="relative">
                   <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="fullName"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Ahmed Hassan"
+                    placeholder={t("contact.namePlaceholder")}
                     className="pl-9"
                     required
                   />
@@ -187,7 +192,7 @@ export function AuthModal() {
 
             {!isLogin && (
               <div className="space-y-1.5">
-                <Label htmlFor="username">Username (optional)</Label>
+                <Label htmlFor="username">{t("auth.usernameOptional")}</Label>
                 <div className="relative">
                   <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
@@ -203,15 +208,14 @@ export function AuthModal() {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  3–30 small letters, numbers, dots or underscores. Leave blank
-                  and we will create one for you.
+                  {t("auth.usernameHint")}
                 </p>
               </div>
             )}
 
             {isLogin ? (
               <div className="space-y-1.5">
-                <Label htmlFor="identifier">Username, Email or Phone</Label>
+                <Label htmlFor="identifier">{t("auth.identifier")}</Label>
                 <div className="relative">
                   <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
@@ -226,12 +230,12 @@ export function AuthModal() {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Use the username, email or phone number linked to your account.
+                  {t("auth.identifierHint")}
                 </p>
               </div>
             ) : (
               <div className="space-y-1.5">
-                <Label htmlFor="email">Email Address</Label>
+                <Label htmlFor="email">{t("auth.email")}</Label>
                 <div className="relative">
                   <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
@@ -250,13 +254,13 @@ export function AuthModal() {
 
             {!isLogin && (
               <div className="space-y-1.5">
-                <Label htmlFor="phone">Phone Number</Label>
+                <Label htmlFor="phone">{t("auth.phone")}</Label>
                 <PhoneInput id="phone" value={phone} onChange={setPhone} required />
               </div>
             )}
 
             <div className="space-y-1.5">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t("auth.password")}</Label>
               <div className="relative">
                 <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -273,7 +277,9 @@ export function AuthModal() {
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
                   className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showPassword ? t("auth.hidePassword") : t("auth.showPassword")
+                  }
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -303,8 +309,12 @@ export function AuthModal() {
                     ))}
                   </div>
                   <span className="text-xs text-muted-foreground">
-                    {["Weak", "Fair", "Good", "Strong"][passwordScore - 1] ||
-                      "Weak"}
+                    {[
+                      t("auth.strengthWeak"),
+                      t("auth.strengthFair"),
+                      t("auth.strengthGood"),
+                      t("auth.strengthStrong"),
+                    ][passwordScore - 1] || t("auth.strengthWeak")}
                   </span>
                 </div>
               )}
@@ -319,7 +329,7 @@ export function AuthModal() {
                     checked={remember}
                     onCheckedChange={(v) => setRemember(!!v)}
                   />
-                  Remember me
+                  {t("auth.rememberMe")}
                 </label>
               </div>
             ) : (
@@ -330,14 +340,14 @@ export function AuthModal() {
                   className="mt-0.5"
                 />
                 <span className="text-muted-foreground">
-                  I agree to the{" "}
-                  <span className="font-medium text-indigo-600">
-                    Terms of Service
-                  </span>{" "}
-                  and{" "}
-                  <span className="font-medium text-indigo-600">
-                    Privacy Policy
-                  </span>
+                  {t("auth.agreeTerms")}{" "}
+                  <Link href="/terms" className="font-medium text-indigo-600 hover:underline">
+                    {t("auth.termsOfService")}
+                  </Link>{" "}
+                  {t("auth.and")}{" "}
+                  <Link href="/privacy" className="font-medium text-indigo-600 hover:underline">
+                    {t("auth.privacyPolicy")}
+                  </Link>
                 </span>
               </label>
             )}
@@ -348,27 +358,27 @@ export function AuthModal() {
               className="w-full bg-gradient-to-r from-indigo-500 to-indigo-600 shadow-md shadow-indigo-500/30 hover:from-indigo-600 hover:to-indigo-700"
             >
               {loading
-                ? "Please wait..."
+                ? t("auth.pleaseWait")
                 : isLogin
-                  ? "Log In"
-                  : "Create Account"}
+                  ? t("auth.loginBtn")
+                  : t("auth.createBtn")}
             </Button>
           </form>
 
           <div className="my-4 flex items-center gap-3">
             <Separator className="flex-1" />
-            <span className="text-xs text-muted-foreground">OR</span>
+            <span className="text-xs text-muted-foreground">{t("common.or")}</span>
             <Separator className="flex-1" />
           </div>
 
           <p className="text-center text-sm text-muted-foreground">
-            {isLogin ? "Don't have an account? " : "Already have an account? "}
+            {isLogin ? t("auth.noAccount") : t("auth.haveAccount")}{" "}
             <button
               type="button"
               onClick={() => openAuthModal(isLogin ? "register" : "login")}
               className="font-semibold text-indigo-600 hover:underline"
             >
-              {isLogin ? "Sign up" : "Log in"}
+              {isLogin ? t("auth.signUp") : t("auth.logIn")}
             </button>
           </p>
 

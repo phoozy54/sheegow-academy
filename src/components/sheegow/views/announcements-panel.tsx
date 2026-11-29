@@ -192,19 +192,19 @@ export function AnnouncementsPanel({
             <Input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Announcement title"
+              placeholder={t("admin.announcementTitlePlaceholder")}
               maxLength={300}
               className="bg-background"
-              aria-label="Announcement title"
+              aria-label={t("admin.announcementTitlePlaceholder")}
             />
             <Textarea
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              placeholder="Share an update with your students — schedule changes, new materials, exam tips…"
+              placeholder={t("admin.announcementBodyPlaceholder")}
               rows={4}
               maxLength={20_000}
               className="bg-background"
-              aria-label="Announcement body"
+              aria-label={t("admin.announcementBodyAria")}
             />
             <div className="flex justify-end">
               <Button

@@ -59,8 +59,10 @@ export async function GET() {
     const entries: LeaderboardEntry[] = eligible.map((row, idx) => ({
       rank: idx + 1,
       studentId: `rank-${idx + 1}`,
-      fullName: row.student?.fullName ?? "Unknown student",
-      username: row.student?.username ?? null,
+      // Privacy: the public board exposes only the rank-scoped pseudonym.
+      // A durable name or handle is never published for another learner.
+      fullName: "Learner",
+      username: null,
       points: row.points,
       currentStreak: streakByStudent.get(row.studentId) ?? 0,
       profilePicture: null,

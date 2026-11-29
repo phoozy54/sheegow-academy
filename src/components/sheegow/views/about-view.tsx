@@ -167,26 +167,20 @@ export function AboutView() {
               conversation — the very things that make a language stick.
             </p>
             <p>
-              Our founder and general manager,{" "}
+              {t("about.storyP2a")}{" "}
               <span className="font-semibold text-foreground">
                 Ciise Mohamed Sheeq (SHEEGOW)
               </span>
-              , decided to fix this. An English language expert with a university
-              degree, he holds multiple language certifications and brings 15
-              years of hands-on teaching experience. We built a platform
-              where every single class is{" "}
-              <span className="font-semibold text-foreground">LIVE</span>. Where you
-              see your teacher, hear your classmates, raise your hand, and speak
-              English out loud from day one.
+              {t("about.storyP2b")}{" "}
+              <span className="font-semibold text-foreground">LIVE</span>
+              {t("about.storyP2c")}
             </p>
+            <p>{t("about.storyP3")}</p>
             <p>
-              Today, students learn with us — from absolute beginners taking
-              their first class to IELTS candidates preparing for university
-              abroad. We learn on phones and laptops. We come from different
-              countries, but we share one goal: to speak English with confidence.
-            </p>
-            <p>
-              That&apos;s the SHEEGOW difference. <span className="font-semibold text-foreground">Live classes, not recorded videos.</span>
+              {t("about.storyP4a")}{" "}
+              <span className="font-semibold text-foreground">
+                {t("about.storyP4b")}
+              </span>
             </p>
           </div>
         </div>

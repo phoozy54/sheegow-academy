@@ -94,5 +94,15 @@
 - Production `https://www.sheegowacademy.com/` **lama taaban**; hal request oo active ah kuma dhicin.
 - 9-da container ee shaqadu ka socoto **lama eegin, lama taaban, lama joojin**.
 - Container-ka cusub `sheegow-staging-db` wuu shaqaynayaa; dev server `127.0.0.1:3002` wuu shaqaynayaa (waxaa loo hayaa xaqiijinta hagaajinta mustaqbalka).
-- Ma jiro code fix oo Wave 2 ah oo la sameeyay — daciifnimada waa la **report gareeyay** oo keliya; hagaajintu waxay u baahan tahay G0→G4 cusub iyo ogolaansho.
-- Ma jiro commit/push oo isbeddellada cusub ah (db-bootstrap fix + docs) ilaa ogolaansho laga helo.
+- Wave 2 fix-ka waxaa lagu hirgeliyay `cbb72e8`; faahfaahinta xaqiijinta waxaa ku qoran `WAVE2-fix-verification.md`.
+- Isbeddellada cusub ee 2026-11-30 waa local, laguma riixay, lagumana deploy gareeyay; waxay sugayaan dib-u-eegis iyo ogolaansho gooni ah.
+
+---
+
+## 7. Dhamaystir taxadir leh — 2026-11-30 (local, unreleased)
+
+- Public leaderboard-ka kama saaran yahay `fullName` ama `username`; magacyada dadweynaha lama soo celiyo.
+- Admin caadi ah ma beddeli karo profile-ka ama xaaladda `super_admin`; ilaalintu waa server-side.
+- UI strings-ka muuqda waxaa loo guuray `en`/`so`/`ar`; furayaasha saddexda luqadood waa isku mid, waxaana jira test ku xaqiijinaya.
+- Skip-link wuxuu leeyahay bartilmaameed `id="main-content"`; PWA icon metadata iyo service-worker cache version waa la cusboonaysiiyay.
+- Ma jiro midab, font, ama qaab-dhismeed la beddelay; ma jiro NPM package cusub; ma jiro deploy, push, ama production request oo firfircoon.

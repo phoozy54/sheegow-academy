@@ -1,9 +1,9 @@
 # Sheegow Academy — Qorshaha Mobile (PWA First)
 
 **Taariikhda:** 2026-11-28  
-**Nooca:** 1.0 (qorshe la ansixiyay, aan la bilaabin)  
+**Nooca:** 1.1 (G1 + G2 la hirgeliyay, G5 passive verification socda)  
 **Go'aanka mulkiilaha:** **PWA marka hore — 0 NPM package cusub.** Capacitor / React Native waa la dib dhigay; go'aan gaar ah ayaa loo baahan yahay.  
-**Xaaladda:** Qorshe **local keliya**. Ma jiro commit, push, deploy, DB change, ama store submission. Production waa passive-only.
+**Xaaladda:** G1 + G2 waxaa lagu deployay `cebde5e`; Vercel 5/5 `success`, `sw.js` waa `sheegow-v3`. Production waa **passive-only**; wax active scan, real PII/payment ah ma jiro.
 
 ---
 
@@ -27,7 +27,7 @@ Ma jiro qorshe 100% dammaanad qaadi kara Apple/Google review, isbeddel OS, ama q
 5. **CSP adag:** `script-src` nonce + strict-dynamic; `unsafe-inline` scripts ma laha; 27/27 `<script>` tags waa inay nonced ahaadaan (`src/proxy.ts:15-61`, `src/lib/csp.ts:23-46`).
 6. **Docker:** kaliya `sheegow-staging-db` waa la isticmaali karaa; 9-da kale lama taabanayo; `docker ps` ma jiro.
 7. **Wave 3 (`RT-1`, `OPS-1`) ma bilaabayo** ogolaansho cusub la'aan. Qorshahan waa waji gooni ah.
-8. **Diiwaanka:** `87dab69` (docs-only deploy record) weli waa **local keliya**, 1 commit oo remote ka horreeya. Faylkan sidoo kale waa local.
+8. **Diiwaanka:** `87dab69` + `cebde5e` waa la riixay. Verification-ka G5 ee docs-kan ku jira waa local; lama riixin si uu deploy cusub u bilaabmin.
 
 ---
 
@@ -140,12 +140,14 @@ Kuwani waa shuruudo **ka hor inta token/qalab ku jirin** — xitaa PWA-da cookie
 | Check | Expected |
 |---|---|
 | `GET /api/health` | 200, `checks.db=ok` |
-| `GET /` | 200, 27/27 `<script>` nonced |
-| `script-src` | nonce ✅, strict-dynamic ✅, `unsafe-inline` ❌ |
+| `GET /` | **200**, 28/28 `<script>` tags nonced (baseline hore: 27/27) |
+| `script-src` | nonce ✅, strict-dynamic ✅, `unsafe-inline` ❌ (`style-src 'unsafe-inline'` waa la diiwaangeliyay) |
 | `frame-src` | Google Maps ✅ |
-| Crash/error rate | 0 unexpected 5xx; 30-min watch + 7-day watch |
-| PWA install | Add-to-Home-Screen shaqeynaya iOS/Android |
-| Kill switch | 5xx / real charge / real email / PII → stop + report |
+| Crash/error rate | passive baseline ✅; **30-min watch + 7-day watch waa socdaa** |
+| PWA install | **weli lama tijaabin** — waxay u baahan tahay qalab iOS/Android ama staging browser matrix |
+| Kill switch | 5xx / real charge / real email / PII → stop + report; wax dhacay ma jiro |
+
+**Passive G5 natiijada 2026-11-28 04:22 UTC:** `/api/health` 200 `db: ok`; `/` 200; `sw.js` v3 + `G1 / SW-1`; HSTS present; `script-src 'self' 'nonce-…' 'strict-dynamic'`; `style-src 'self' 'unsafe-inline'`; `frame-src` Google Maps.
 
 ---
 
@@ -174,7 +176,15 @@ Kuwani waa shuruudo **ka hor inta token/qalab ku jirin** — xitaa PWA-da cookie
 
 ## 6. Xaaladda hadda
 
-- Faylkan waa **local, untracked/modified** — ma jiro commit/push/deploy.
-- `87dab69` weli waa 1 commit oo `origin/main` ka horreeya (docs-only); riixistiisu waxay keeni doontaa deploy kale.
-- Wave 1 + Wave 2: deployed, G5 ✅. Wave 3: ma bilaaban.
-- Daraasaddii qoto-dheerayd waxay ahayd akhrin-keliya; wax isbeddel ah lama sameyn ilaa faylkan qorshaha ah.
+- `87dab69` + `cebde5e`: **la riixay**. `cebde5e`: Vercel 5/5 `success`, Render chat `/health` `online`.
+- G1 ✅ (gates + reviewer), G2 ✅ (gates + reviewer 2 cycles), G5 passive checks ✅.
+- Faylkan iyo `docs/mobile/G2-implementation-record.md`: verification docs waa **local**, lama riixin.
+- Wave 1 + Wave 2: deployed, G5 ✅. Wave 3 (`RT-1`, `OPS-1`): ma bilaaban — ogolaansho cusub ayaa loo baahan yahay.
+- G3 (Capacitor/React Native): **la dib dhigay** — package exception + mulkiilaha ayaa loo baahan yahay.
+
+### Tallaabada xigta (G5 ee ka harta)
+
+1. **30-min + 7-day passive watch** — `GET /api/health` iyo `HEAD /` keliya; 0 unexpected 5xx.
+2. **Browser device-matrix smoke** — 34 bog × 320/375/414/768 px, `so`/`ar` RTL, VoiceOver/TalkBack — **staging keliya**, synthetic `.test`, ≤60 req, ≤2 concurrent, kill switch.
+3. **Go'aannada furan** — `NET-1` shared rate-limit (platform/Redis; package exception), `style-src unsafe-inline` (documented residual), G3 binary (package exception + owner).
+4. **Docs verification-ka** — riixi kara marka deploy kale la qorsheeyo; hadda waa local si uu Vercel deploy cusub u bilaabmin.

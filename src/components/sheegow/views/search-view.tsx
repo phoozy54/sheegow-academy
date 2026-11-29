@@ -321,7 +321,7 @@ export function SearchView() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search courses, classes, people…"
+            placeholder={t("search.placeholder")}
             aria-label={t("search.searchQuery")}
             className="h-12 rounded-full border-muted bg-muted/40 pl-11 pr-24 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:bg-background sm:text-base"
           />

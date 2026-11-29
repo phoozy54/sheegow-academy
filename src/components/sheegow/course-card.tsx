@@ -214,7 +214,7 @@ export function CourseCard({
             <>
               <span className="text-border">•</span>
               <Users className="h-3.5 w-3.5" />
-              <span>Live</span>
+              <span>{t("live.live")}</span>
             </>
           )}
         </div>
@@ -245,7 +245,7 @@ export function CourseCard({
               </span>
             </div>
           ) : (
-            <span className="text-xs text-muted-foreground">Expert teacher</span>
+            <span className="text-xs text-muted-foreground">{t("course.expertTeacher")}</span>
           )}
           <div className="flex items-center gap-1 text-xs">
             <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
@@ -259,7 +259,7 @@ export function CourseCard({
         {canContinue && (
           <div className="mb-3">
             <div className="mb-1 flex justify-between text-[11px] font-medium text-muted-foreground">
-              <span>Your progress</span>
+              <span>{t("course.yourProgress")}</span>
               <span>{enrollment!.progress}%</span>
             </div>
             <Progress value={enrollment!.progress} className="h-1.5" />

@@ -666,7 +666,7 @@ export function BundleCheckoutView({ bundleId }: { bundleId: string }) {
                         setCouponCode(e.target.value);
                         setCouponError("");
                       }}
-                      placeholder="SHEEGOW10"
+                      placeholder={t("checkout.couponPlaceholder")}
                       className="uppercase"
                     />
                     <Button
@@ -768,7 +768,7 @@ export function BundleCheckoutView({ bundleId }: { bundleId: string }) {
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Bundle price</span>
+                    <span className="text-muted-foreground">{t("bundle.price")}</span>
                     <span className="font-medium">
                       {formatPrice(pricing.bundlePrice)}
                     </span>

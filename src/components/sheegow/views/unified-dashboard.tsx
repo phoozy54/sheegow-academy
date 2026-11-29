@@ -319,7 +319,7 @@ export function UnifiedDashboard() {
               onClick={() => setMobileNavOpen(true)}
             >
               <Menu className="h-5 w-5" />
-              <span className="sr-only">Open navigation</span>
+              <span className="sr-only">{t("dashboard.menu")}</span>
             </Button>
             <div className="min-w-0">
               <h1 className="truncate text-base font-bold text-foreground sm:text-lg">
@@ -345,7 +345,7 @@ export function UnifiedDashboard() {
               <DropdownMenuTrigger asChild>
                 <button
                   className="flex items-center gap-2 rounded-full border p-1 pr-2 transition-colors hover:bg-accent"
-                  aria-label="Open profile menu"
+                  aria-label={t("nav.openProfile")}
                 >
                   <Avatar className="h-8 w-8">
                     <AvatarImage src={user.profilePicture || undefined} />
@@ -832,7 +832,7 @@ function StudentOverview() {
           type="button"
           onClick={() => router.push("/wishlist")}
           className="text-left transition-transform hover:scale-[1.02] focus:outline-none"
-          aria-label="Open your wishlist"
+          aria-label={t("nav.openWishlist")}
         >
           <StatCard icon={Heart} label={t("dashboard.wishlist")} value={stats.wishlist} color="bg-rose-100 text-rose-600" />
         </button>
@@ -850,7 +850,7 @@ function StudentOverview() {
           <Card className="h-full p-0">
             <CardHeader className="flex-row items-center justify-between border-b">
               <div>
-                <CardTitle className="text-lg">My Courses</CardTitle>
+                <CardTitle className="text-lg">{t("dashboard.myCourses")}</CardTitle>
                 <CardDescription className="mt-1 text-xs">
                   {t("dashboard.pickUpLeft")}
                 </CardDescription>
@@ -876,7 +876,7 @@ function StudentOverview() {
                     <BookOpen className="h-6 w-6 text-indigo-500" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold">No courses yet</p>
+                    <p className="text-sm font-semibold">{t("dashboard.noCourses")}</p>
                     <p className="text-xs text-muted-foreground">
                       {t("dashboard.browseCatalog")}
                     </p>
@@ -952,7 +952,7 @@ function StudentOverview() {
         <div>
           <Card className="h-full p-0">
             <CardHeader className="border-b">
-              <CardTitle className="text-base">Upcoming Live Classes</CardTitle>
+              <CardTitle className="text-base">{t("dashboard.upcomingLiveClasses")}</CardTitle>
               <CardDescription className="text-xs">
                 {t("dashboard.joinNextSession")}
               </CardDescription>
@@ -1155,7 +1155,7 @@ function TeacherOverview() {
         <div className="lg:col-span-2">
           <Card className="h-full p-0">
             <CardHeader className="border-b">
-              <CardTitle className="text-lg">My Courses</CardTitle>
+              <CardTitle className="text-lg">{t("dashboard.myCourses")}</CardTitle>
               <CardDescription className="text-xs">
                 {t("dashboard.coursesYouTeach")}
               </CardDescription>
@@ -1215,7 +1215,7 @@ function TeacherOverview() {
         <div>
           <Card className="h-full p-0">
             <CardHeader className="border-b">
-              <CardTitle className="text-base">My Live Classes</CardTitle>
+              <CardTitle className="text-base">{t("dashboard.myLiveClasses")}</CardTitle>
               <CardDescription className="text-xs">
                 {t("dashboard.sessionsYoullTeach")}
               </CardDescription>
@@ -1301,7 +1301,7 @@ function StudentMyCourses() {
     return (
       <Card className="p-8 text-center">
         <BookOpen className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
-        <p className="font-semibold">No courses yet</p>
+        <p className="font-semibold">{t("dashboard.noCourses")}</p>
         <p className="text-sm text-muted-foreground">
           {t("dashboard.browseCatalog")}
         </p>
@@ -1404,7 +1404,7 @@ function TeacherStudents() {
     return (
       <Card className="p-8 text-center">
         <Users className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
-        <p className="font-semibold">No students yet</p>
+        <p className="font-semibold">{t("dashboard.noStudents")}</p>
         <p className="text-sm text-muted-foreground">
           {t("dashboard.studentsEnrolled")}
         </p>
@@ -1610,7 +1610,7 @@ function StudentPayments() {
       ) : payments.length === 0 ? (
         <Card className="p-10 text-center">
           <DollarSign className="mx-auto mb-3 h-9 w-9 text-muted-foreground" />
-          <p className="font-semibold">No payments yet</p>
+          <p className="font-semibold">{t("dashboard.noPayments")}</p>
           <p className="mt-1 text-sm text-muted-foreground">
             {t("dashboard.paymentsAppearHere")}
           </p>
@@ -1725,7 +1725,7 @@ function StudentPayments() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Request a refund</DialogTitle>
+            <DialogTitle>{t("dashboard.requestRefundTitle")}</DialogTitle>
             <DialogDescription>
               {t("dashboard.requestRefundDesc")}
             </DialogDescription>

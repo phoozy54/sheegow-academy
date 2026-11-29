@@ -35,7 +35,7 @@ export function LanguageToggle({
   compact = false,
   className,
 }: LanguageToggleProps) {
-  const { locale, setLocale, hydrated } = useI18n();
+  const { locale, setLocale, hydrated, t } = useI18n();
 
   // Render with a stable label until hydrated so SSR + first client render
   // match (avoids hydration warnings). After mount the real locale shows.
@@ -48,7 +48,7 @@ export function LanguageToggle({
         <Button
           variant="ghost"
           size="sm"
-          aria-label="Change language"
+          aria-label={t("language.change")}
           className={cn(
             "gap-1.5 rounded-full px-2.5 text-sm font-medium text-muted-foreground hover:text-foreground",
             className,

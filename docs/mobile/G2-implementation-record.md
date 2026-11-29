@@ -1,7 +1,7 @@
 # G2 — Amniga ka hor mobile: implementation record
 
 **Taariikhda:** 2026-11-28
-**Xaaladda:** code + automated gates waa dhammaaday; **local keliya** ilaa reviewer-wareegga 2aad uu dhammato. Ma jiro wax production ah oo la qoray, DB la beddelay, migration la sameeyay, ama container la taabtay.
+**Xaaladda:** **G1 + G2 production waa la xaqiijiyay (2026-11-28 04:22 UTC)** — commit `cebde5e`, Vercel 5/5 deployments `success`, `sw.js` waa `sheegow-v3` + `G1 / SW-1`, `/api/health` waa `db: ok`. Ma jiro DB migration, wax production ah oo la qoray, ama container kale oo la taabtay.
 **Go'aanka:** **migration-free**. `prisma/migrations/` lama abuurin; waxaa la isticmaalayaa columns jira oo keliya. **0 NPM package cusub** — `package.json` lama beddelin.
 
 ---
@@ -91,15 +91,26 @@ Isla reviewer ≠ author, akhrin-keliya: **dhammaan natiijooyinkii wareegga 1aad
 5. **Two-tab trade-off** — `previous` jti wali waa la aqbalayaa hal mar si laba tab isku mar u shaqeeyaan; token la xaday wuu heli karaa hal refresh oo keliya inta u dhaxaysa laba rotation. Tani waa ula kac.
 6. **Reuse detection waa global** — `revokeUserSessions(user.id)` wuxuu ka saarayaa dhammaan qalabka, ma aha family keliya; qof token haysta wuxuu sababi karaa logout dhammaan qalabka (availability DoS). Tani waa naqshadda la oggolaaday.
 7. **Browser device-matrix smoke** — 34 bog × 320/375/414/768 px, RTL `so`/`ar`, VoiceOver/TalkBack; wuxuu u baahan yahay staging si cad loo habeeyay. Sir lama akhriyo.
-8. **Production wali waa deployed `cbb72e8`** (G1/G2 lama deployin). Passive baseline hore: `/api/health` 200, HSTS present, canonical ACAO, 27 scripts/30 nonces.
+8. **Production hadda waa `cebde5e`** (G1/G2 waa live). Passive verification: `/api/health` 200 `db: ok`, HSTS present, canonical ACAO, `sw.js` v3 + `G1 / SW-1`. Baseline hore (`cbb72e8`) wuxuu ahaa 27 scripts/30 nonces.
 
 ---
 
 ## 6. Xaaladda git iyo tallaabada xigta
 
 - Repository-ga saxda ah waa **nested** `sheegow-academy/` (root `stellar-cactus` wuxuu u arkaa untracked). Origin: `phoozy54/sheegow-academy`.
-- G1 + G2 code waa modified/untracked **local**.
-- `87dab69` wali waa 1 commit oo `origin/main` ka horreeya; lama riixin.
-- Ma jiro commit, push, ama deploy oo la sameeyay ilaa uu reviewer-wareegga 2aad dhammato.
+- G1 + G2 waxaa lagu sameeyay commit **`cebde5e`** (`50 files, 2608 insertions, 332 deletions`; 0 `.env`/secret/package changes).
+- `git push origin main`: **`cbb72e8..cebde5e`** wuu guulaystay.
+- Reviewer-wareegga 2aad wuu nadiif ahaa **ka hor** commit-ka.
 
-**Xigta:** reviewer-wareegga 2aad → (haddii nadiif) commit → push → Vercel auto-deploy (app) + Render `sheegow-chat` auto-deploy → passive GET verification keliya; active tests staging/local keliya, synthetic `.test`, ≤60 requests, ≤2 concurrent, kill switch.
+### Passive deploy verification (2026-11-28 03:45 UTC)
+
+| Hubin | Natiijo |
+|---|---|
+| `GET https://www.sheegowacademy.com/api/health` | `200`, `db: ok` |
+| `HEAD https://www.sheegowacademy.com/` | `200`, HSTS present, ACAO `https://www.sheegowacademy.com` |
+| `GET https://sheegow-chat.onrender.com/health` | `online`, `uptime: 33s` (auto-deploy dhawaan dhacay) |
+| GitHub commit status (public GET, final) | **`state: success`** — 5/5 Vercel deployments completed (kii ugu dambeeyay `kdct` 03:49:51 UTC) |
+| `GET /sw.js?g2verify=3` (04:22 UTC) | **`sheegow-v3`**, `G1 / SW-1` marker present — **www waa live** |
+| `GET /api/health` (04:22 UTC) | `200`, `db: ok` |
+
+**Gabagabo:** G1/G2 waa la xaqiijiyay. Ma jiro active scan, real PII, payment, ama race flood oo production lagu sameeyay. Render MCP wuxuu soo celiyay `unauthorized`; sidaas darteed chat waxaa lagu xaqiijiyay public health GET keliya. Docs-kan verification-ka ah waa **local**; lama riixin si uu Vercel deploy cusub u bilaabmin.

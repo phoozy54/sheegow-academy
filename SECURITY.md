@@ -100,7 +100,7 @@ Boundary kasta waa inuu leeyahay: **authenticate → authorize → validate → 
 | **G0 — Design** | Feature kasta oo taabanaya auth, lacag, live, PII, ama minors wuxuu helayaa 5-line threat note | `docs/SECURITY-PLAYBOOK.md` §3 |
 | **G1 — Code** | Sharciyaasha Section 2 + standards Section 6 | code review |
 | **G2 — PR** | Checklist §11; reviewer ≠ author; diff sig scan; no secret in diff | PR template |
-| **G3 — CI** | `typecheck`, `lint`, `vitest`, `playwright`, `audit`, CSP Report-Only smoke | green build |
+| **G3 — CI** | `typecheck`, `lint`, `bun test`, `build`; `playwright`/`audit` waa la qorsheeyay welina lama dhex gelin | green build |
 | **G4 — Pre-deploy** | Backup + rollback tag + go/no-go checklist §11 + smoke plan | Change Approver ogolaansho |
 | **G5 — Post-deploy** | 30 daqiiqo la socod: health, error rate, login, checkout (sandbox), certificate verify, socket join | incident channel |
 | **G6 — Freeze** | Jimcaha galabtii, ciidaha, iyo inta uu S0 furan yahay: deploy ma jiro | calendar |

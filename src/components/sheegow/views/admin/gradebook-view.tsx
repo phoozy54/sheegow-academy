@@ -137,7 +137,7 @@ export function GradebookView() {
             ) : (
               <Select value={selectedCourseId} onValueChange={setSelectedCourseId}>
                 <SelectTrigger className="w-full sm:max-w-xs">
-                  <SelectValue placeholder="Select a course" />
+                  <SelectValue placeholder={t("gradebook.selectCourse")} />
                 </SelectTrigger>
                 <SelectContent>
                   {courses.map((c) => (
@@ -181,7 +181,7 @@ export function GradebookView() {
       {!selectedCourseId ? (
         <EmptyState
           icon={GraduationCap}
-          title="Select a course"
+          title={t("gradebook.selectCourse")}
           description="Pick a course above to see its gradebook."
         />
       ) : loading ? (
@@ -196,7 +196,7 @@ export function GradebookView() {
       ) : !data ? (
         <EmptyState
           icon={Inbox}
-          title="No gradebook data"
+          title={t("gradebook.noData")}
           description="There are no enrolled students or graded items in this course yet."
         />
       ) : (
@@ -207,6 +207,7 @@ export function GradebookView() {
 }
 
 function GradebookContent({ data }: { data: GradebookData }) {
+  const t = useT();
   const summary = data.summary;
   return (
     <div className="space-y-5">
@@ -215,7 +216,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
         <SummaryTile
           icon={TrendingUp}
           color="indigo"
-          label="Class average score"
+          label={t("gradebook.classAverage")}
           value={
             summary.averageQuizScore == null
               ? "—"
@@ -259,7 +260,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
                 <TableHead className="sticky left-0 z-10 min-w-[200px] bg-card pl-4">
                   Student
                 </TableHead>
-                <TableHead className="min-w-[100px]">Progress</TableHead>
+                <TableHead className="min-w-[100px]">{t("common.progress")}</TableHead>
                 {data.quizzes.map((q) => (
                   <TableHead key={q.id} className="min-w-[120px] text-center">
                     <div className="flex flex-col">
@@ -541,8 +542,8 @@ function GradebookContent({ data }: { data: GradebookData }) {
         {data.students.length === 0 && (
           <EmptyState
             icon={Inbox}
-            title="No students"
-            description="No enrolled students in this course yet."
+            title={t("gradebook.noStudents")}
+            description={t("gradebook.noEnrolledStudents")}
           />
         )}
       </div>

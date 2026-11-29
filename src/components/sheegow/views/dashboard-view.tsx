@@ -226,7 +226,7 @@ export function DashboardView() {
           <Card className="h-full p-0">
             <CardHeader className="flex-row items-center justify-between border-b">
               <div>
-                <CardTitle className="text-lg">My Courses</CardTitle>
+                <CardTitle className="text-lg">{t("dashboard.myCourses")}</CardTitle>
                 <CardDescription className="mt-1 text-xs">
                   {t("dashboardView.pickUpLeft")}
                 </CardDescription>

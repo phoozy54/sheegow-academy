@@ -765,7 +765,7 @@ export function LiveRoomView({ classId }: { classId: string }) {
             <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white">
               <Video className="h-5 w-5" />
             </div>
-            <p className="font-bold text-foreground">Join as Host</p>
+            <p className="font-bold text-foreground">{t("live.joinHost")}</p>
             <p className="mt-1 text-xs text-muted-foreground">
               Broadcast your camera and mic, manage the class, and share your
               screen.
@@ -780,7 +780,7 @@ export function LiveRoomView({ classId }: { classId: string }) {
             <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
               <Users className="h-5 w-5" />
             </div>
-            <p className="font-bold text-foreground">Join as Student</p>
+            <p className="font-bold text-foreground">{t("live.joinStudent")}</p>
             <p className="mt-1 text-xs text-muted-foreground">
               Watch and listen only. Use chat to participate. No camera or mic.
             </p>
@@ -829,7 +829,7 @@ export function LiveRoomView({ classId }: { classId: string }) {
                 ? "bg-indigo-100 text-indigo-700"
                 : "bg-amber-100 text-amber-700"
             )}
-            title="Live video & chat signaling connection"
+            title={t("live.signalTitle")}
           >
             {socketConnected ? t("liveRoom.connected") : t("liveRoom.connecting")}
           </span>
@@ -1406,7 +1406,7 @@ function PollPanel({
                   {poll.endedAt ? (
                     <Badge variant="secondary" className="shrink-0 text-[10px]">{t("liveRoom.ended")}</Badge>
                   ) : (
-                    <Badge className="shrink-0 bg-indigo-600 text-[10px] text-white">Live</Badge>
+                    <Badge className="shrink-0 bg-indigo-600 text-[10px] text-white">{t("live.live")}</Badge>
                   )}
                 </div>
                 <div className="space-y-1.5">
@@ -1591,18 +1591,18 @@ function ChatSidebar({
             <Input
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
-              placeholder="Type a message..."
+              placeholder={t("live.chatPlaceholder")}
               maxLength={500}
               autoComplete="off"
               className="flex-1 text-base"
-              aria-label="Chat message"
+              aria-label={t("live.chatAria")}
             />
             <Button
               type="submit"
               size="icon"
               disabled={sending || !chatInput.trim()}
               className="h-10 w-10 shrink-0 bg-indigo-600 hover:bg-indigo-700"
-              aria-label="Send message"
+              aria-label={t("live.sendMessage")}
             >
               {sending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

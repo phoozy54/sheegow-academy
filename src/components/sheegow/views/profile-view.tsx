@@ -345,7 +345,7 @@ export function ProfileView() {
                     id="fullName"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Your full name"
+                    placeholder={t("profile.fullNamePlaceholder")}
                   />
                 </div>
 
@@ -390,7 +390,7 @@ export function ProfileView() {
                     <Label htmlFor="level">{t("profile.learningLevel")}</Label>
                     <Select value={level} onValueChange={setLevel}>
                       <SelectTrigger id="level" className="w-full">
-                        <SelectValue placeholder="Select level" />
+                        <SelectValue placeholder={t("admin.selectLevel")} />
                       </SelectTrigger>
                       <SelectContent>
                         {LEVELS.map((lv) => (
@@ -452,7 +452,7 @@ export function ProfileView() {
                       type="password"
                       value={newPw}
                       onChange={(e) => setNewPw(e.target.value)}
-                      placeholder="At least 12 characters"
+                      placeholder={t("profile.newPasswordPlaceholder")}
                       className="pl-9"
                     />
                   </div>
@@ -466,7 +466,7 @@ export function ProfileView() {
                       type="password"
                       value={confirmPw}
                       onChange={(e) => setConfirmPw(e.target.value)}
-                      placeholder="Re-enter new password"
+                      placeholder={t("profile.confirmPasswordPlaceholder")}
                       className="pl-9"
                     />
                   </div>
@@ -497,7 +497,7 @@ export function ProfileView() {
             {/* Notifications */}
             <TabsContent value="notifications" className="m-0 flex-1 p-6">
               <div className="mb-5">
-                <h3 className="text-base font-bold">Notifications</h3>
+                <h3 className="text-base font-bold">{t("profile.notifications")}</h3>
                 <p className="text-sm text-muted-foreground">
                   {t("profile.notificationsDesc")}
                 </p>

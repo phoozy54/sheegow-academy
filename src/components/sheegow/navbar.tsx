@@ -114,7 +114,7 @@ export function Navbar() {
         >
           <Link
             href="/"
-            aria-label="SHEEGOW ACADEMY — home"
+            aria-label={t("nav.homeAria")}
             className="shrink-0 transition-transform hover:scale-[1.02]"
             onClick={() => {
               // If already on home, scroll to top instead of reloading
@@ -252,14 +252,14 @@ export function Navbar() {
                 variant="ghost"
                 size="icon"
                 className="h-10 w-10 md:hidden"
-                aria-label="Open menu"
+                aria-label={t("nav.openMenu")}
               >
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[85vw] max-w-sm overflow-y-auto p-0">
               <SheetTitle className="mb-6">
-                <Link href="/" aria-label="SHEEGOW ACADEMY — home">
+                <Link href="/" aria-label={t("nav.homeAria")}>
                   <BrandLockup className="scale-95 origin-left" />
                 </Link>
               </SheetTitle>
