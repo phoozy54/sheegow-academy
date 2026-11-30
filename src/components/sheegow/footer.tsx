@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { BrandLockup } from "./brand-mark";
+import { LogoImage } from "./logo-image";
 
 type FooterLink = {
   labelKey: string;
@@ -115,7 +115,7 @@ export function Footer() {
                 }
               }}
             >
-              <BrandLockup />
+              <LogoImage />
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">
               {t("footer.brandDesc")}

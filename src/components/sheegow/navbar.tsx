@@ -35,7 +35,7 @@ import {
   Bell,
 } from "lucide-react";
 import { AuthModal } from "./auth-modal";
-import { BrandLockup } from "./brand-mark";
+import { LogoImage } from "./logo-image";
 import { ThemeToggle } from "./theme-toggle";
 import { LanguageToggle } from "./language-toggle";
 import { SearchBar, MobileSearchButton } from "./search-bar";
@@ -123,7 +123,7 @@ export function Navbar() {
               }
             }}
           >
-            <BrandLockup />
+            <LogoImage />
           </Link>
 
           <nav
@@ -260,7 +260,7 @@ export function Navbar() {
             <SheetContent side="right" className="w-[85vw] max-w-sm overflow-y-auto p-0">
               <SheetTitle className="mb-6">
                 <Link href="/" aria-label={t("nav.homeAria")}>
-                  <BrandLockup className="scale-95 origin-left" />
+                  <LogoImage className="scale-95 origin-left" />
                 </Link>
               </SheetTitle>
               <nav className="flex flex-col gap-1">
