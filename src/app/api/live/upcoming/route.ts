@@ -29,7 +29,14 @@ export async function GET() {
       include: includeRelations,
       orderBy: { scheduledAt: "asc" },
     });
-    return NextResponse.json({ classes: items });
+    return NextResponse.json(
+      { classes: items },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120",
+        },
+      },
+    );
   } catch (e) {
     const authErr = handleAuthError(e);
     if (authErr) return authErr;

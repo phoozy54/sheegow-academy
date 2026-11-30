@@ -2,7 +2,6 @@
 
 import { Navbar } from "@/components/sheegow/navbar";
 import { Footer } from "@/components/sheegow/footer";
-import { CookieConsent } from "@/components/sheegow/cookie-consent";
 import { HomeView } from "@/components/sheegow/views/home-view";
 import { ReferralBanner } from "@/components/sheegow/referral-banner";
 
@@ -22,7 +21,6 @@ export default function Home() {
         <HomeView />
       </main>
       <Footer />
-      <CookieConsent />
     </div>
   );
 }

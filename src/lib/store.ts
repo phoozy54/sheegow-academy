@@ -48,6 +48,30 @@ function syncConsentCookie(consent: "accepted" | "rejected") {
   }
 }
 
+/**
+ * Read the saved choice synchronously (localStorage first, then the plain
+ * preference cookie). Initialising the store from this means returning
+ * visitors never see the banner flash on a fresh page load.
+ */
+function readStoredConsent(): "accepted" | "rejected" | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const stored = localStorage.getItem("sheegow-cookie-consent");
+    if (stored === "accepted" || stored === "rejected") return stored;
+  } catch {
+    /* localStorage unavailable */
+  }
+  try {
+    const match = document.cookie.match(
+      /(?:^|; )sheegow_cookie_consent=(accepted|rejected)(?:;|$)/,
+    );
+    if (match) return match[1] as "accepted" | "rejected";
+  } catch {
+    /* cookies unavailable */
+  }
+  return null;
+}
+
 export const useStore = create<AppState>((set) => ({
   user: null,
   authLoading: true,
@@ -68,21 +92,23 @@ export const useStore = create<AppState>((set) => ({
     } catch {
       /* localStorage unavailable */
     }
+    try {
+      const secure = window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `sheegow_cookie_consent=${consent}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    } catch {
+      /* cookies unavailable */
+    }
     syncConsentCookie(consent);
   },
 }));
 
-/** Initialize cookie consent from localStorage on the client. */
+/** Initialize cookie consent from localStorage or the preference cookie. */
 export function initCookieConsent() {
   if (typeof window === "undefined") return;
-  try {
-    const stored = localStorage.getItem("sheegow-cookie-consent");
-    if (stored === "accepted" || stored === "rejected") {
-      useStore.setState({ cookieConsent: stored });
-      // Returning users chose before the signed cookie existed — re-issue it.
-      syncConsentCookie(stored);
-    }
-  } catch {
-    /* ignore */
+  const stored = readStoredConsent();
+  if (stored) {
+    useStore.setState({ cookieConsent: stored });
+    // Returning users chose before the signed cookie existed — re-issue it.
+    syncConsentCookie(stored);
   }
 }

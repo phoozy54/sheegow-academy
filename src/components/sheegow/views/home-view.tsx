@@ -52,11 +52,6 @@ export function HomeView() {
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
           <div className="grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="border-l-4 border-[#F59E0B] pl-5 sm:pl-7">
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#4338CA]/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#4338CA] shadow-sm dark:bg-[#101A32] dark:text-indigo-200">
-                <span className="h-2 w-2 animate-live-pulse rounded-full bg-[#F59E0B]" />
-                {t("home.heroBadge")}
-              </span>
-
               <h1 className="max-w-2xl text-[2.6rem] font-extrabold leading-[1.07] tracking-[-0.035em] text-[#101828] sm:text-5xl lg:text-[3.65rem] dark:text-white">
                 {t("home.heroTitle1")}{" "}
                 <span className="text-[#4338CA] decoration-[#F59E0B] decoration-4 underline-offset-8 dark:text-indigo-300">

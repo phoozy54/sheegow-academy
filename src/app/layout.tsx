@@ -14,6 +14,7 @@ import {
   type Locale,
 } from "@/lib/i18n/translations";
 import { CompareTray } from "@/components/sheegow/compare-tray";
+import { CookieConsent } from "@/components/sheegow/cookie-consent";
 import { NativeShell } from "@/components/sheegow/native-shell";
 import {
   OG_IMAGE,
@@ -147,9 +148,15 @@ export default async function RootLayout({
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   // G1 / i18n: the locale cookie is the server-side source of truth, so the
   // HTML is rendered in the stored language from the very first byte.
+  const cookieStore = await cookies();
   const initialLocale = readLocaleCookie(
-    (await cookies()).get(LOCALE_COOKIE)?.value,
+    cookieStore.get(LOCALE_COOKIE)?.value,
   );
+  const consentValue = cookieStore.get("sheegow_cookie_consent")?.value;
+  const initialConsent =
+    consentValue === "accepted" || consentValue === "rejected"
+      ? consentValue
+      : null;
 
   return (
     <html
@@ -215,6 +222,7 @@ export default async function RootLayout({
               <NativeShell>
                 {children}
                 <CompareTray />
+                <CookieConsent initialConsent={initialConsent} />
                 <Toaster />
                 <SonnerToaster richColors position="top-right" />
               </NativeShell>

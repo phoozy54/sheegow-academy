@@ -411,9 +411,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     "search.liveClasses": "Live Classes",
     "search.users": "Users",
     "search.viewAll": "View all results",
-    // ── Home view ──
-    "home.heroBadge": "Live English classes with expert teachers",
-    "home.heroTitle1": "Speak English with confidence in",
+    // ── Home view ──    "home.heroTitle1": "Speak English with confidence in",
     "home.heroTitleHighlight": "live classes",
     "home.heroImageAlt":
       "A smiling English teacher leading a live online class",
@@ -2627,9 +2625,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     "search.courses": "Koorsooyin",
     "search.liveClasses": "Fasallada Tooska Ah",
     "search.users": "Isticmaalayaasha",
-    "search.viewAll": "Eeg dhammaan natiijooyinka",
-    "home.heroBadge": "fasallada tooska ah Ingiriis ah oo macallimiin khibrad leh",
-    "home.heroTitle1": "Ku hadal Ingiriis si kalsooni leh",
+    "search.viewAll": "Eeg dhammaan natiijooyinka",    "home.heroTitle1": "Ku hadal Ingiriis si kalsooni leh",
     "home.heroTitleHighlight": "gudaha fasallada tooska ah",
     "home.heroImageAlt":
       "Macallin Ingiriis ah oo dhoola cadeynaya oo hogaaminaya fasal toos ah",
@@ -4753,9 +4749,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     "search.courses": "الدورات",
     "search.liveClasses": "الفصول المباشرة",
     "search.users": "المستخدمون",
-    "search.viewAll": "عرض جميع النتائج",
-    "home.heroBadge": "فصول إنجليزي مباشرة مع معلمين خبراء",
-    "home.heroTitle1": "تحدث الإنجليزية بثقة في",
+    "search.viewAll": "عرض جميع النتائج",    "home.heroTitle1": "تحدث الإنجليزية بثقة في",
     "home.heroTitleHighlight": "فصول مباشرة",
     "home.heroImageAlt": "مدرس لغة إنجليزية مبتسم يقود حصة مباشرة عبر الإنترنت",
     "home.heroDesc": "تحدث مع معلم حقيقي من أول درس. الفصول الصغيرة التي تركز على المحادثة تساعدك على التحدث بوضوح في العمل والامتحانات والحياة اليومية — مع ملاحظات يمكنك تطبيقها.",

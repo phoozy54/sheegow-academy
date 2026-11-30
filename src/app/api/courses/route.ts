@@ -93,13 +93,20 @@ export async function GET(req: Request) {
       db.course.count({ where }),
     ]);
 
-    return NextResponse.json({
-      items,
-      total,
-      page,
-      limit,
-      totalPages: Math.ceil(total / limit) || 0,
-    });
+    return NextResponse.json(
+      {
+        items,
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit) || 0,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      },
+    );
   } catch (e) {
     const authErr = handleAuthError(e);
     if (authErr) return authErr;

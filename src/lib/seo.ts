@@ -1,4 +1,3 @@
-import { cache } from "react";
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 
@@ -38,9 +37,18 @@ export type SeoCourse = {
   teacher: { fullName: string | null; bio: string | null } | null;
 };
 
-/** Public, active courses only — reused by pages, metadata and sitemap. */
-export const getPublicCourses = cache(async (): Promise<SeoCourse[]> => {
-  return db.course.findMany({
+/**
+ * Public, active courses only — reused by pages, metadata and sitemap.
+ * A short per-instance TTL keeps public pages off the database on every
+ * request while still picking up catalog changes within a minute.
+ */
+let publicCoursesCache: { at: number; data: SeoCourse[] } | null = null;
+
+export async function getPublicCourses(): Promise<SeoCourse[]> {
+  if (publicCoursesCache && Date.now() - publicCoursesCache.at < 60_000) {
+    return publicCoursesCache.data;
+  }
+  const data = await db.course.findMany({
     where: { isActive: true },
     select: {
       id: true,
@@ -56,7 +64,9 @@ export const getPublicCourses = cache(async (): Promise<SeoCourse[]> => {
     },
     orderBy: [{ level: "asc" }, { title: "asc" }],
   });
-});
+  publicCoursesCache = { at: Date.now(), data };
+  return data;
+}
 
 export function absoluteUrl(path = "/"): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

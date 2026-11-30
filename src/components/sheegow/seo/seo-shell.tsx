@@ -3,7 +3,6 @@ import { headers } from "next/headers";
 import { CheckCircle2, MessageCircle, Phone, Mail, MapPin } from "lucide-react";
 import { Navbar } from "@/components/sheegow/navbar";
 import { Footer } from "@/components/sheegow/footer";
-import { CookieConsent } from "@/components/sheegow/cookie-consent";
 import { NAP, jsonLdScript } from "@/lib/seo";
 
 export async function SeoShell({
@@ -27,7 +26,6 @@ export async function SeoShell({
       <Navbar />
       <main id="main-content" className="flex-1">{children}</main>
       <Footer />
-      <CookieConsent />
     </div>
   );
 }

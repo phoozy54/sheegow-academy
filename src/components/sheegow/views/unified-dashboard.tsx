@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useStore } from "@/lib/store";
+import { useT } from "@/lib/i18n";
 import { useDevice } from "@/lib/device";
 import { api, ApiError } from "@/lib/api";
 import type { Course, Enrollment, LiveClass, Payment, RefundRequest, Role, User, WishlistItem } from "@/lib/types";
@@ -72,25 +74,85 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-// Reuse existing admin sub-views
-import { AdminDashboard } from "./admin/admin-dashboard";
-import { AdminCourses } from "./admin/admin-courses";
-import { AdminCourseOverview } from "./admin/admin-course-overview";
-import { AdminStudents } from "./admin/admin-students";
-import { AdminLive } from "./admin/admin-live";
-import { AdminTeachers } from "./admin/admin-teachers";
-import { AdminTeacherApplications } from "./admin/admin-teacher-applications";
-import { AdminMessages } from "./admin/admin-panel";
-import { AdminPayments } from "./admin/admin-payments";
-import { AdminTrialRequests } from "./admin/admin-trial-requests";
-import { GradebookView } from "./admin/gradebook-view";
-import { AdminRefunds } from "./admin/admin-refunds";
-import { StudentRefunds } from "./student-refunds";
-import { LibraryView } from "./library-view";
-import { ContentBuilderView } from "./content-builder-view";
-import { GamificationWidget } from "@/components/sheegow/gamification-widget";
-import { ReferralWidget } from "@/components/sheegow/referral-widget";
-import { useT } from "@/lib/i18n";
+function SectionFallback() {
+  return (
+    <div className="flex min-h-[240px] items-center justify-center">
+      <Loader2 className="h-7 w-7 animate-spin text-indigo-500" />
+    </div>
+  );
+}
+
+// Load each dashboard section on demand. The dashboard shell no longer ships
+// every admin table, chart and form in the first bundle; the selected section
+// is fetched when it is opened.
+const AdminDashboard = dynamic(
+  () => import("./admin/admin-dashboard").then((m) => m.AdminDashboard),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminCourses = dynamic(
+  () => import("./admin/admin-courses").then((m) => m.AdminCourses),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminCourseOverview = dynamic(
+  () => import("./admin/admin-course-overview").then((m) => m.AdminCourseOverview),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminStudents = dynamic(
+  () => import("./admin/admin-students").then((m) => m.AdminStudents),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminLive = dynamic(
+  () => import("./admin/admin-live").then((m) => m.AdminLive),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminTeachers = dynamic(
+  () => import("./admin/admin-teachers").then((m) => m.AdminTeachers),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminTeacherApplications = dynamic(
+  () => import("./admin/admin-teacher-applications").then((m) => m.AdminTeacherApplications),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminMessages = dynamic(
+  () => import("./admin/admin-panel").then((m) => m.AdminMessages),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminPayments = dynamic(
+  () => import("./admin/admin-payments").then((m) => m.AdminPayments),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminTrialRequests = dynamic(
+  () => import("./admin/admin-trial-requests").then((m) => m.AdminTrialRequests),
+  { ssr: false, loading: SectionFallback },
+);
+const GradebookView = dynamic(
+  () => import("./admin/gradebook-view").then((m) => m.GradebookView),
+  { ssr: false, loading: SectionFallback },
+);
+const AdminRefunds = dynamic(
+  () => import("./admin/admin-refunds").then((m) => m.AdminRefunds),
+  { ssr: false, loading: SectionFallback },
+);
+const StudentRefunds = dynamic(
+  () => import("./student-refunds").then((m) => m.StudentRefunds),
+  { ssr: false, loading: SectionFallback },
+);
+const LibraryView = dynamic(
+  () => import("./library-view").then((m) => m.LibraryView),
+  { ssr: false, loading: SectionFallback },
+);
+const ContentBuilderView = dynamic(
+  () => import("./content-builder-view").then((m) => m.ContentBuilderView),
+  { ssr: false, loading: SectionFallback },
+);
+const GamificationWidget = dynamic(
+  () => import("@/components/sheegow/gamification-widget").then((m) => m.GamificationWidget),
+  { ssr: false, loading: SectionFallback },
+);
+const ReferralWidget = dynamic(
+  () => import("@/components/sheegow/referral-widget").then((m) => m.ReferralWidget),
+  { ssr: false, loading: SectionFallback },
+);
 
 /* ─── Types ─────────────────────────────────────────────── */
 

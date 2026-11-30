@@ -13,16 +13,23 @@ import { Cookie, X, Check } from "lucide-react";
  * Appears as a fixed bottom sheet on mobile (full-width) and a floating card on desktop.
  * The native Android shell hides it: only first-party session cookies are used there.
  */
-export function CookieConsent() {
+export function CookieConsent({
+  initialConsent = null,
+}: {
+  initialConsent?: "accepted" | "rejected" | null;
+}) {
   const t = useT();
   const { cookieConsent, setCookieConsent } = useStore();
   const { isNative } = useCapacitorPlatform();
+  // The server reads the preference cookie and passes it in, so returning
+  // visitors never see the banner on the server or during hydration.
+  const effective = cookieConsent ?? initialConsent;
 
   useEffect(() => {
     initCookieConsent();
   }, []);
 
-  if (isNative || cookieConsent !== null) return null;
+  if (isNative || effective !== null) return null;
 
   return (
     <div
