@@ -18,6 +18,7 @@ import { Star, Clock, Users, Play, Heart, Loader2, GitCompare } from "lucide-rea
 import { formatPrice, levelBadgeClass } from "@/lib/ui";
 import { trackConversion } from "@/lib/analytics";
 import { useT } from "@/lib/i18n";
+import { isAndroidAppClient } from "@/lib/app-shell";
 
 export function CourseCard({
   course,
@@ -46,6 +47,12 @@ export function CourseCard({
   const [wishlisted, setWishlisted] = useState<boolean>(!!initialWishlisted);
   const [wishlistLoading, setWishlistLoading] = useState(false);
   const [wishlistToggling, setWishlistToggling] = useState(false);
+
+  // Consumption-only Android shell: hide the enroll/pay CTA after hydration.
+  const [isApp, setIsApp] = useState(false);
+  useEffect(() => {
+    setIsApp(isAndroidAppClient());
+  }, []);
 
   // Sync when the parent pre-seeds state (e.g. moving from the wishlist page
   // back to the catalog where the parent already knows the answer).
@@ -89,6 +96,10 @@ export function CourseCard({
   const canContinue = !isManager && !!enrollment;
 
   const handleEnroll = () => {
+    if (isApp) {
+      router.push("/app-purchase-info");
+      return;
+    }
     if (!user) {
       openAuthModal("register");
       return;
@@ -291,7 +302,7 @@ export function CourseCard({
             </span>
           ) : (
             <span className="text-xs font-medium text-muted-foreground">
-              Price at checkout
+              {isApp ? "Contact academy to enroll" : "Price at checkout"}
             </span>
           )}
           <div className="flex items-center gap-1.5">
@@ -311,19 +322,21 @@ export function CourseCard({
               <GitCompare className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{t("compare.button")}</span>
             </button>
-            <Button
-              size="sm"
-              onClick={
-                isManager
-                  ? () => router.push(`/learn/${course.id}`)
-                  : canContinue
+            {(!isApp || isManager || canContinue) && (
+              <Button
+                size="sm"
+                onClick={
+                  isManager
                     ? () => router.push(`/learn/${course.id}`)
-                    : handleEnroll
-              }
-              className="bg-indigo-600 hover:bg-indigo-700"
-            >
-              {isManager ? "Open course" : canContinue ? "Continue" : "Enroll"}
-            </Button>
+                    : canContinue
+                      ? () => router.push(`/learn/${course.id}`)
+                      : handleEnroll
+                }
+                className="bg-indigo-600 hover:bg-indigo-700"
+              >
+                {isManager ? "Open course" : canContinue ? "Continue" : "Enroll"}
+              </Button>
+            )}
           </div>
         </div>
       </div>

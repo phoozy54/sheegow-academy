@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import {
   SeoShell,
@@ -47,6 +48,10 @@ export default async function CourseDetailPage({ params }: Props) {
   const found = await findCourse(slug);
   if (!found) notFound();
 
+  // The Android shell is consumption-only: it may open owned courses but must
+  // not show an enroll/pay CTA (Google Play Payments policy).
+  const isApp = (await headers()).get("x-sheegow-app") === "1";
+
   const { course, all } = found;
   const copy = courseSeo(course);
   const path = coursePath(course, all);
@@ -82,7 +87,7 @@ export default async function CourseDetailPage({ params }: Props) {
         faqJsonLd(faqs),
       ]}
     >
-      <CourseDetailView courseId={course.id} />
+      <CourseDetailView courseId={course.id} isApp={isApp} />
     </SeoShell>
   );
 }

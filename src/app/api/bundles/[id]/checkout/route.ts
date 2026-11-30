@@ -9,6 +9,7 @@ import {
   handleAuthError,
   limitRequest,
 } from "@/lib/api-helpers";
+import { isAndroidAppUserAgent } from "@/lib/app-shell";
 import {
   allocateBundleAmount,
   bundleGeneration,
@@ -106,6 +107,14 @@ const enrollmentInclude = {
  */
 export async function POST(req: Request, { params }: RouteContext) {
   try {
+    // Consumption-only Android shell: no digital purchases inside the app.
+    if (isAndroidAppUserAgent(req.headers.get("user-agent"))) {
+      return jsonError(
+        "Purchases are not available in the Android app. Contact Sheegow Academy to enroll.",
+        403
+      );
+    }
+
     const user = await requireAuth();
     const limited = limitRequest(`bundle-checkout:${user.id}`, 10, 10 * 60 * 1000);
     if (limited) return limited;

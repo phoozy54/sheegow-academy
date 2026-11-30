@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { buildContentSecurityPolicy } from "@/lib/csp";
+import { isAndroidAppUserAgent } from "@/lib/app-shell";
 
 /**
  * CSP-1: generate a per-request nonce and put it on the FORWARDED REQUEST
@@ -14,6 +15,14 @@ import { buildContentSecurityPolicy } from "@/lib/csp";
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const isAndroidApp = isAndroidAppUserAgent(request.headers.get("user-agent"));
+
+  // Consumption-only Android shell: never render the checkout pages inside the
+  // app. The app may open courses the student already owns, but it must not
+  // sell digital content or collect card details (Google Play Payments policy).
+  if (isAndroidApp && pathname.startsWith("/checkout")) {
+    return NextResponse.redirect(new URL("/app-purchase-info", request.url));
+  }
 
   // Skip non-page requests — assets, API, Next internals.
   if (
@@ -55,6 +64,7 @@ export function proxy(request: NextRequest) {
   // Critical: mutate a COPY of the request headers and pass them downstream.
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  if (isAndroidApp) requestHeaders.set("x-sheegow-app", "1");
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", csp);

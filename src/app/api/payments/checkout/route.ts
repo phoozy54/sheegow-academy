@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { logger } from "@/lib/logger"
 import { requireAuth } from "@/lib/auth";
 import { jsonError, safeBody, handleAuthError, limitRequest } from "@/lib/api-helpers";
+import { isAndroidAppUserAgent } from "@/lib/app-shell";
 import {
   courseGeneration,
   coursePaymentId,
@@ -97,6 +98,14 @@ const enrollmentInclude = {
  */
 export async function POST(req: Request) {
   try {
+    // Consumption-only Android shell: no digital purchases inside the app.
+    if (isAndroidAppUserAgent(req.headers.get("user-agent"))) {
+      return jsonError(
+        "Purchases are not available in the Android app. Contact Sheegow Academy to enroll.",
+        403
+      );
+    }
+
     const user = await requireAuth();
     const limited = limitRequest(`checkout:${user.id}`, 10, 10 * 60 * 1000);
     if (limited) return limited;

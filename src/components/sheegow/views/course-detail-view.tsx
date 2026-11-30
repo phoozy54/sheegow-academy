@@ -263,7 +263,13 @@ function RatingBreakdownHistogram({
 
 /* ─── Main view ─────────────────────────────────────────── */
 
-export function CourseDetailView({ courseId }: { courseId: string }) {
+export function CourseDetailView({
+  courseId,
+  isApp = false,
+}: {
+  courseId: string;
+  isApp?: boolean;
+}) {
   const t = useT();
   const openAuthModal = useStore((s) => s.openAuthModal);
   const user = useStore((s) => s.user);
@@ -384,6 +390,10 @@ export function CourseDetailView({ courseId }: { courseId: string }) {
   const prereqBlocksEnroll = !!prerequisite && !isManager && !prereqCompleted;
 
   const handleEnroll = () => {
+    if (isApp) {
+      router.push("/app-purchase-info");
+      return;
+    }
     if (!user) {
       openAuthModal("register");
       return;
@@ -569,6 +579,7 @@ export function CourseDetailView({ courseId }: { courseId: string }) {
                     isLoggedIn={!!user}
                     prereqBlocksEnroll={prereqBlocksEnroll}
                     prerequisiteTitle={prerequisite?.title ?? null}
+                    isApp={isApp}
                   />
                 )}
               </div>
@@ -839,14 +850,80 @@ function EnrollmentCard({
   isLoggedIn,
   prereqBlocksEnroll,
   prerequisiteTitle,
+  isApp = false,
 }: {
   course: Course;
   onEnroll: () => void;
   isLoggedIn: boolean;
   prereqBlocksEnroll: boolean;
   prerequisiteTitle: string | null;
+  isApp?: boolean;
 }) {
   const t = useT();
+  const router = useRouter();
+
+  // Consumption-only Android shell: no price, no checkout CTA, no card fields.
+  // Students sign in to open owned courses or contact the academy to enroll.
+  if (isApp) {
+    return (
+      <Card className="card-lift overflow-hidden p-0 shadow-xl">
+        <div className="bg-gradient-to-br from-indigo-600 to-indigo-800 p-6 text-white">
+          <p className="text-sm font-semibold text-indigo-100">
+            {course.duration}-{t("courseDetail.weekLiveCourse")}
+          </p>
+          <p className="mt-1 text-xs text-indigo-200">
+            Enrollment is managed by Sheegow Academy.
+          </p>
+        </div>
+
+        <div className="p-6">
+          <p className="text-sm leading-6 text-muted-foreground">
+            Purchases are not available in the Android app. If you already have an
+            account, sign in to open the courses you purchased.
+          </p>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            To enroll, contact Sheegow Academy and the team will help you.
+          </p>
+
+          <div className="mt-4 flex flex-col gap-2">
+            <Button
+              onClick={() => router.push("/my-courses")}
+              className="w-full gap-2 bg-gradient-to-r from-indigo-500 to-indigo-600 shadow-lg shadow-indigo-500/30 hover:from-indigo-600 hover:to-indigo-700"
+            >
+              <BookOpen className="h-4 w-4" /> {t("nav.myCourses")}
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => router.push("/contact")}
+              className="w-full gap-2"
+            >
+              <Mail className="h-4 w-4" /> Contact Sheegow Academy
+            </Button>
+          </div>
+
+          <Separator className="my-4" />
+
+          <div className="space-y-2.5">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {t("course.includes")}
+            </p>
+            {[
+              { icon: Video, label: `${course.duration * 4}+ live class hours` },
+              { icon: MessageSquare, label: "Real-time chat support" },
+              { icon: Award, label: "Certificate of completion" },
+              { icon: Users, label: "Access to student community" },
+            ].map(({ icon: Icon, label }, i) => (
+              <div key={i} className="flex items-center gap-2.5 text-sm">
+                <Icon className="h-4 w-4 shrink-0 text-indigo-500" />
+                <span className="text-foreground">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Card>
+    );
+  }
+
   const enrollLabel = prereqBlocksEnroll && prerequisiteTitle
     ? t("courseDetail.completePrereqFirst", { title: prerequisiteTitle })
     : course.price === 0
