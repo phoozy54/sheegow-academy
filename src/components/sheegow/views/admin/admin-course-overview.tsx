@@ -437,7 +437,7 @@ function LiveRow({
             </span>
             <span className="inline-flex items-center gap-1">
               <Users className="h-3 w-3" />
-              {liveClass.attendanceCount} recorded · {liveClass.attendeeCount} joined
+              {liveClass.attendanceCount} {t("admin.courseOverview.recorded")} · {liveClass.attendeeCount} {t("admin.courseOverview.joined")}
             </span>
           </div>
         </div>
@@ -587,7 +587,7 @@ function CourseOverviewCard({
             className="inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-indigo-600"
           >
             <ClipboardList className="h-4 w-4 text-indigo-600" />
-            Work plan ({course.workItems.length})
+            {t("admin.courseOverview.workPlan")} ({course.workItems.length})
             {workExpanded ? (
               <ChevronDown className="h-4 w-4 text-muted-foreground" />
             ) : (

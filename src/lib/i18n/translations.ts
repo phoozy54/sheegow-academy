@@ -2235,6 +2235,9 @@ export const translations: Record<Locale, Record<string, string>> = {
     "admin.gradebookPage.quizPassRate": "Quiz pass rate",
     "admin.gradebookPage.avgProgress": "Avg. progress",
     "admin.gradebookPage.submissionsGraded": "Submissions graded",
+    "admin.courseOverview.workPlan": "Work plan",
+    "admin.courseOverview.recorded": "recorded",
+    "admin.courseOverview.joined": "joined",
   },
   so: {
     "nav.home": "Bogga Hore",
@@ -4349,6 +4352,9 @@ export const translations: Record<Locale, Record<string, string>> = {
     "admin.gradebookPage.quizPassRate": "Heerka gudbinta imtixaannada",
     "admin.gradebookPage.avgProgress": "Celceliska horumarka",
     "admin.gradebookPage.submissionsGraded": "Shaqooyin la qiimeeyay",
+    "admin.courseOverview.workPlan": "Qorshaha shaqada",
+    "admin.courseOverview.recorded": "la diiwaangeliyay",
+    "admin.courseOverview.joined": "ku biiray",
   },
   ar: {
     "nav.home": "الرئيسية",
@@ -6445,5 +6451,8 @@ export const translations: Record<Locale, Record<string, string>> = {
     "admin.gradebookPage.quizPassRate": "معدل النجاح في الاختبارات",
     "admin.gradebookPage.avgProgress": "متوسط التقدم",
     "admin.gradebookPage.submissionsGraded": "التقديمات المصححة",
+    "admin.courseOverview.workPlan": "خطة العمل",
+    "admin.courseOverview.recorded": "مسجل",
+    "admin.courseOverview.joined": "انضم",
   },
 };
