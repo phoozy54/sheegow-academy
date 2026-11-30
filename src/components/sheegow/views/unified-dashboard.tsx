@@ -401,7 +401,7 @@ export function UnifiedDashboard() {
                   )}
                 >
                   <item.icon className="h-3.5 w-3.5" />
-                  {item.label}
+                  {t(item.label)}
                 </button>
               );
             })}

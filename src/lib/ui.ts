@@ -1,6 +1,7 @@
 // UI helpers for SHEEGOW ACADEMY
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { getCurrentLocale } from "@/lib/i18n/locale-state";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -22,16 +23,45 @@ export function formatPrice(price: number): string {
   return `$${price.toFixed(2)}`;
 }
 
-export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
+const SO_MONTHS = [
+  "Jannaayo", "Febraayo", "Maarso", "Abriil", "Maajo", "Juun",
+  "Luulyo", "Agoosto", "Sebtembar", "Oktoobar", "Nofeembar", "Diseembar",
+];
+
+const SO_WEEKDAYS = [
+  "Axad", "Isniin", "Talaado", "Arbaco", "Khamiis", "Jimco", "Sabti",
+];
+
+function localeTag(locale: string): string {
+  if (locale === "so") return "so-SO";
+  if (locale === "ar") return "ar-SA";
+  return "en-US";
+}
+
+function formatSomaliDate(date: Date): string {
+  return `${date.getDate()} ${SO_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+export function formatDate(iso: string, locale = getCurrentLocale()): string {
+  const date = new Date(iso);
+  if (locale === "so") return formatSomaliDate(date);
+  return date.toLocaleDateString(localeTag(locale), {
     month: "short",
     day: "numeric",
     year: "numeric",
   });
 }
 
-export function formatDateTime(iso: string): string {
-  return new Date(iso).toLocaleString("en-US", {
+export function formatDateTime(iso: string, locale = getCurrentLocale()): string {
+  const date = new Date(iso);
+  if (locale === "so") {
+    const time = date.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    return `${SO_WEEKDAYS[date.getDay()]}, ${formatSomaliDate(date)}, ${time}`;
+  }
+  return date.toLocaleString(localeTag(locale), {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -40,22 +70,23 @@ export function formatDateTime(iso: string): string {
   });
 }
 
-export function formatTime(iso: string): string {
-  return new Date(iso).toLocaleTimeString("en-US", {
+export function formatTime(iso: string, locale = getCurrentLocale()): string {
+  return new Date(iso).toLocaleTimeString(localeTag(locale), {
     hour: "2-digit",
     minute: "2-digit",
   });
 }
 
-export function timeAgo(iso: string): string {
+export function timeAgo(iso: string, locale = getCurrentLocale()): string {
   const diff = Date.now() - new Date(iso).getTime();
   const mins = Math.floor(diff / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m ago`;
+  const somali = locale === "so";
+  if (mins < 1) return somali ? "hadda" : "just now";
+  if (mins < 60) return somali ? `${mins} daqiiqo ka hor` : `${mins}m ago`;
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return somali ? `${hours} saacadood ka hor` : `${hours}h ago`;
   const days = Math.floor(hours / 24);
-  return `${days}d ago`;
+  return somali ? `${days} maalmood ka hor` : `${days}d ago`;
 }
 
 export function isLiveNow(scheduledAt: string, duration: number, status: string): boolean {

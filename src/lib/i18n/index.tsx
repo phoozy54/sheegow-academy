@@ -28,6 +28,7 @@ import {
   translations,
   type Locale,
 } from "./translations";
+import { getCurrentLocale, setCurrentLocale } from "./locale-state";
 
 /* ------------------------------------------------------------------ */
 /*  Module-level current locale                                        */
@@ -41,7 +42,7 @@ import {
  * On the server this stays at the default locale forever, which is fine
  * because the server always renders the default-locale strings.
  */
-let currentLocale: Locale = DEFAULT_LOCALE;
+/* The active locale lives in ./locale-state so plain helpers can read it. */
 
 /**
  * Translate a key for the *current* locale. Usable anywhere — inside or
@@ -56,7 +57,7 @@ let currentLocale: Locale = DEFAULT_LOCALE;
  * from a client component instead, which respects the user's preference.
  */
 export function t(key: string, params?: Record<string, string | number>): string {
-  return applyParams(translate(currentLocale, key), params);
+  return applyParams(translate(getCurrentLocale(), key), params);
 }
 
 /** Replace `{name}` placeholders with values from `params`. */
@@ -172,7 +173,7 @@ function subscribeLocale(onChange: () => void): () => void {
 
 /** Persist locale and update <html lang> + <html dir> + data-locale. */
 function applyLocale(locale: Locale) {
-  currentLocale = locale;
+  setCurrentLocale(locale);
   if (typeof document === "undefined") return;
   const meta = LOCALE_META[locale];
   document.documentElement.lang = locale;

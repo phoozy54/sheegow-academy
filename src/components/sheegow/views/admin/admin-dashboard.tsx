@@ -45,7 +45,7 @@ import {
   Legend,
 } from "recharts";
 import { toast } from "sonner";
-import { useT } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 
 const PIE_COLORS = [
   "#6366f1",
@@ -94,7 +94,7 @@ const STAT_CARDS: {
 ];
 
 export function AdminDashboard() {
-  const t = useT();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const [stats, setStats] = useState<Stats | null>(null);
   const [liveClasses, setLiveClasses] = useState<LiveClass[]>([]);
@@ -383,10 +383,10 @@ export function AdminDashboard() {
                   <TableCell className="text-right">
                     <div className="flex flex-col items-end gap-0.5">
                       <span className="text-xs font-medium text-foreground">
-                        {timeAgo(e.enrolledAt)}
+                        {timeAgo(e.enrolledAt, locale)}
                       </span>
                       <span className="text-xs text-muted-foreground">
-                        {formatDate(e.enrolledAt)}
+                        {formatDate(e.enrolledAt, locale)}
                       </span>
                     </div>
                   </TableCell>
@@ -434,7 +434,7 @@ export function AdminDashboard() {
                     {lc.title}
                   </p>
                   <p className="truncate text-xs text-muted-foreground">
-                    {lc.course?.title ?? t("admin.dashboard.noCourse")} · {formatDateTime(lc.scheduledAt)} · {lc.duration}{t("admin.dashboard.m")}
+                    {lc.course?.title ?? t("admin.dashboard.noCourse")} · {formatDateTime(lc.scheduledAt, locale)} · {lc.duration}{t("admin.dashboard.m")}
                   </p>
                 </div>
                 <Badge
@@ -448,7 +448,11 @@ export function AdminDashboard() {
                         : "border-indigo-200 bg-indigo-50 text-indigo-700"
                   )}
                 >
-                  {lc.status}
+                  {lc.status === "live"
+                    ? t("live.live")
+                    : lc.status === "ended"
+                      ? t("live.ended")
+                      : t("live.scheduled")}
                 </Badge>
               </div>
             ))}
