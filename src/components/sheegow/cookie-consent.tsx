@@ -49,7 +49,7 @@ export function CookieConsent() {
                 {t("cookie.descriptionBefore")}
                 <Link
                   href="/privacy"
-                  className="font-medium text-indigo-600 underline-offset-2 hover:underline"
+                  className="font-medium text-indigo-700 underline-offset-2 hover:underline dark:text-indigo-200"
                 >
                   {t("cookie.privacyPolicy")}
                 </Link>

@@ -345,7 +345,7 @@ export function AuthModal() {
                     {t("auth.termsOfService")}
                   </Link>{" "}
                   {t("auth.and")}{" "}
-                  <Link href="/privacy" className="font-medium text-indigo-600 hover:underline">
+                  <Link href="/privacy" className="font-medium text-indigo-700 hover:underline dark:text-indigo-200">
                     {t("auth.privacyPolicy")}
                   </Link>
                 </span>

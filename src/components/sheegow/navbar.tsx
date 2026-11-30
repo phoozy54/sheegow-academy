@@ -139,7 +139,7 @@ export function Navbar() {
                     isTablet ? "px-2.5 text-[13px]" : "px-4 text-sm"
                   } ${
                     active
-                      ? "text-indigo-600"
+                      ? "text-indigo-700 dark:text-indigo-200"
                       : "text-muted-foreground hover:text-foreground"
                   }`
                 }
