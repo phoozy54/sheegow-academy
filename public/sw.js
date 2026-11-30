@@ -9,7 +9,7 @@
 //     generation token prevents an in-flight fetch from recreating them.
 //   - notification URLs are confined to our own origin.
 
-const CACHE_NAME = "sheegow-v6";
+const CACHE_NAME = "sheegow-v7";
 const CACHE_PREFIX = "sheegow-";
 const OFFLINE_URL = "/";
 
@@ -19,6 +19,7 @@ let cacheGeneration = 0;
 const CORE_ASSETS = [
   "/",
   "/manifest.json",
+  "/logo.svg",
   "/icon.svg",
   "/mobile-logo.svg",
   "/logo-lockup.svg",

@@ -6,11 +6,11 @@ type BrandMarkProps = {
   decorative?: boolean;
 };
 
-/** Icon-only mark — the original blue graduation cap with centred play triangle. */
+/** Icon-only mark — the original all-blue tile with white cap and play mark. */
 export function BrandMark({ className, decorative = true }: BrandMarkProps) {
   return (
     <img
-      src="/icon.svg"
+      src="/logo.svg"
       alt={decorative ? "" : "SHEEGOW ACADEMY"}
       aria-hidden={decorative}
       role={decorative ? "presentation" : "img"}

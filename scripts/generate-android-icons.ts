@@ -10,7 +10,7 @@ import sharp from "sharp";
 
 const root = process.cwd();
 const resDir = path.join(root, "android", "app", "src", "main", "res");
-const legacyIcon = path.join(root, "public", "brand", "icon-light.png");
+const legacyIcon = path.join(root, "public", "logo.svg");
 const adaptiveIcon = path.join(root, "public", "icons", "icon-maskable-512.png");
 
 const densities = [
@@ -97,4 +97,4 @@ async function generateSplashes() {
 
 await generateLauncherIcons();
 await generateSplashes();
-console.log("Android brand assets generated from public/brand and public/icons.");
+console.log("Android brand assets generated from public/logo.svg and public/icons.");
