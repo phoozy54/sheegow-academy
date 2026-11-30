@@ -452,7 +452,7 @@ export function AdminCourses() {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, title: e.target.value }))
                 }
-                placeholder="e.g. English Conversation for Beginners"
+                placeholder={t("admin.courseTitlePlaceholder")}
                 required
               />
             </div>

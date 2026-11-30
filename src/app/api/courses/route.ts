@@ -25,6 +25,9 @@ const teacherSelect = {
   profilePicture: true,
 } as const;
 
+/** Upper bound for `?limit=` on this endpoint. */
+const COURSES_MAX_LIMIT = 200;
+
 /** Parse a bounded positive integer from a query string. */
 function boundedInt(
   value: string | null,
@@ -46,7 +49,9 @@ export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const page = boundedInt(searchParams.get("page"), 1, 1000);
-    const limit = boundedInt(searchParams.get("limit"), 10, 50);
+    // Admin pickers (bundles, gradebook, content builder) ask for the full
+    // catalogue in one page, so the ceiling has to cover it.
+    const limit = boundedInt(searchParams.get("limit"), 10, COURSES_MAX_LIMIT);
     if (page === null || limit === null)
       return jsonError("Invalid pagination parameters", 400);
     const level = nonEmpty(searchParams.get("level"));

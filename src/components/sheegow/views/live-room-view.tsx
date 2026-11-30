@@ -1336,7 +1336,7 @@ function PollPanel({
           <Input
             value={pollQuestion}
             onChange={(e) => setPollQuestion(e.target.value)}
-            placeholder="e.g. Which word is a noun?"
+            placeholder={t("liveRoom.pollQuestionPlaceholder")}
             className="h-9 text-sm"
           />
           <div className="grid gap-2 sm:grid-cols-2">

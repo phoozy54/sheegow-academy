@@ -301,7 +301,7 @@ export function AdminLive() {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, title: e.target.value }))
                 }
-                placeholder="e.g. Conversation Practice: Daily Routines"
+                placeholder={t("admin.sessionTitlePlaceholder")}
                 required
               />
             </div>

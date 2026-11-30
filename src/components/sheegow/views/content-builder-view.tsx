@@ -179,7 +179,7 @@ function CreateModuleCard({ courseId, onCreated }: { courseId: string; onCreated
         <Input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="e.g. Unit 1: Greetings & Introductions"
+          placeholder={t("contentBuilder.moduleTitlePlaceholder")}
           className="sm:flex-1"
         />
         <Button
