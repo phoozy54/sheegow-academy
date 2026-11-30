@@ -143,8 +143,8 @@ Manual device checks (all must pass):
 | Target API | Declare API 36. Play requires API 36+ for new apps and updates from 31 Aug 2026. |
 | Privacy Policy | Public URL, linked from `/privacy` and in the Play listing. |
 | Data Safety | Verify and declare auth details, session cookies, chat content, uploads and transient camera/mic use against the live data flows. Do not claim "no data collected" without an audit. |
-| Account deletion | In-app path is implemented in Profile → Danger zone (typed `DELETE` confirmation) with the public URL `/delete-account`; both are linked from `/privacy` and the footer. This code is local and not yet deployed. |
-| Reviewer test account | Create a full-access test account (for example `reviewer@sheegowacademy.com`) and supply its password in App access. |
+| Account deletion | In-app path is implemented in Profile → Danger zone (typed `DELETE` confirmation) with the public URL `/delete-account`; both are linked from `/privacy` and the footer. Deployed to production on 30 Nov 2026 (commit `73d8f2c`) and verified live. |
+| Reviewer test account | Use `play.reviewer@sheegowacademy.com` (role `student`, login verified 30 Nov 2026). Supply its password from the gitignored local credential file in App access. |
 | App access | Mark as "All functionality available" only if no credentials are required; otherwise supply the test account. |
 | Permissions | Explain CAMERA, RECORD_AUDIO and MODIFY_AUDIO_SETTINGS as live-class features; ACCESS_NETWORK_STATE for offline/weak-network UX. |
 | Content rating | Complete the questionnaire, including user-generated chat content. |
@@ -174,20 +174,27 @@ inaccurate. The public Privacy Policy is live at
 `https://www.sheegowacademy.com/privacy`. Verified 30 Nov 2026: `/delete-account`,
 `/privacy` and `/` score 100/100/100 in Lighthouse with no console errors.
 
-### 6.2 Submission blockers confirmed in this audit
+### 6.2 Submission status (updated 30 Nov 2026)
 
-- **Account deletion (code fixed, deploy pending):** `DELETE /api/users/me`
-  now lets a signed-in non-admin user remove their own account with a typed
-  `DELETE` confirmation; Prisma cascades their learning data and auth cookies
-  are cleared. The public URL is `https://www.sheegowacademy.com/delete-account`
-  once the web build is deployed. The reviewer account must be a student or
-  teacher, not an admin.
-- **Reviewer access:** no full-access reviewer account was supplied, and no
-  Play Console session or Google credentials are configured on this
-  workstation.
-- **Store listing:** short/full description, 512 px icon, feature graphic and
-  device screenshots are not yet confirmed.
+- **Account deletion — done:** `DELETE /api/users/me` lets a signed-in non-admin
+  user remove their own account with a typed `DELETE` confirmation; Prisma
+  cascades their learning data and auth cookies are cleared. The public URL
+  `https://www.sheegowacademy.com/delete-account` is live and browser-verified
+  in EN/SO/AR with no console errors. Deployed via `73d8f2c`.
+- **Reviewer account — done:** `play.reviewer@sheegowacademy.com`, role
+  `student`, random strong password stored in the gitignored
+  `.play-reviewer-credentials.txt`; login returned `200 role=student`. No
+  admin or super-admin account was created or used.
+- **Play Console access — blocked:** `https://play.google.com/console/`
+  redirects to a public Google business page; no Google session or credentials
+  are configured on this workstation. The release owner must grant access
+  before the AAB can be uploaded and Data Safety / App access can be submitted.
+- **Store listing — needs assets:** short/full description, 512 px icon,
+  feature graphic and device screenshots are not yet confirmed.
 
-No commit, push, deploy or Play Console upload is included here. Build and
-upload only after the release owner has approved the AAB, the declarations and
-the account-deletion path.
+The signed AAB is built locally at
+`android/app/build/outputs/bundle/release/app-release.aab` (signer
+`CN=Sheegow Academy`, SHA256
+`01:F7:A2:9E:15:D5:C2:AF:F3:7A:B3:F6:D5:92:E2:65:16:46:4F:20:5D:2F:D4:40:C7:31:C7:23:3F:7E:32:12`).
+No Play Console upload has been attempted. Upload only after the release owner
+has granted access, supplied the store assets and approved the declarations.
