@@ -2551,7 +2551,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     "search.viewAll": "Eeg dhammaan natiijooyinka",
     "home.heroBadge": "fasallada tooska ah Ingiriis ah oo macallimiin khibrad leh",
     "home.heroTitle1": "Ku hadal Ingiriis si kalsooni leh",
-    "home.heroTitleHighlight": "Fasallada tooska ah",
+    "home.heroTitleHighlight": "gudaha fasallada tooska ah",
     "home.heroImageAlt":
       "Macallin Ingiriis ah oo dhoola cadeynaya oo hogaaminaya fasal toos ah",
     "home.heroDesc": "La hadal macallin dhab ah casharkaaga koowaad. Fasallo yaryar oo wada-hadal ku saleysan oo kaa caawinaya inaad si cad ugu hadashid shaqada, imtixaannada iyo nolosha maalinlaha ah — adigoo ku celinaya jawaabta macallinka.",
@@ -2572,7 +2572,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     "home.progress": "Habayn",
     "home.continueLesson": "Sii wad casharka",
     "home.featuresEyebrow": "Waa maxay SHEEGOW",
-    "home.featuresTitle": "Loo sameeyay hadalka, ma keliya daawashada",
+    "home.featuresTitle": "Waxaa loo sameeyay hadalka, ma aha kaliya daawashada.",
     "home.featuresDesc": "Hannaan la xaqiijiyay: macallin dhab ah, koox yar iyo fursad aad ku hadasho cashar kasta.",
     "home.featureExpertTeacherTitle": "Macallin Khibrad Leh",
     "home.featureExpertTeacherDesc": "Baro Ciise Mohamed Sheeq (SHEEGOW) la dhistay — khabiir Ingiriis oo heysa digri jaamacad iyo 15 sano oo khibrad barasho ah.",
@@ -2581,7 +2581,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     "home.popularCoursesTitle": "Koorsooyinka tooska ah ee ardaydu jecel yihiin",
     "home.viewAllCourses": "Eeg dhammaan koorsooyinka",
     "home.howItWorksEyebrow": "Sidee loo shaqeeyo",
-    "home.howItWorksTitle": "Saddex tallaabo oo kalsooni Ingiriis ah",
+    "home.howItWorksTitle": "Saddex tallaabo oo ku baranaysid Ingiriis si kalsooni leh",
     "home.howItWorksDesc": "Cashar kastu waa toos macallinkaaga — ma jiro video duuban.",
     "home.step1Title": "Dooro koorsooyinkaaga",
     "home.step1Desc": "Dooro heerka kuu habboon — bilow, dhexe, IELTS, ganacsi ama carruur.",
@@ -3741,7 +3741,7 @@ export const translations: Record<Locale, Record<string, string>> = {
       "Xogta bogga maamulka lama soo dejin karo. Fadlan mar kale isku day.",
     "admin.dashboard.noRevenueData": "Weli xog dakhli ma jiro",
     "admin.dashboard.noEnrollmentsData": "Weli qoritaan ma jiro",
-    "admin.dashboard.m": "d",
+    "admin.dashboard.m": " daqiiqo",
 
     /* Admin bundles */
     "admin.bundles.searchPlaceholder": "Raadi bundles magaca...",
