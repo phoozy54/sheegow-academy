@@ -2231,6 +2231,10 @@ export const translations: Record<Locale, Record<string, string>> = {
     "admin.gradebookPage.noCourses": "No courses available. Create a course first to view its gradebook.",
     "admin.gradebookPage.notSubmitted": "not submitted",
     "admin.gradebookPage.noStudents": "No enrolled students yet.",
+    "admin.gradebookPage.pickCourse": "Pick a course above to see its gradebook.",
+    "admin.gradebookPage.quizPassRate": "Quiz pass rate",
+    "admin.gradebookPage.avgProgress": "Avg. progress",
+    "admin.gradebookPage.submissionsGraded": "Submissions graded",
   },
   so: {
     "nav.home": "Bogga Hore",
@@ -4341,6 +4345,10 @@ export const translations: Record<Locale, Record<string, string>> = {
     "admin.gradebookPage.noCourses": "Koorso lama heli karo. Samee koorso marka hore si aad u aragto buugga qiimeynta.",
     "admin.gradebookPage.notSubmitted": "lama gudbin",
     "admin.gradebookPage.noStudents": "Weli arday qoran ma jiro.",
+    "admin.gradebookPage.pickCourse": "Dooro koorso kore si aad u aragto buugga qiimeynta.",
+    "admin.gradebookPage.quizPassRate": "Heerka gudbinta imtixaannada",
+    "admin.gradebookPage.avgProgress": "Celceliska horumarka",
+    "admin.gradebookPage.submissionsGraded": "Shaqooyin la qiimeeyay",
   },
   ar: {
     "nav.home": "الرئيسية",
@@ -6433,5 +6441,9 @@ export const translations: Record<Locale, Record<string, string>> = {
     "admin.gradebookPage.noCourses": "لا توجد دورات متاحة. أنشئ دورة أولاً لعرض سجل درجاتها.",
     "admin.gradebookPage.notSubmitted": "لم يتم التقديم",
     "admin.gradebookPage.noStudents": "لا يوجد طلاب مسجلون بعد.",
+    "admin.gradebookPage.pickCourse": "اختر دورة أعلاه لعرض سجل درجاتها.",
+    "admin.gradebookPage.quizPassRate": "معدل النجاح في الاختبارات",
+    "admin.gradebookPage.avgProgress": "متوسط التقدم",
+    "admin.gradebookPage.submissionsGraded": "التقديمات المصححة",
   },
 };

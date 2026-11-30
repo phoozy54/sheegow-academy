@@ -600,7 +600,7 @@ function CourseOverviewCard({
             className="inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-indigo-600"
           >
             <GraduationCap className="h-4 w-4 text-indigo-600" />
-            Enrolled students ({course.enrolledCount})
+            {t("admin.courseOverview.enrolledStudents")} ({course.enrolledCount})
             {expanded ? (
               <ChevronDown className="h-4 w-4 text-muted-foreground" />
             ) : (

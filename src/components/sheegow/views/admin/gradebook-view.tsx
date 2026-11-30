@@ -182,7 +182,7 @@ export function GradebookView() {
         <EmptyState
           icon={GraduationCap}
           title={t("gradebook.selectCourse")}
-          description="Pick a course above to see its gradebook."
+          description={t("admin.gradebookPage.pickCourse")}
         />
       ) : loading ? (
         <Card className="p-4">
@@ -197,7 +197,7 @@ export function GradebookView() {
         <EmptyState
           icon={Inbox}
           title={t("gradebook.noData")}
-          description="There are no enrolled students or graded items in this course yet."
+          description={t("gradebook.noEnrolledStudents")}
         />
       ) : (
         <GradebookContent data={data} />
@@ -226,7 +226,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
         <SummaryTile
           icon={CheckCircle2}
           color="indigo"
-          label="Quiz pass rate"
+          label={t("admin.gradebookPage.quizPassRate")}
           value={
             summary.passRate == null ? "—" : `${summary.passRate}%`
           }
@@ -234,7 +234,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
         <SummaryTile
           icon={Award}
           color="amber"
-          label="Avg. progress"
+          label={t("admin.gradebookPage.avgProgress")}
           value={
             summary.averageProgress == null
               ? "—"
@@ -244,7 +244,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
         <SummaryTile
           icon={ClipboardList}
           color="violet"
-          label="Submissions graded"
+          label={t("admin.gradebookPage.submissionsGraded")}
           value={`${summary.gradedSubmissions} / ${
             summary.gradedSubmissions + summary.pendingSubmissions
           }`}
