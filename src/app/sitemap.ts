@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/live-classes",
     "/privacy",
     "/terms",
+    "/delete-account",
     ...Object.values(LANDING_PAGES).map((page) => page.path),
   ];
 

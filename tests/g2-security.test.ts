@@ -235,7 +235,9 @@ describe("G2 / AUTH-3 — signed rotation cursor", () => {
   it("refresh route revokes on reuse and rate-limits both connection and user", async () => {
     const source = await read("../src/app/api/auth/refresh/route.ts");
     expect(source).toContain(classifyRotation.name);
-    expect(source).toContain("payload.jti,\n      payload.userId,\n      payload.familyId");
+    expect(source.replace(/\r\n/g, "\n")).toContain(
+      "payload.jti,\n      payload.userId,\n      payload.familyId"
+    );
     expect(source).toContain('if (decision === "reuse")');
     expect(source).toContain("revokeUserSessions(user.id)");
     expect(source).toContain("await clearAuthCookies()");

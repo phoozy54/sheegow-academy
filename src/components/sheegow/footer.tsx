@@ -38,6 +38,7 @@ export function Footer() {
     { labelKey: "footer.becomeTeacher", href: "/teach" },
     { labelKey: "footer.terms", href: "/terms" },
     { labelKey: "footer.privacyPolicy", href: "/privacy" },
+    { labelKey: "footer.deleteAccount", href: "/delete-account" },
   ];
 
   return (
@@ -107,7 +108,6 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link
               href="/"
-              aria-label={t("nav.homeAria")}
               className="mb-4 inline-flex"
               onClick={() => {
                 if (typeof window !== "undefined" && window.location.pathname === "/") {
@@ -235,7 +235,7 @@ export function Footer() {
             {t("footer.rights")} {new Date().getFullYear()} SHEEGOW ACADEMY. {t("footer.builtWith")}
           </p>
           <p className="text-xs text-muted-foreground">
-            {t("footer.madeWith")} <span className="text-indigo-700">{t("footer.liveClasses")}</span>, {t("footer.notRecorded")}.
+            {t("footer.madeWith")} <span className="text-indigo-700 dark:text-indigo-300">{t("footer.liveClasses")}</span>, {t("footer.notRecorded")}.
           </p>
         </div>
       </div>

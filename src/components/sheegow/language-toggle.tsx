@@ -48,7 +48,7 @@ export function LanguageToggle({
         <Button
           variant="ghost"
           size="sm"
-          aria-label={t("language.change")}
+          aria-label={`${t("language.change")}: ${meta.nativeLabel} (${displayLocale})`}
           className={cn(
             "gap-1.5 rounded-full px-2.5 text-sm font-medium text-muted-foreground hover:text-foreground",
             className,

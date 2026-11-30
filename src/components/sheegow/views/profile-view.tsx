@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { api, ApiError } from "@/lib/api";
 import { isValidSomaliPhone, normalizeSomaliPhone } from "@/lib/phone";
@@ -43,7 +45,6 @@ import {
   Lock,
   Bell,
   Trash2,
-  Shield,
   Check,
   Loader2,
   LogIn,
@@ -64,6 +65,7 @@ const LEVELS = [
 
 export function ProfileView() {
   const t = useT();
+  const router = useRouter();
   const { user, authLoading, openAuthModal, setUser } = useStore();
   const [savingAccount, setSavingAccount] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
@@ -87,6 +89,27 @@ export function ProfileView() {
 
   // Danger zone
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
+  const [deletingAccount, setDeletingAccount] = useState(false);
+
+  const handleDeleteAccount = async () => {
+    if (deleteConfirm !== "DELETE" || deletingAccount) return;
+    setDeletingAccount(true);
+    try {
+      await api.deleteMyAccount(deleteConfirm);
+      setUser(null);
+      toast.success(t("profile.deleteAccountSuccess"));
+      router.replace("/");
+    } catch (e) {
+      toast.error(
+        e instanceof ApiError ? e.message : "Could not delete the account"
+      );
+    } finally {
+      setDeletingAccount(false);
+      setDeleteOpen(false);
+      setDeleteConfirm("");
+    }
+  };
 
   useEffect(() => {
     if (!user) return;
@@ -570,11 +593,17 @@ export function ProfileView() {
                   className="gap-1.5 sm:shrink-0"
                 >
                   <Trash2 className="h-4 w-4" />
-                  Delete account
+                  {t("profile.deleteAccount")}
                 </Button>
               </div>
 
-              <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+              <Dialog
+                open={deleteOpen}
+                onOpenChange={(open) => {
+                  setDeleteOpen(open);
+                  if (!open) setDeleteConfirm("");
+                }}
+              >
                 <DialogContent className="max-h-[90vh] max-w-md overflow-y-auto">
                   <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 text-red-700">
@@ -585,29 +614,44 @@ export function ProfileView() {
                       {t("profile.deleteAccountConfirm")}
                     </DialogDescription>
                   </DialogHeader>
-                  <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-                    <Shield className="mb-1 inline h-4 w-4" /> Account deletion
-                    is disabled in this demo environment.
+                  <div className="space-y-3">
+                    <Label htmlFor="delete-account-confirm">
+                      {t("profile.deleteAccountLabel")}
+                    </Label>
+                    <Input
+                      id="delete-account-confirm"
+                      value={deleteConfirm}
+                      onChange={(e) => setDeleteConfirm(e.target.value)}
+                      placeholder="DELETE"
+                      autoComplete="off"
+                      disabled={deletingAccount}
+                    />
+                    <Link
+                      href="/delete-account"
+                      className="text-xs text-indigo-600 underline"
+                    >
+                      {t("profile.deleteAccountLearn")}
+                    </Link>
                   </div>
                   <DialogFooter className="gap-2 sm:flex-row">
                     <Button
                       variant="outline"
                       onClick={() => setDeleteOpen(false)}
+                      disabled={deletingAccount}
                       className="sm:flex-1"
                     >
-                      Cancel
+                      {t("common.cancel")}
                     </Button>
                     <Button
                       variant="destructive"
-                      onClick={() => {
-                        setDeleteOpen(false);
-                        toast.error(
-                          "Account deletion is disabled in demo"
-                        );
-                      }}
+                      onClick={handleDeleteAccount}
+                      disabled={deleteConfirm !== "DELETE" || deletingAccount}
                       className="sm:flex-1"
                     >
-                      I understand, delete
+                      {deletingAccount && (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      )}
+                      {t("profile.deleteAccount")}
                     </Button>
                   </DialogFooter>
                 </DialogContent>

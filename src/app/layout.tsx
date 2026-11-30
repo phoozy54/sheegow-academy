@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import { cookies, headers } from "next/headers";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
@@ -14,6 +14,7 @@ import {
   type Locale,
 } from "@/lib/i18n/translations";
 import { CompareTray } from "@/components/sheegow/compare-tray";
+import { NativeShell } from "@/components/sheegow/native-shell";
 import {
   OG_IMAGE,
   SITE_NAME,
@@ -23,13 +24,19 @@ import {
   websiteJsonLd,
 } from "@/lib/seo";
 
-const poppins = Poppins({
+/** Self-hosted Poppins: builds stay offline and the brand font is unchanged. */
+const poppins = localFont({
+  src: [
+    { path: "../../public/fonts/poppins-latin-300.woff2", weight: "300", style: "normal" },
+    { path: "../../public/fonts/poppins-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/poppins-latin-500.woff2", weight: "500", style: "normal" },
+    { path: "../../public/fonts/poppins-latin-600.woff2", weight: "600", style: "normal" },
+    { path: "../../public/fonts/poppins-latin-700.woff2", weight: "700", style: "normal" },
+    { path: "../../public/fonts/poppins-latin-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
-  // Preconnect for faster font loading on mobile
-  adjustFontFallback: true,
+  adjustFontFallback: "Arial",
 });
 
 const LOCALE_COOKIE = "sheegow_locale";
@@ -154,6 +161,7 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={jsonLdScript([
             organizationJsonLd(),
             websiteJsonLd(),
@@ -164,6 +172,7 @@ export default async function RootLayout({
             is no English flash and no RTL layout flip. CSP requires the nonce. */}
         <script
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `try{var m=document.cookie.match(/(?:^|; )sheegow_locale=(en|so|ar)(?:;|$)/);if(m){var l=m[1],d=document.documentElement;d.lang=l;d.setAttribute('dir',l==='ar'?'rtl':'ltr');d.setAttribute('data-locale',l)}}catch(e){}`,
           }}
@@ -173,11 +182,12 @@ export default async function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="SHEEGOW" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <link rel="apple-touch-icon" href="/icon-app.png" />
-        <link rel="apple-touch-icon" sizes="1216x1280" href="/icon-app.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512.png" />
         {/* Service worker registration — CSP-1: nonce is required */}
         <script
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})})}`,
           }}
@@ -202,10 +212,12 @@ export default async function RootLayout({
         >
           <I18nProvider initialLocale={initialLocale}>
             <DeviceProvider>
-              {children}
-              <CompareTray />
-              <Toaster />
-              <SonnerToaster richColors position="top-right" />
+              <NativeShell>
+                {children}
+                <CompareTray />
+                <Toaster />
+                <SonnerToaster richColors position="top-right" />
+              </NativeShell>
             </DeviceProvider>
           </I18nProvider>
         </ThemeProvider>

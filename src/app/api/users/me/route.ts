@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { logger } from "@/lib/logger";
-import { requireAuth, sessionVersionOf, setAuthCookies } from "@/lib/auth";
+import {
+  clearAuthCookies,
+  requireAuth,
+  sessionVersionOf,
+  setAuthCookies,
+} from "@/lib/auth";
 import { jsonError, safeBody, handleAuthError } from "@/lib/api-helpers";
 import { isValidSomaliPhone, normalizeSomaliPhone } from "@/lib/phone";
 import { allocateUsername, usernameErrorResponse } from "@/lib/username";
@@ -136,6 +141,49 @@ export async function PATCH(req: Request) {
     const authErr = handleAuthError(e);
     if (authErr) return authErr;
     logger.error("[users/me/patch]", "request failed", e);
+    return jsonError("Internal server error", 500);
+  }
+}
+
+/**
+ * DELETE /api/users/me
+ * Self-service account deletion, as required for Play Console.
+ *
+ * The caller must be signed in and send an explicit confirmation token.
+ * Privileged operational accounts are excluded because deleting them would
+ * remove course announcements and leave classes without an owner; those
+ * accounts are removed through the admin workflow instead.
+ *
+ * The Prisma schema cascades the user's enrollments, payments, progress,
+ * messages, certificates, notes, votes and notifications. Relations that
+ * point at a teacher (courses, live classes, reviewed applications) become
+ * null. Finally the auth cookies are cleared on this device.
+ */
+export async function DELETE(req: Request) {
+  try {
+    const user = await requireAuth();
+
+    if (["admin", "super_admin"].includes(user.role)) {
+      return jsonError(
+        "Admin accounts are removed by the operations team. Please contact support.",
+        403
+      );
+    }
+
+    const body = await safeBody<{ confirm?: string }>(req);
+    if (body?.confirm !== "DELETE") {
+      return jsonError("Type DELETE to confirm account removal", 400);
+    }
+
+    await db.user.delete({ where: { id: user.id } });
+    await clearAuthCookies();
+
+    logger.info("[users/me/delete]", "account deleted", { userId: user.id });
+    return NextResponse.json({ success: true });
+  } catch (e) {
+    const authErr = handleAuthError(e);
+    if (authErr) return authErr;
+    logger.error("[users/me/delete]", "request failed", e);
     return jsonError("Internal server error", 500);
   }
 }

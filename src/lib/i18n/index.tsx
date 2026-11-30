@@ -206,13 +206,8 @@ export function I18nProvider({
   );
   const [hydrated, setHydrated] = React.useState(false);
 
-  // Client-only initialisation of the standalone t() mirror. Never do this
-  // on the server: a module-level value would leak across requests.
-  const initialised = React.useRef(false);
-  if (!initialised.current && typeof window !== "undefined") {
-    initialised.current = true;
-    currentLocale = initialLocale;
-  }
+  // The standalone t() mirror is initialised in the effect below, never
+  // during render: a module-level value must not be mutated by rendering.
 
   const setLocale = React.useCallback((next: Locale) => {
     applyLocale(next);

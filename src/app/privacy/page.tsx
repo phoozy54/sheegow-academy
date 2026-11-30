@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import Link from "next/link";
 import { SeoShell } from "@/components/sheegow/seo/seo-shell";
 import { pageMeta } from "@/lib/seo";
 
@@ -21,7 +22,7 @@ export default function PrivacyPage() {
         <a className="underline" href="mailto:info@sheegowacademy.com">
           info@sheegowacademy.com
         </a>
-        . Last updated: 21 November 2026.
+        . Last updated: 30 November 2026.
       </p>
 
       <h2 className="mt-8 text-xl font-semibold">1. What we collect</h2>
@@ -91,6 +92,20 @@ export default function PrivacyPage() {
       <p className="mt-3 text-muted-foreground">
         If this policy changes materially, we will update this page and the
         date above.
+      </p>
+
+      <h2 className="mt-8 text-xl font-semibold">8. Account deletion</h2>
+      <p className="mt-3 text-muted-foreground">
+        You can delete your account in the app or website: sign in, open your
+        profile, choose the Danger zone tab and select Delete account. Email{" "}
+        <a className="underline" href="mailto:info@sheegowacademy.com">
+          info@sheegowacademy.com
+        </a>{" "}
+        if you cannot sign in. Full instructions are at{" "}
+        <Link className="underline" href="/delete-account">
+          /delete-account
+        </Link>
+        .
       </p>
       </div>
     </SeoShell>

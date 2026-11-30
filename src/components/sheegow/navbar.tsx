@@ -101,7 +101,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
+        className={`sticky top-0 z-50 w-full border-b pt-safe transition-all duration-300 ${
           scrolled
             ? "bg-background/85 backdrop-blur-lg shadow-sm"
             : "bg-background/60 backdrop-blur-md"
@@ -114,7 +114,6 @@ export function Navbar() {
         >
           <Link
             href="/"
-            aria-label={t("nav.homeAria")}
             className="shrink-0 transition-transform hover:scale-[1.02]"
             onClick={() => {
               // If already on home, scroll to top instead of reloading
@@ -259,7 +258,7 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[85vw] max-w-sm overflow-y-auto p-0">
               <SheetTitle className="mb-6">
-                <Link href="/" aria-label={t("nav.homeAria")}>
+                <Link href="/">
                   <LogoImage className="scale-95 origin-left" />
                 </Link>
               </SheetTitle>

@@ -6,7 +6,7 @@ type BrandMarkProps = {
   decorative?: boolean;
 };
 
-/** Icon-only mark — purple/gold open book with flowing pages and a sparkle star. */
+/** Icon-only mark — the original blue graduation cap with centred play triangle. */
 export function BrandMark({ className, decorative = true }: BrandMarkProps) {
   return (
     <img

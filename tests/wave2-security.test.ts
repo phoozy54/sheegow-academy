@@ -162,3 +162,47 @@ describe("PAY-1 — checkout idempotency + one-time coupon", () => {
     expect(bundle).toContain('kind: "coupon_invalid"');
   });
 });
+
+describe("ACCOUNT-DELETE — self-service removal", () => {
+  it("server_requires_confirmation_and_clears_session", async () => {
+    const route = await read("../src/app/api/users/me/route.ts");
+    expect(route).toContain("DELETE /api/users/me");
+    expect(route).toContain('body?.confirm !== "DELETE"');
+    expect(route).toContain('["admin", "super_admin"].includes(user.role)');
+    expect(route).toContain("db.user.delete({ where: { id: user.id } })");
+    expect(route).toContain("await clearAuthCookies()");
+  });
+
+  it("client_requires_typed_confirmation_and_public_policy", async () => {
+    const profile = await read(
+      "../src/components/sheegow/views/profile-view.tsx"
+    );
+    expect(profile).toContain("api.deleteMyAccount(deleteConfirm)");
+    expect(profile).toContain('deleteConfirm !== "DELETE"');
+    expect(profile).toContain('href="/delete-account"');
+
+    const policy = await read(
+      "../src/components/sheegow/delete-account-content.tsx"
+    );
+    const strings = await read("../src/lib/i18n/translations.ts");
+    expect(strings).toContain("type DELETE to confirm");
+    expect(policy).toContain("info@sheegowacademy.com");
+  });
+});
+
+describe("A11Y — public shell", () => {
+  it("skip_link_target_and_named_controls_match_visible_text", async () => {
+    const shell = await read("../src/components/sheegow/seo/seo-shell.tsx");
+    expect(shell).toContain('<main id="main-content"');
+
+    const navbar = await read("../src/components/sheegow/navbar.tsx");
+    expect(navbar).not.toContain('aria-label={t("nav.homeAria")}');
+
+    const language = await read(
+      "../src/components/sheegow/language-toggle.tsx"
+    );
+    expect(language).toContain(
+      'aria-label={`${t("language.change")}: ${meta.nativeLabel} (${displayLocale})`}'
+    );
+  });
+});

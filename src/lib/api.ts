@@ -441,6 +441,14 @@ export const api = {
   deleteUser: (id: string) =>
     request<{ success: boolean }>(`/api/users/${id}`, { method: "DELETE" }),
 
+  deleteMyAccount: (confirm: string) =>
+    authChanging(() =>
+      request<{ success: boolean }>("/api/users/me", {
+        method: "DELETE",
+        body: JSON.stringify({ confirm }),
+      })
+    ),
+
   createUser: (body: {
     fullName: string;
     email: string;

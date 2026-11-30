@@ -1,6 +1,6 @@
 "use client";
 
-import { Navbar } from "@/components/sheegow/navbar";
+import { PublicNavbar } from "@/components/sheegow/public-navbar";
 import { Footer } from "@/components/sheegow/footer";
 import { CookieConsent } from "@/components/sheegow/cookie-consent";
 import { HomeView } from "@/components/sheegow/views/home-view";
@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
       <ReferralBanner />
-      <Navbar />
+      <PublicNavbar />
       <main id="main-content" className="flex-1">
         <HomeView />
       </main>
