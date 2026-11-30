@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 180" width="100%" height="100%">
+  <defs>
+    <linearGradient id="webGold" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D99B26"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="webPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="webBlue" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon Group -->
+  <g transform="translate(15, 10) scale(0.32)">
+    <!-- Book Left Wing -->
+    <path d="M256 380 C215 340, 145 320, 88 332 L88 215 C145 203, 215 223, 256 265 Z" fill="none" stroke="url(#webPurple)" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M256 345 C220 312, 165 296, 118 304" fill="none" stroke="url(#webPurple)" stroke-width="15" stroke-linecap="round"/>
+
+    <!-- Book Right Wing -->
+    <path d="M256 380 C297 340, 367 320, 424 332 L424 215 C367 203, 297 223, 256 265 Z" fill="none" stroke="url(#webGold)" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M256 345 C292 312, 347 296, 394 304" fill="none" stroke="url(#webGold)" stroke-width="15" stroke-linecap="round"/>
+
+    <!-- Dynamic Waves -->
+    <path d="M242 235 C210 190, 165 182, 142 198 C175 162, 222 172, 248 210 Z" fill="url(#webGold)"/>
+    <path d="M266 232 C295 195, 338 182, 362 152 C352 198, 308 218, 272 248 Z" fill="url(#webBlue)"/>
+    <path d="M254 205 C235 170, 198 162, 178 170 C205 148, 242 156, 260 186 Z" fill="url(#webBlue)"/>
+
+    <!-- Sparkle Star -->
+    <path d="M362 85 Q362 136 413 136 Q362 136 362 187 Q362 136 311 136 Q362 136 362 85 Z" fill="url(#webGold)"/>
+  </g>
+
+  <!-- Brand Typography -->
+  <text x="180" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="3" fill="#0B193C">
+    SHEEGOW
+  </text>
+  <text x="184" y="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="600" font-size="28" letter-spacing="14" fill="#1E293B">
+    ACADEMY
+  </text>
+</svg>

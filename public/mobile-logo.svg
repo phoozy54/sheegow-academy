@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B193C"/>
+      <stop offset="100%" stop-color="#050D21"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D99B26"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+    <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- App Icon Rounded Background -->
+  <rect width="512" height="512" rx="115" fill="url(#bgGrad)"/>
+
+  <!-- Book Left Wing (Purple) -->
+  <path d="M256 380 C215 340, 145 320, 88 332 L88 215 C145 203, 215 223, 256 265 Z" fill="none" stroke="url(#purpleGrad)" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M256 345 C220 312, 165 296, 118 304" fill="none" stroke="url(#purpleGrad)" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Book Right Wing (Gold) -->
+  <path d="M256 380 C297 340, 367 320, 424 332 L424 215 C367 203, 297 223, 256 265 Z" fill="none" stroke="url(#goldGrad)" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M256 345 C292 312, 347 296, 394 304" fill="none" stroke="url(#goldGrad)" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Dynamic Flowing Pages / Waves -->
+  <path d="M242 235 C210 190, 165 182, 142 198 C175 162, 222 172, 248 210 Z" fill="url(#goldGrad)"/>
+  <path d="M266 232 C295 195, 338 182, 362 152 C352 198, 308 218, 272 248 Z" fill="url(#blueGrad)"/>
+  <path d="M254 205 C235 170, 198 162, 178 170 C205 148, 242 156, 260 186 Z" fill="url(#blueGrad)"/>
+
+  <!-- Glowing Sparkle Star -->
+  <path d="M362 92 Q362 136 406 136 Q362 136 362 180 Q362 136 318 136 Q362 136 362 92 Z" fill="url(#goldGrad)" filter="url(#starGlow)"/>
+</svg>

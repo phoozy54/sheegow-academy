@@ -6,7 +6,7 @@ type BrandMarkProps = {
   decorative?: boolean;
 };
 
-/** Icon-only mark — graduation cap + play button + amber tassel. */
+/** Icon-only mark — purple/gold open book with flowing pages and a sparkle star. */
 export function BrandMark({ className, decorative = true }: BrandMarkProps) {
   return (
     <img
@@ -21,46 +21,16 @@ export function BrandMark({ className, decorative = true }: BrandMarkProps) {
 }
 
 /**
- * Full brand lockup: icon + "SHEEGOW ACADEMY" text.
- * Clicking anywhere on it (icon or text) navigates to home.
- * The entire component is wrapped in a Link by the parent (navbar/footer),
- * but we also make the icon clickable directly via pointer-events-none on
- * the img so the parent Link receives the click.
+ * Full brand lockup — the supplied SVG carries both the mark and the wordmark.
+ * The parent wraps this in a Link; pointer-events-none keeps the whole lockup clickable.
  */
-export function BrandLockup({
-  className,
-  onDark = false,
-}: {
-  className?: string;
-  onDark?: boolean;
-}) {
+export function BrandLockup({ className }: { className?: string }) {
   return (
-    <span className={cn("flex items-center gap-2.5 cursor-pointer select-none", className)}>
-      <img
-        src="/icon.svg"
-        alt=""
-        aria-hidden="true"
-        className="h-10 w-10 shrink-0 rounded-xl shadow-lg object-cover pointer-events-none"
-        draggable={false}
-      />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "text-lg font-extrabold tracking-tight",
-            onDark ? "text-white" : "text-foreground"
-          )}
-        >
-          SHEEGOW
-        </span>
-        <span
-          className={cn(
-            "text-[10px] font-semibold tracking-[0.2em]",
-            onDark ? "text-indigo-200" : "text-indigo-700 dark:text-indigo-300"
-          )}
-        >
-          ACADEMY
-        </span>
-      </span>
-    </span>
+    <img
+      src="/logo-lockup.svg"
+      alt="SHEEGOW ACADEMY"
+      className={cn("h-10 w-auto cursor-pointer select-none pointer-events-none", className)}
+      draggable={false}
+    />
   );
 }

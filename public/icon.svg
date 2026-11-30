@@ -1,58 +1,46 @@
-<?xml version="1.0" encoding="utf-8"?>
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <defs>
-    <!-- Cap gradient — bright indigo top to deep blue-violet bottom -->
-    <linearGradient id="capGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#5B4FE9"/>
-      <stop offset="100%" stop-color="#4338D0"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B193C"/>
+      <stop offset="100%" stop-color="#050D21"/>
     </linearGradient>
-    <!-- Cap base gradient — slightly darker -->
-    <linearGradient id="baseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#4F46E5"/>
-      <stop offset="100%" stop-color="#3B2FD0"/>
+    <linearGradient id="goldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D99B26"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
     </linearGradient>
-    <!-- Tile gradient — white to light lavender-gray -->
-    <linearGradient id="tileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F1F0F5"/>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
     </linearGradient>
-    <!-- Tassel gradient — light orange to amber -->
-    <linearGradient id="tasselGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FBA84C"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
+    <linearGradient id="blueGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
     </linearGradient>
-    <!-- Soft glow filter for the cap -->
-    <filter id="capGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#5B4FE9" flood-opacity="0.25"/>
-    </filter>
-    <!-- Drop shadow for the tile -->
-    <filter id="tileShadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.15"/>
+    <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
   </defs>
 
-  <!-- Rounded square tile background (squircle) -->
-  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#tileGrad)" filter="url(#tileShadow)"/>
+  <!-- App Icon Rounded Background -->
+  <rect width="512" height="512" rx="115" fill="url(#bgGrad)"/>
 
-  <!-- Soft purple glow behind the cap -->
-  <ellipse cx="256" cy="260" rx="170" ry="150" fill="#5B4FE9" opacity="0.06"/>
+  <!-- Book Left Wing (Purple) -->
+  <path d="M256 380 C215 340, 145 320, 88 332 L88 215 C145 203, 215 223, 256 265 Z" fill="none" stroke="url(#purpleGrad)" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M256 345 C220 312, 165 296, 118 304" fill="none" stroke="url(#purpleGrad)" stroke-width="12" stroke-linecap="round"/>
 
-  <!-- Cap base (chevron top, straight sides, U-bottom) -->
-  <path d="M148 262 L256 318 L364 262 L364 340 Q364 432 256 432 Q148 432 148 340 Z"
-        fill="url(#baseGrad)" filter="url(#capGlow)"/>
+  <!-- Book Right Wing (Gold) -->
+  <path d="M256 380 C297 340, 367 320, 424 332 L424 215 C367 203, 297 223, 256 265 Z" fill="none" stroke="url(#goldGrad)" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M256 345 C292 312, 347 296, 394 304" fill="none" stroke="url(#goldGrad)" stroke-width="12" stroke-linecap="round"/>
 
-  <!-- White chevron gap between diamond and base -->
-  <polygon points="256,318 218,285 256,302 294,285" fill="#FFFFFF" opacity="0.95"/>
+  <!-- Dynamic Flowing Pages / Waves -->
+  <path d="M242 235 C210 190, 165 182, 142 198 C175 162, 222 172, 248 210 Z" fill="url(#goldGrad)"/>
+  <path d="M266 232 C295 195, 338 182, 362 152 C352 198, 308 218, 272 248 Z" fill="url(#blueGrad)"/>
+  <path d="M254 205 C235 170, 198 162, 178 170 C205 148, 242 156, 260 186 Z" fill="url(#blueGrad)"/>
 
-  <!-- Mortarboard diamond (wider than tall, 2.8:1) -->
-  <path d="M256 120 L434 212 L256 296 L78 212 Z" fill="url(#capGrad)" filter="url(#capGlow)"/>
-
-  <!-- White play button triangle (centered, pointing right) -->
-  <path d="M234 172 L302 212 L234 252 Z" fill="#FFFFFF"/>
-
-  <!-- Tassel cord (from right vertex of diamond, dropping down) -->
-  <path d="M434 212 L438 348" stroke="url(#tasselGrad)" stroke-width="14" stroke-linecap="round" fill="none"/>
-
-  <!-- Tassel ball (circle at end of cord) -->
-  <circle cx="438" cy="362" r="24" fill="url(#tasselGrad)"/>
+  <!-- Glowing Sparkle Star -->
+  <path d="M362 92 Q362 136 406 136 Q362 136 362 180 Q362 136 318 136 Q362 136 362 92 Z" fill="url(#goldGrad)" filter="url(#starGlow)"/>
 </svg>
