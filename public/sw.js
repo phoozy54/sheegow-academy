@@ -9,15 +9,13 @@
 //     generation token prevents an in-flight fetch from recreating them.
 //   - notification URLs are confined to our own origin.
 
-const CACHE_NAME = "sheegow-v7";
+const CACHE_NAME = "sheegow-v8";
 const CACHE_PREFIX = "sheegow-";
-const OFFLINE_URL = "/";
 
 // Bumped on purge; every async cache write checks it before calling put().
 let cacheGeneration = 0;
 
 const CORE_ASSETS = [
-  "/",
   "/manifest.json",
   "/logo.svg",
   "/icon.svg",
@@ -185,20 +183,19 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Public pages only: network-first with an offline fallback.
+  // Public pages only: network-only. HTML is deliberately never cached, so a
+  // streamed loading shell can never be served as a stale page. The native
+  // Android shell has its own offline page for the no-network case.
   if (!isPublicPage(url.pathname)) return;
 
   event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (mayCacheResponse(response)) {
-          event.waitUntil(putIfCurrent(request, response.clone(), generation));
-        }
-        return response;
-      })
-      .catch(() =>
-        caches.match(request).then((cached) => cached || caches.match(OFFLINE_URL)),
-      ),
+    fetch(request).catch(
+      () =>
+        new Response("You are offline. Reconnect and try again.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" },
+        }),
+    ),
   );
 });
 
