@@ -237,7 +237,7 @@ export function AdminTeacherApplications() {
             onClick={load}
             className="gap-1.5"
           >
-            <RefreshCw className="h-3.5 w-3.5" /> Refresh
+            <RefreshCw className="h-3.5 w-3.5" /> {t("admin.courseOverview.refresh")}
           </Button>
         </div>
       </div>
@@ -880,6 +880,7 @@ function DetailRow({
 }
 
 function ExternalLinkRow({ label, href }: { label: string; href: string }) {
+  const t = useT();
   return (
     <a
       href={href}
@@ -890,7 +891,7 @@ function ExternalLinkRow({ label, href }: { label: string; href: string }) {
       <span className="truncate text-foreground">{label}</span>
       <span className="flex items-center gap-1 text-xs font-semibold text-indigo-600">
         <ExternalLink className="h-3.5 w-3.5" />
-        Open
+        {t("admin.courseOverview.view")}
       </span>
     </a>
   );

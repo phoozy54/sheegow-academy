@@ -257,7 +257,7 @@ export function AdminCourses() {
           className="w-full gap-2 bg-gradient-to-r from-indigo-500 to-indigo-600 shadow-md shadow-indigo-500/30 hover:from-indigo-600 hover:to-indigo-700 sm:w-auto"
         >
           <Plus className="h-4 w-4" />
-          Create Course
+          {t("admin.coursesPage.createCourse")}
         </Button>
       </div>
 
@@ -275,7 +275,7 @@ export function AdminCourses() {
               <BookOpen className="h-6 w-6 text-muted-foreground" />
             </div>
             <p className="text-sm font-medium text-foreground">
-              {search ? "No courses match your search" : "No courses yet"}
+              {search ? t("admin.coursesPage.noMatch") : t("admin.coursesPage.noCourses")}
             </p>
             <p className="text-xs text-muted-foreground">
               {search
@@ -357,7 +357,7 @@ export function AdminCourses() {
                         </div>
                       ) : (
                         <span className="text-xs text-muted-foreground">
-                          Unassigned
+                          {t("admin.courseOverview.unassigned")}
                         </span>
                       )}
                     </TableCell>
@@ -384,7 +384,7 @@ export function AdminCourses() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => openEdit(c)}>
                             <Pencil className="h-4 w-4" />
-                            Edit
+                            {t("common.edit")}
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() => {
@@ -404,7 +404,7 @@ export function AdminCourses() {
                             }}
                           >
                             <DollarSign className="h-4 w-4" />
-                            {"Change Price"}
+                            {t("admin.coursesPage.coursePricing")}
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
@@ -412,7 +412,7 @@ export function AdminCourses() {
                             onClick={() => setDeleteId(c.id)}
                           >
                             <Trash2 className="h-4 w-4" />
-                            Delete
+                            {t("common.delete")}
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -515,10 +515,10 @@ export function AdminCourses() {
                 </span>
                 <div>
                   <p className="text-sm font-bold text-foreground">
-                    Course Pricing
+                    {t("admin.coursesPage.coursePricing")}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Set the price students pay to enroll
+                    {t("admin.coursesPage.coursePricingDesc")}
                   </p>
                 </div>
               </div>
@@ -572,7 +572,7 @@ export function AdminCourses() {
                   ))}
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Students pay this amount via Card, Zaad Service, or Edahab.
+                  {t("admin.coursesPage.paymentMethods")}
                 </p>
               </div>
             </div>
@@ -592,7 +592,7 @@ export function AdminCourses() {
                   <SelectContent>
                     {teachers.length === 0 ? (
                       <div className="px-2 py-1.5 text-xs text-muted-foreground">
-                        No teachers available
+                        {t("admin.coursesPage.noTeachers")}
                       </div>
                     ) : (
                       teachers.map((t) => (
@@ -631,7 +631,7 @@ export function AdminCourses() {
                 rows={4}
               />
               <p className="text-xs text-muted-foreground">
-                One bullet point per line.
+                {t("admin.coursesPage.bulletHint")}
               </p>
             </div>
 
@@ -685,7 +685,7 @@ export function AdminCourses() {
                 onClick={() => setFormOpen(false)}
                 disabled={saving}
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
               <Button
                 type="submit"
@@ -714,8 +714,7 @@ export function AdminCourses() {
           <AlertDialogHeader>
             <AlertDialogTitle>{t("admin.courses.deleteTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. The course and all related
-              enrollments will be permanently removed.
+              {t("admin.coursesPage.deleteWarning")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

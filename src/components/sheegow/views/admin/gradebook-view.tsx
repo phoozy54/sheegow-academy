@@ -126,13 +126,13 @@ export function GradebookView() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0 flex-1">
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Course
+              {t("dashboard.course")}
             </label>
             {coursesLoading ? (
               <Skeleton className="h-10 w-full sm:max-w-xs" />
             ) : courses.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                No courses available. Create a course first to view its gradebook.
+                {t("admin.gradebookPage.noCourses")}
               </p>
             ) : (
               <Select value={selectedCourseId} onValueChange={setSelectedCourseId}>
@@ -258,7 +258,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
             <TableHeader>
               <TableRow>
                 <TableHead className="sticky left-0 z-10 min-w-[200px] bg-card pl-4">
-                  Student
+                  {t("common.student")}
                 </TableHead>
                 <TableHead className="min-w-[100px]">{t("common.progress")}</TableHead>
                 {data.quizzes.map((q) => (
@@ -377,7 +377,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
                       <TableCell key={a.id} className="text-center">
                         {!sub ? (
                           <span className="text-xs text-muted-foreground">
-                            not submitted
+                            {t("admin.gradebookPage.notSubmitted")}
                           </span>
                         ) : sub.status !== "graded" ? (
                           <Badge
@@ -414,7 +414,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
                     colSpan={2 + data.quizzes.length + data.assignments.length}
                     className="py-10 text-center text-sm text-muted-foreground"
                   >
-                    No enrolled students yet.
+                    {t("admin.gradebookPage.noStudents")}
                   </TableCell>
                 </TableRow>
               )}
@@ -457,7 +457,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
             {data.quizzes.length > 0 && (
               <div className="mt-3 border-t pt-3">
                 <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                  Quizzes
+                  {t("admin.courseOverview.quizzes")}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {data.quizzes.map((q) => {
@@ -500,7 +500,7 @@ function GradebookContent({ data }: { data: GradebookData }) {
             {data.assignments.length > 0 && (
               <div className="mt-3 border-t pt-3">
                 <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                  Assignments
+                  {t("admin.courseOverview.assignments")}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {data.assignments.map((a) => {

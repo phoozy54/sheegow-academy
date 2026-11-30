@@ -68,14 +68,14 @@ const SUMMARY_CARDS: {
   label: string;
   icon: typeof BookOpen;
 }[] = [
-  { key: "totalCourses", label: "Courses", icon: BookOpen },
-  { key: "activeCourses", label: "Active courses", icon: CheckCircle2 },
-  { key: "totalStudents", label: "Enrolled students", icon: GraduationCap },
-  { key: "activeEnrollments", label: "Active enrollments", icon: Users },
-  { key: "completedEnrollments", label: "Completed", icon: Award },
-  { key: "certificatesIssued", label: "Certificates issued", icon: Award },
-  { key: "liveNow", label: "Live now", icon: Radio },
-  { key: "scheduled", label: "Scheduled classes", icon: Calendar },
+  { key: "totalCourses", label: "admin.courseOverview.courses", icon: BookOpen },
+  { key: "activeCourses", label: "admin.courseOverview.activeCourses", icon: CheckCircle2 },
+  { key: "totalStudents", label: "admin.courseOverview.enrolledStudents", icon: GraduationCap },
+  { key: "activeEnrollments", label: "admin.courseOverview.activeEnrollments", icon: Users },
+  { key: "completedEnrollments", label: "admin.courseOverview.completed", icon: Award },
+  { key: "certificatesIssued", label: "admin.courseOverview.certificatesIssued", icon: Award },
+  { key: "liveNow", label: "admin.courseOverview.liveNow", icon: Radio },
+  { key: "scheduled", label: "admin.courseOverview.scheduledClasses", icon: Calendar },
 ];
 
 /**
@@ -180,10 +180,10 @@ export function AdminCourseOverview() {
     return (
       <Card className="p-10 text-center">
         <p className="font-semibold text-destructive">
-          {error ?? "Could not load course overview"}
+          {error ?? t("admin.courseOverview.loadFailed")}
         </p>
         <Button onClick={load} variant="outline" className="mt-4 gap-1.5">
-          <RefreshCw className="h-4 w-4" /> Try again
+          <RefreshCw className="h-4 w-4" /> {t("admin.courseOverview.tryAgain")}
         </Button>
       </Card>
     );
@@ -195,11 +195,10 @@ export function AdminCourseOverview() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-            Courses Control Center
+            {t("admin.courseOverview.title")}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Every course, the work inside it, enrolled students and all live
-            classes — in one place.
+            {t("admin.courseOverview.subtitle")}
           </p>
         </div>
         <Button
@@ -210,7 +209,7 @@ export function AdminCourseOverview() {
           className="self-start gap-1.5"
         >
           <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} />
-          Refresh
+          {t("admin.courseOverview.refresh")}
         </Button>
       </div>
 
@@ -226,7 +225,7 @@ export function AdminCourseOverview() {
                     {data.summary[s.key].toLocaleString()}
                   </p>
                   <p className="mt-1.5 truncate text-[11px] font-medium text-muted-foreground">
-                    {s.label}
+                    {t(s.label)}
                   </p>
                 </div>
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
@@ -245,14 +244,14 @@ export function AdminCourseOverview() {
             <div className="flex items-center gap-2">
               <Radio className="h-5 w-5 text-red-500" />
               <h3 className="text-base font-bold text-foreground sm:text-lg">
-                Live classes
+                {t("admin.courseOverview.liveClasses")}
               </h3>
               <Badge variant="outline" className="border-indigo-200 bg-indigo-50 text-indigo-700">
-                {data.summary.liveClasses} total
+                {data.summary.liveClasses} {t("admin.courseOverview.total")}
               </Badge>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
-              Live, scheduled and ended classes — not just the public upcoming list.
+              {t("admin.courseOverview.liveSubtitle")}
             </p>
           </div>
           <Button
@@ -261,7 +260,7 @@ export function AdminCourseOverview() {
             size="sm"
             className="self-start gap-1.5"
           >
-            <LayoutDashboard className="h-4 w-4" /> Manage classes
+            <LayoutDashboard className="h-4 w-4" /> {t("admin.courseOverview.manageClasses")}
           </Button>
         </div>
 
@@ -278,7 +277,7 @@ export function AdminCourseOverview() {
                   : "border-border bg-background text-muted-foreground hover:border-indigo-300 hover:text-indigo-600"
               )}
             >
-              {f === "all" ? "All" : f}
+              {f === "all" ? t("admin.courseOverview.all") : f === "live" ? t("live.live") : f === "scheduled" ? t("live.scheduled") : t("live.ended")}
               {f === "live" && data.summary.liveNow > 0 && ` (${data.summary.liveNow})`}
             </button>
           ))}
@@ -286,7 +285,7 @@ export function AdminCourseOverview() {
 
         {liveClasses.length === 0 ? (
           <div className="rounded-xl border border-dashed py-10 text-center text-sm text-muted-foreground">
-            No classes in this group yet.
+            {t("admin.courseOverview.noClasses")}
           </div>
         ) : (
           <div className="space-y-2">
@@ -307,10 +306,10 @@ export function AdminCourseOverview() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-base font-bold text-foreground sm:text-lg">
-              Courses &amp; enrolled students
+              {t("admin.courseOverview.coursesStudents")}
             </h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              Open any course to see its work and the status of every student.
+              {t("admin.courseOverview.coursesStudentsDesc")}
             </p>
           </div>
           <div className="relative w-full sm:max-w-xs">
@@ -330,14 +329,14 @@ export function AdminCourseOverview() {
             <BookOpen className="mx-auto mb-3 h-10 w-10 text-indigo-300" />
             <p className="font-semibold text-foreground">{t("common.noCoursesFound")}</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {search ? "Try a different search." : "Create a course to get started."}
+              {search ? t("admin.courseOverview.tryDifferentSearch") : t("admin.courseOverview.createCourse")}
             </p>
             <Button
               onClick={() => router.push("/dashboard?section=courses")}
               variant="outline"
               className="mt-4 gap-1.5"
             >
-              Course management <ChevronRight className="h-4 w-4" />
+              {t("admin.courseOverview.courseManagement")} <ChevronRight className="h-4 w-4" />
             </Button>
           </Card>
         ) : (
@@ -378,6 +377,7 @@ function LiveRow({
   onJoin: () => void;
   onManage: () => void;
 }) {
+  const t = useT();
   const live = isLiveNow(liveClass.scheduledAt, liveClass.duration, liveClass.status);
   const ended = liveClass.status === "ended";
   return (
@@ -416,11 +416,15 @@ function LiveRow({
                     : "bg-indigo-100 text-indigo-700"
               )}
             >
-              {live ? "Live" : liveClass.status}
+              {live
+                ? t("live.live")
+                : liveClass.status === "ended"
+                  ? t("live.ended")
+                  : t("live.scheduled")}
             </span>
           </div>
           <p className="truncate text-xs text-muted-foreground">
-            {liveClass.course?.title ?? "No course"}
+            {liveClass.course?.title ?? t("admin.dashboard.noCourse")}
             {liveClass.teacher ? ` · ${liveClass.teacher.fullName}` : ""}
           </p>
           <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
@@ -429,7 +433,7 @@ function LiveRow({
               {formatDateTime(liveClass.scheduledAt)}
             </span>
             <span className="inline-flex items-center gap-1">
-              <Clock className="h-3 w-3" /> {liveClass.duration}m
+              <Clock className="h-3 w-3" /> {liveClass.duration}{t("admin.dashboard.m")}
             </span>
             <span className="inline-flex items-center gap-1">
               <Users className="h-3 w-3" />
@@ -445,11 +449,11 @@ function LiveRow({
             onClick={onJoin}
             className="gap-1.5 bg-indigo-600 hover:bg-indigo-700"
           >
-            <Video className="h-3.5 w-3.5" /> Teach
+            <Video className="h-3.5 w-3.5" /> {t("admin.courseOverview.teach")}
           </Button>
         )}
         <Button size="sm" variant="outline" onClick={onManage} className="gap-1.5">
-          <Pencil className="h-3.5 w-3.5" /> Manage
+          <Pencil className="h-3.5 w-3.5" /> {t("admin.courseOverview.manage")}
         </Button>
       </div>
     </div>
@@ -517,31 +521,31 @@ function CourseOverviewCard({
                   : "border-muted bg-muted text-muted-foreground"
               }
             >
-              {course.isActive ? "Active" : "Hidden"}
+              {course.isActive ? t("admin.courseOverview.active") : t("admin.courseOverview.hidden")}
             </Badge>
           </div>
           <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-            {course.description || "No description yet."}
+            {course.description || t("admin.courseOverview.noDescription")}
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
             <span>{formatPrice(course.price)}</span>
-            <span>{course.duration ?? 0} weeks</span>
-            <span>Teacher: {course.teacherName ?? "Unassigned"}</span>
+            <span>{course.duration ?? 0} {t("admin.courseOverview.weeks")}</span>
+            <span>{t("admin.courseOverview.teacher")} {course.teacherName ?? t("admin.courseOverview.unassigned")}</span>
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2 sm:justify-end">
           <Button size="sm" variant="outline" onClick={onView} className="gap-1.5">
-            <BookOpen className="h-3.5 w-3.5" /> View
+            <BookOpen className="h-3.5 w-3.5" /> {t("admin.courseOverview.view")}
           </Button>
           <Button size="sm" variant="outline" onClick={onContent} className="gap-1.5">
-            <Hammer className="h-3.5 w-3.5" /> Content
+            <Hammer className="h-3.5 w-3.5" /> {t("admin.courseOverview.content")}
           </Button>
           <Button size="sm" variant="outline" onClick={onEdit} className="gap-1.5">
-            <Pencil className="h-3.5 w-3.5" /> Edit
+            <Pencil className="h-3.5 w-3.5" /> {t("admin.courseOverview.edit")}
           </Button>
           <Button size="sm" variant="outline" onClick={onLive} className="gap-1.5">
-            <Video className="h-3.5 w-3.5" /> Live
+            <Video className="h-3.5 w-3.5" /> {t("admin.courseOverview.live")}
           </Button>
           <Button
             size="sm"
@@ -564,14 +568,14 @@ function CourseOverviewCard({
 
       {/* Work + enrollment metrics */}
       <div className="grid grid-cols-2 gap-px border-y bg-border/60 sm:grid-cols-4 xl:grid-cols-8">
-        <Metric icon={LibraryBig} label="Modules" value={course.work.modules} hint={`${course.work.publishedModules} published`} />
-        <Metric icon={Play} label="Lessons" value={course.work.lessons} hint={`${course.work.publishedLessons} published`} />
-        <Metric icon={ClipboardList} label="Quizzes" value={course.work.quizzes} />
-        <Metric icon={FileText} label="Assignments" value={course.work.assignments} />
-        <Metric icon={BookOpen} label="Materials" value={course.work.materials} />
-        <Metric icon={Video} label="Live classes" value={course.work.liveClasses} />
-        <Metric icon={Users} label="Students" value={course.enrolledCount} hint={`${course.activeCount} active`} />
-        <Metric icon={Award} label="Certificates" value={course.work.certificates} />
+        <Metric icon={LibraryBig} label={t("admin.courseOverview.modules")} value={course.work.modules} hint={`${course.work.publishedModules} ${t("admin.courseOverview.published")}`} />
+        <Metric icon={Play} label={t("admin.courseOverview.lessons")} value={course.work.lessons} hint={`${course.work.publishedLessons} ${t("admin.courseOverview.published")}`} />
+        <Metric icon={ClipboardList} label={t("admin.courseOverview.quizzes")} value={course.work.quizzes} />
+        <Metric icon={FileText} label={t("admin.courseOverview.assignments")} value={course.work.assignments} />
+        <Metric icon={BookOpen} label={t("admin.courseOverview.materials")} value={course.work.materials} />
+        <Metric icon={Video} label={t("admin.courseOverview.liveClasses")} value={course.work.liveClasses} />
+        <Metric icon={Users} label={t("admin.courseOverview.students")} value={course.enrolledCount} hint={`${course.activeCount} ${t("admin.courseOverview.activeCount")}`} />
+        <Metric icon={Award} label={t("admin.courseOverview.certificates")} value={course.work.certificates} />
       </div>
 
       {/* Work plan + student list toggles */}
@@ -605,7 +609,7 @@ function CourseOverviewCard({
           </button>
         </div>
         <span className="text-xs text-muted-foreground">
-          {course.completedCount} completed
+          {course.completedCount} {t("admin.courseOverview.completed")}
         </span>
       </div>
 
@@ -613,8 +617,7 @@ function CourseOverviewCard({
         <div className="border-t">
           {course.workItems.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted-foreground sm:px-5">
-              No lessons, quizzes or homework yet. Use the Content button to build
-              the roadmap.
+              {t("admin.courseOverview.noWork")}
             </p>
           ) : (
             <div className="grid gap-2 p-4 sm:grid-cols-2 sm:p-5">
@@ -630,7 +633,7 @@ function CourseOverviewCard({
         <div className="border-t">
           {course.students.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted-foreground sm:px-5">
-              No students enrolled in this course yet.
+              {t("admin.courseOverview.noStudents")}
             </p>
           ) : (
             <div className="-mx-3 overflow-x-auto sm:mx-0">
@@ -792,7 +795,7 @@ function StudentRow({ student }: { student: CourseStudentRow }) {
           </div>
         ) : (
           <span className="inline-flex items-center gap-1">
-            <Loader2 className="h-3 w-3" /> No activity yet
+            <Loader2 className="h-3 w-3" /> {t("admin.courseOverview.noActivity")}
           </span>
         )}
       </TableCell>
