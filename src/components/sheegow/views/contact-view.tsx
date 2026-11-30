@@ -81,27 +81,12 @@ const CONTACT_INFO = [
   },
 ];
 
-const FAQS = [
-  {
-    q: "Are the classes really live, or are they recordings?",
-    a: "Every SHEEGOW ACADEMY class is a real-time, interactive video session. You join live with your teacher and classmates — you can speak, ask questions in chat, and raise your hand. We never use recorded videos for live classes.",
-  },
-  {
-    q: "How do I pay?",
-    a: "After you click Enroll, you'll be taken to a secure checkout page where the full amount and available payment methods are shown. Once payment is confirmed, you're instantly enrolled in the course.",
-  },
-  {
-    q: "What happens if I miss a live class?",
-    a: "We encourage attending every live class — that's where the real learning happens. If you must miss one, contact your teacher and they may share notes or schedule a quick catch-up. Live classes are scheduled at multiple times so you can pick what works for you.",
-  },
-  {
-    q: "Do I get a certificate after finishing a course?",
-    a: "Yes. When you complete a course (attend the live classes and finish the assignments), you'll receive a SHEEGOW ACADEMY certificate of completion. For IELTS students, the goal is achieving your target Band score on the official exam.",
-  },
-  {
-    q: "How do I enroll and pay for a course?",
-    a: "Browse our courses page, choose your course, and click Enroll. You'll be taken to our secure checkout where the full amount and payment options are shown. Once payment is confirmed, you're instantly enrolled and can join live classes right away.",
-  },
+const FAQ_KEYS = [
+  { q: "contact.faqLiveQ", a: "contact.faqLiveA" },
+  { q: "contact.faqPayQ", a: "contact.faqPayA" },
+  { q: "contact.faqMissQ", a: "contact.faqMissA" },
+  { q: "contact.faqCertQ", a: "contact.faqCertA" },
+  { q: "contact.faqEnrollQ", a: "contact.faqEnrollA" },
 ];
 
 /* ─── Main view ──────────────────────────────────────────── */
@@ -373,13 +358,13 @@ export function ContactView() {
           <div className="mx-auto max-w-3xl">
             <Card className="p-6 sm:p-8">
               <Accordion type="single" collapsible className="w-full">
-                {FAQS.map((f, i) => (
+                {FAQ_KEYS.map((f, i) => (
                   <AccordionItem key={i} value={`item-${i}`}>
                     <AccordionTrigger className="text-left text-base font-semibold text-foreground">
-                      {f.q}
+                      {t(f.q)}
                     </AccordionTrigger>
                     <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                      {f.a}
+                      {t(f.a)}
                     </AccordionContent>
                   </AccordionItem>
                 ))}

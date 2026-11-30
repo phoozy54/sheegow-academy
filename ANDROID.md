@@ -166,8 +166,10 @@ Manual device checks (all must pass):
   tracking cookies (`src/app/api/analytics/route.ts`).
 - **Providers:** Vercel request logs, Cloudinary image delivery and the chat
   service, as disclosed on `/privacy`.
-- **Backup:** `android:allowBackup="false"` keeps app data, including WebView
-  session cookies, out of device backups and restores.
+- **Backup:** `android:allowBackup="false"` plus explicit exclusion rules
+  (`res/xml/data_extraction_rules.xml` for Android 12+ and `res/xml/backup_rules.xml`
+  for older devices) keep app data, including WebView session cookies, out of
+  cloud backup, device transfer and restores.
 
 Declare these flows truthfully in Data Safety. "No data collected" would be
 inaccurate. The public Privacy Policy is live at
