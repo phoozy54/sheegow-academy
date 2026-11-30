@@ -133,7 +133,7 @@ export function BundleCheckoutView({ bundleId }: { bundleId: string }) {
       .then((r) => setBundle(r.bundle))
       .catch(() => {
         setBundle(null);
-        toast.error("Could not load bundle details");
+        toast.error(t("toast.bundleLoadFailed"));
       })
       .finally(() => setLoading(false));
   }, [bundleId]);
@@ -247,7 +247,7 @@ export function BundleCheckoutView({ bundleId }: { bundleId: string }) {
 
   const handleApplyCoupon = async () => {
     if (!couponCode.trim()) {
-      toast.error("Enter a coupon code");
+      toast.error(t("toast.couponRequired"));
       return;
     }
     if (!bundle) return;
@@ -268,7 +268,7 @@ export function BundleCheckoutView({ bundleId }: { bundleId: string }) {
       } else {
         setCoupon(null);
         setCouponError("Coupon is invalid or expired");
-        toast.error("Coupon is invalid or expired");
+        toast.error(t("toast.couponInvalid"));
       }
     } catch (err) {
       setCoupon(null);
@@ -297,7 +297,7 @@ export function BundleCheckoutView({ bundleId }: { bundleId: string }) {
       // existing single-invoice link without breaking older responses.
       setPaidPaymentId(res.payments?.[0]?.id ?? res.payment?.id ?? null);
       setAlreadyEnrolledIds(res.alreadyEnrolledCourseIds ?? []);
-      toast.success("Payment successful! You're enrolled.");
+      toast.success(t("toast.paymentSuccess"));
     } catch (err) {
       const msg =
         err instanceof ApiError ? err.message : "Payment failed. Try again.";

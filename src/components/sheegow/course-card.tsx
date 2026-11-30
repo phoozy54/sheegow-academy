@@ -143,10 +143,10 @@ export function CourseCard({
     try {
       if (wasWishlisted) {
         await api.removeFromWishlist(course.id);
-        toast.success("Removed from wishlist");
+        toast.success(t("toast.wishlistRemoved"));
       } else {
         await api.addToWishlist(course.id);
-        toast.success("Saved to wishlist");
+        toast.success(t("toast.wishlistSaved"));
       }
       onWishlistToggle?.(course.id, !wasWishlisted);
     } catch (err) {

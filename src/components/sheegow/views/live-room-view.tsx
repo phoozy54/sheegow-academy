@@ -233,9 +233,9 @@ export function LiveRoomView({ classId }: { classId: string }) {
       const res = await api.requestTrial(classId);
       setTrialRequested(true);
       if (res.alreadyExists) {
-        toast.info("You already have a trial request for this class.");
+        toast.info(t("toast.trialAlreadyRequested"));
       } else {
-        toast.success("Trial request sent. An admin will review it shortly.");
+        toast.success(t("toast.trialRequestSent"));
       }
     } catch (e) {
       toast.error(
@@ -512,13 +512,13 @@ export function LiveRoomView({ classId }: { classId: string }) {
     if (manager.isBroadcasting) {
       manager.stopBroadcast();
       setIsBroadcasting(false);
-      toast.success("Camera and microphone turned off");
+      toast.success(t("toast.cameraMicOff"));
       return;
     }
     const result = await manager.startBroadcast();
     if (result.ok) {
       setIsBroadcasting(true);
-      toast.success("Your camera and microphone are live");
+      toast.success(t("toast.cameraMicLive"));
     } else {
       toast.error(result.error || "Could not start the stream");
     }
@@ -547,7 +547,7 @@ export function LiveRoomView({ classId }: { classId: string }) {
     const result = await manager.startScreenShare();
     if (result.ok) {
       setScreenSharing(true);
-      toast.success("You are sharing your screen");
+      toast.success(t("toast.screenSharing"));
     } else {
       toast.error(result.error || "Could not share your screen");
     }
@@ -558,7 +558,7 @@ export function LiveRoomView({ classId }: { classId: string }) {
     if (!classId || !pollQuestion.trim()) return;
     const options = pollOptions.map((o) => o.trim()).filter(Boolean);
     if (options.length < 2) {
-      toast.error("Add at least two options");
+      toast.error(t("toast.pollNeedTwoOptions"));
       return;
     }
     setBusyPoll("create");
@@ -566,7 +566,7 @@ export function LiveRoomView({ classId }: { classId: string }) {
       await api.createPoll(classId, { question: pollQuestion.trim(), options });
       setPollQuestion("");
       setPollOptions(["", ""]);
-      toast.success("Poll started");
+      toast.success(t("toast.pollStarted"));
       await loadPolls(classId);
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : "Could not start poll");
@@ -667,7 +667,7 @@ export function LiveRoomView({ classId }: { classId: string }) {
         userName: user.fullName,
       });
       setHandRaised(true);
-      toast.success("You raised your hand — the teacher will see it");
+      toast.success(t("toast.handRaised"));
       setTimeout(() => setHandRaised(false), 4000);
     }
   };

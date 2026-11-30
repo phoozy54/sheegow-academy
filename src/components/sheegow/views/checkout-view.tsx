@@ -136,7 +136,7 @@ export function CheckoutView({ courseId }: { courseId: string }) {
       .then((r) => setCourse(r.course))
       .catch(() => {
         setCourse(null);
-        toast.error("Could not load course details");
+        toast.error(t("toast.courseLoadFailed"));
       })
       .finally(() => setLoading(false));
   }, [courseId]);
@@ -232,7 +232,7 @@ export function CheckoutView({ courseId }: { courseId: string }) {
 
   const handleApplyCoupon = async () => {
     if (!couponCode.trim()) {
-      toast.error("Enter a coupon code");
+      toast.error(t("toast.couponRequired"));
       return;
     }
     if (!course) return;
@@ -251,7 +251,7 @@ export function CheckoutView({ courseId }: { courseId: string }) {
       } else {
         setCoupon(null);
         setCouponError("Coupon is invalid or expired");
-        toast.error("Coupon is invalid or expired");
+        toast.error(t("toast.couponInvalid"));
       }
     } catch (err) {
       setCoupon(null);
@@ -278,7 +278,7 @@ export function CheckoutView({ courseId }: { courseId: string }) {
         couponCode: coupon?.code,
       });
       setPaidPaymentId(res.payment.id);
-      toast.success("Payment successful! You're enrolled.");
+      toast.success(t("toast.paymentSuccess"));
     } catch (err) {
       const msg =
         err instanceof ApiError ? err.message : "Payment failed. Try again.";

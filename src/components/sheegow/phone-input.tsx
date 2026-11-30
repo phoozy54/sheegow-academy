@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
+import { useT } from "@/lib/i18n";
 import {
   callingCodeFor,
   countryFromLocale,
@@ -46,6 +47,7 @@ export function PhoneInput({
   onBlur,
   required,
 }: PhoneInputProps) {
+  const t = useT();
   const [source, setSource] = useState<"ip" | "locale" | "default">("default");
 
   useEffect(() => {
@@ -80,10 +82,10 @@ export function PhoneInput({
 
   const sourceLabel =
     source === "ip"
-      ? "detected from your location"
+      ? t("phone.hintFromLocation")
       : source === "locale"
-        ? "from your browser"
-        : "default for Somalia";
+        ? t("phone.hintFromBrowser")
+        : t("phone.hintDefault");
 
   return (
     <div className="space-y-1.5">
@@ -109,12 +111,12 @@ export function PhoneInput({
       </div>
       {invalid ? (
         <p className="text-xs text-red-600">
-          Number must start with 61, 63 or 65 and have 9 digits.
+          {t("phone.invalidPrefix")}
         </p>
       ) : (
         <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
           <MapPin className="h-3 w-3" />
-          {SOMALI_COUNTRY_CODE} {sourceLabel} · saved without the code
+          {SOMALI_COUNTRY_CODE} {sourceLabel} · {t("phone.savedWithoutCode")}
         </p>
       )}
     </div>

@@ -135,7 +135,7 @@ export function LiveClassesView() {
     setRequestingTrial(classId);
     try {
       await api.requestTrial(classId);
-      toast.success("Trial request sent. An admin will review it shortly.");
+      toast.success(t("toast.trialRequestSent"));
       await loadTrials();
     } catch (e) {
       toast.error(

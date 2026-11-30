@@ -146,13 +146,13 @@ export function NotesPanel({
 
   const handleDelete = async () => {
     if (!note) return;
-    if (!confirm("Delete your note for this lesson? This cannot be undone.")) return;
+    if (!confirm(t("toast.deleteNoteConfirm"))) return;
     try {
       await api.deleteLessonNote(lessonId, note.id);
       setNote(null);
       setDraft("");
       setSaveState("idle");
-      toast.success("Note deleted.");
+      toast.success(t("toast.noteDeleted"));
     } catch (e) {
       toast.error(
         e instanceof ApiError ? e.message : "Could not delete your note"

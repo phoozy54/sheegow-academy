@@ -138,7 +138,7 @@ export function DiscussionPanel({
       .catch((e) => {
         if (cancelled) return;
         const msg =
-          e instanceof ApiError ? e.message : "Could not load this thread";
+          e instanceof ApiError ? e.message : t("toast.threadLoadFailed");
         toast.error(msg);
         setExpandedDetail({ replies: [], isResolved: false, loading: false });
       });
@@ -158,17 +158,17 @@ export function DiscussionPanel({
   }, [threads, filter, filterLessonId]);
 
   const submit = async () => {
-    const t = title.trim();
+    const trimmed = title.trim();
     const b = body.trim();
-    if (!t || !b) {
-      toast.error("Add a title and a body for your question.");
+    if (!trimmed || !b) {
+      toast.error(t("toast.questionTitleBodyRequired"));
       return;
     }
     setSubmitting(true);
     try {
       const lessonId = selectedLessonId !== "none" ? selectedLessonId : undefined;
       const res = await api.createThread(courseId, {
-        title: t,
+        title: trimmed,
         body: b,
         lessonId,
       });
@@ -180,9 +180,9 @@ export function DiscussionPanel({
       setSelectedLessonId("none");
       setShowForm(false);
       setOpen(true);
-      toast.success("Question posted.");
+      toast.success(t("toast.questionPosted"));
     } catch (e) {
-      toast.error(e instanceof ApiError ? e.message : "Could not post your question");
+      toast.error(e instanceof ApiError ? e.message : t("toast.questionPostFailed"));
     } finally {
       setSubmitting(false);
     }
@@ -192,7 +192,7 @@ export function DiscussionPanel({
     if (!expandedId) return;
     const text = replyDraft.trim();
     if (!text) {
-      toast.error("Type a reply first.");
+      toast.error(t("toast.replyRequired"));
       return;
     }
     setReplying(true);
@@ -245,12 +245,12 @@ export function DiscussionPanel({
   };
 
   const remove = async (threadId: string) => {
-    if (!confirm("Delete this thread and all its replies?")) return;
+    if (!confirm(t("toast.deleteThreadConfirm"))) return;
     try {
       await api.deleteThread(courseId, threadId);
       setThreads((prev) => prev.filter((t) => t.id !== threadId));
       if (expandedId === threadId) setExpandedId(null);
-      toast.success("Thread deleted.");
+      toast.success(t("toast.threadDeleted"));
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : "Could not delete thread");
     }

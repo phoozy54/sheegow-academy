@@ -84,24 +84,24 @@ export function AnnouncementsPanel({
   }, [load]);
 
   const submit = async () => {
-    const t = title.trim();
+    const trimmed = title.trim();
     const b = body.trim();
-    if (!t || !b) {
-      toast.error("Add a title and a body for your announcement.");
+    if (!trimmed || !b) {
+      toast.error(t("toast.announcementTitleBodyRequired"));
       return;
     }
     setSubmitting(true);
     try {
-      const res = await api.createAnnouncement(courseId, { title: t, body: b });
+      const res = await api.createAnnouncement(courseId, { title: trimmed, body: b });
       setItems((prev) => [res.announcement, ...prev]);
       setTitle("");
       setBody("");
       setShowForm(false);
       setOpen(true);
-      toast.success("Announcement posted.");
+      toast.success(t("toast.announcementPosted"));
     } catch (e) {
       toast.error(
-        e instanceof ApiError ? e.message : "Could not post announcement"
+        e instanceof ApiError ? e.message : t("toast.announcementPostFailed")
       );
     } finally {
       setSubmitting(false);
@@ -109,11 +109,11 @@ export function AnnouncementsPanel({
   };
 
   const remove = async (id: string) => {
-    if (!confirm("Delete this announcement? Students will no longer see it.")) return;
+    if (!confirm(t("toast.deleteAnnouncementConfirm"))) return;
     try {
       await api.deleteAnnouncement(courseId, id);
       setItems((prev) => prev.filter((a) => a.id !== id));
-      toast.success("Announcement deleted.");
+      toast.success(t("toast.announcementDeleted"));
     } catch (e) {
       toast.error(
         e instanceof ApiError ? e.message : "Could not delete announcement"

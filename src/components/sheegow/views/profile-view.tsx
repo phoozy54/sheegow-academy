@@ -156,11 +156,11 @@ export function ProfileView() {
 
   const handleSaveAccount = async () => {
     if (!fullName.trim()) {
-      toast.error("Full name cannot be empty");
+      toast.error(t("toast.fullNameRequired"));
       return;
     }
     if (phone && !isValidSomaliPhone(phone)) {
-      toast.error("Enter a Somali number starting with 61, 63 or 65.");
+      toast.error(t("toast.somaliNumberInvalid"));
       return;
     }
     setSavingAccount(true);
@@ -182,7 +182,7 @@ export function ProfileView() {
       if (phone !== (user.phone || "")) body.phone = phone;
       const { user: updated } = await api.updateMyProfile(body);
       setUser(updated);
-      toast.success("Profile updated successfully");
+      toast.success(t("toast.profileUpdated"));
     } catch (err) {
       const msg =
         err instanceof ApiError ? err.message : "Could not update profile";
@@ -194,15 +194,15 @@ export function ProfileView() {
 
   const handleUpdatePassword = async () => {
     if (!currentPw) {
-      toast.error("Please enter your current password");
+      toast.error(t("toast.currentPasswordRequired"));
       return;
     }
     if (newPw.length < 12) {
-      toast.error("New password must be at least 12 characters");
+      toast.error(t("toast.passwordTooShort"));
       return;
     }
     if (newPw !== confirmPw) {
-      toast.error("New passwords do not match");
+      toast.error(t("toast.passwordMismatch"));
       return;
     }
     setSavingPassword(true);
@@ -211,7 +211,7 @@ export function ProfileView() {
         currentPassword: currentPw,
         newPassword: newPw,
       });
-      toast.success("Password updated successfully");
+      toast.success(t("toast.passwordUpdated"));
       setCurrentPw("");
       setNewPw("");
       setConfirmPw("");
@@ -225,7 +225,7 @@ export function ProfileView() {
   };
 
   const handlePhotoUpload = () => {
-    toast.info("Photo upload is demo only");
+    toast.info(t("toast.photoDemoOnly"));
   };
 
   return (
@@ -438,7 +438,7 @@ export function ProfileView() {
                   ) : (
                     <Save className="h-4 w-4" />
                   )}
-                  Save Changes
+                  {t("profile.saveChanges")}
                 </Button>
               </div>
             </TabsContent>

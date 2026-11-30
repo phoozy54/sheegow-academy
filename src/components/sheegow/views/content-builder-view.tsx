@@ -189,7 +189,7 @@ function CreateModuleCard({ courseId, onCreated }: { courseId: string; onCreated
             try {
               await api.createModule(courseId, { title: title.trim(), isPublished: true });
               setTitle("");
-              toast.success("Module created");
+              toast.success(t("toast.moduleCreated"));
               onCreated();
             } catch (e) {
               toast.error(e instanceof Error ? e.message : "Could not create module");
@@ -200,7 +200,7 @@ function CreateModuleCard({ courseId, onCreated }: { courseId: string; onCreated
           className="gap-2 bg-indigo-600 hover:bg-indigo-700"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
-          Create module
+          {t("contentBuilder.createModule")}
         </Button>
       </div>
     </Card>
@@ -490,7 +490,7 @@ function CreateLessonForm({ moduleId, onCreated }: { moduleId: string; onCreated
             setVideoUrl("");
             setBody("");
             setUnlockAt("");
-            toast.success("Lesson created");
+            toast.success(t("toast.lessonCreated"));
             onCreated();
           } catch (e) {
             toast.error(e instanceof Error ? e.message : "Could not create lesson");
@@ -548,7 +548,7 @@ function MaterialUploader({
               mimeType: file.type || "application/octet-stream",
               sizeBytes: uploaded.bytes ?? file.size,
             });
-            toast.success("Material attached");
+            toast.success(t("toast.materialAttached"));
             onDone();
           } catch (err) {
             toast.error(err instanceof Error ? err.message : "Upload failed");
@@ -559,7 +559,7 @@ function MaterialUploader({
       />
       <span className="inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium hover:bg-accent">
         {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
-        Attach file
+        {t("contentBuilder.attachFile")}
       </span>
     </label>
   );
@@ -630,7 +630,7 @@ function CreateQuizForm({
               setTitle("");
               setQuestion("");
               setOptions(["", "", "", ""]);
-              toast.success("Quiz created");
+              toast.success(t("toast.quizCreated"));
               onCreated();
             } catch (e) {
               toast.error(e instanceof Error ? e.message : "Could not create quiz");
@@ -697,7 +697,7 @@ function CreateAssignmentForm({
               });
               setTitle("");
               setInstructions("");
-              toast.success("Homework created");
+              toast.success(t("toast.homeworkCreated"));
               onCreated();
             } catch (e) {
               toast.error(e instanceof Error ? e.message : "Could not create homework");
@@ -707,7 +707,7 @@ function CreateAssignmentForm({
           }}
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FilePlus2 className="h-4 w-4" />}
-          Create homework
+          {t("contentBuilder.createHomeworkBtn")}
         </Button>
       </div>
     </details>

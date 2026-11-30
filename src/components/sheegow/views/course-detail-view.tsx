@@ -487,7 +487,7 @@ export function CourseDetailView({
                         }).catch(() => undefined);
                       } else if (typeof navigator !== "undefined" && navigator.clipboard) {
                         navigator.clipboard.writeText(window.location.href);
-                        toast.success("Course link copied to clipboard!");
+                        toast.success(t("toast.courseLinkCopied"));
                       }
                     }}
                     className="flex items-center gap-1.5 text-indigo-600 transition-colors hover:text-indigo-700"
@@ -1019,7 +1019,7 @@ function ReviewsSection({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formComment.trim()) {
-      toast.error("Please write a short comment for your review.");
+      toast.error(t("toast.reviewCommentRequired"));
       return;
     }
     setSubmitting(true);
@@ -1028,7 +1028,7 @@ function ReviewsSection({
         rating: formRating,
         comment: formComment.trim(),
       });
-      toast.success("Review submitted. Thank you for your feedback!");
+      toast.success(t("toast.reviewSubmitted"));
       setFormComment("");
       setFormRating(5);
       setShowForm(false);

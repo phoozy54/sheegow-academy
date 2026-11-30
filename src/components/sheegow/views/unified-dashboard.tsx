@@ -1556,14 +1556,14 @@ function StudentPayments() {
     if (!refundPaymentId) return;
     const trimmed = reason.trim();
     if (!trimmed) {
-      toast.error("Please describe why you are requesting a refund");
+      toast.error(t("toast.refundReasonRequired"));
       return;
     }
     setSubmitting(true);
     try {
       const res = await api.createRefund({ paymentId: refundPaymentId, reason: trimmed });
       setRefundByPaymentId((prev) => ({ ...prev, [refundPaymentId]: res.refund }));
-      toast.success("Refund request submitted — we'll review it shortly");
+      toast.success(t("toast.refundSubmitted"));
       setRefundPaymentId(null);
       setReason("");
     } catch (err) {

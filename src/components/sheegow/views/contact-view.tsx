@@ -115,7 +115,7 @@ export function ContactView() {
         subject: form.subject,
         message: form.message,
       });
-      toast.success("Message sent! We'll get back to you within 24 hours.");
+      toast.success(t("toast.messageSent"));
       setSubmitted(true);
       setForm({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (e) {

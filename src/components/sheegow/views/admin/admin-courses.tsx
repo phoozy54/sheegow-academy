@@ -187,7 +187,7 @@ export function AdminCourses() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!form.title.trim()) {
-      toast.error("Course title is required");
+      toast.error(t("toast.courseTitleRequired"));
       return;
     }
     setSaving(true);
@@ -227,7 +227,7 @@ export function AdminCourses() {
     setDeleting(true);
     try {
       await api.deleteCourse(deleteId);
-      toast.success("Course deleted");
+      toast.success(t("toast.courseDeleted"));
       setDeleteId(null);
       await fetchCourses();
     } catch (err) {
