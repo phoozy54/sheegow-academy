@@ -41,6 +41,16 @@ public class MainActivity extends BridgeActivity {
         cookies.flush();
 
         webView.setWebChromeClient(new SheegowWebChromeClient(bridge));
+        webView.setWebViewClient(new com.getcapacitor.BridgeWebViewClient(bridge) {
+            @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                if (errorCode == ERROR_HOST_LOOKUP || errorCode == ERROR_CONNECT || errorCode == ERROR_TIMEOUT) {
+                    view.loadUrl("file:///android_asset/public/offline.html");
+                    return;
+                }
+                super.onReceivedError(view, errorCode, description, failingUrl);
+            }
+        });
     }
 
     @Override

@@ -1,4 +1,4 @@
-# Play Store listing — draft (local only)
+ # Play Store listing — draft (local only)
 
 > Status: **draft for owner review**. Nothing here is published. No credentials,
 > passwords, keystore material or reviewer secrets are included.

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sheegowacademy.app",
+      "sha256_cert_fingerprints": [
+        "01:F7:A2:9E:15:D5:C2:AF:F3:7A:B3:F6:D5:92:E2:65:16:46:4F:20:5D:2F:D4:40:C7:31:C7:23:3F:7E:32:12"
+      ]
+    }
+  }
+]

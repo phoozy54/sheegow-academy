@@ -210,9 +210,10 @@ export function NativeShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isAndroid) return;
+    const isDark = document.documentElement.classList.contains("dark");
     void StatusBar.setOverlaysWebView({ overlay: false }).catch(() => undefined);
-    void StatusBar.setStyle({ style: Style.Light }).catch(() => undefined);
-    void StatusBar.setBackgroundColor({ color: "#EEF2FF" }).catch(() => undefined);
+    void StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light }).catch(() => undefined);
+    void StatusBar.setBackgroundColor({ color: isDark ? "#0f172a" : "#ffffff" }).catch(() => undefined);
   }, [isAndroid]);
 
   if (!isNative) return <>{children}</>;
