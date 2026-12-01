@@ -49,6 +49,12 @@ public class MainActivity extends BridgeActivity {
         super.onPause();
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        CookieManager.getInstance().flush();
+    }
+
     /** Allow only the resources used by the live classroom. */
     private static final class SheegowWebChromeClient extends BridgeWebChromeClient {
 

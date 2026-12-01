@@ -246,7 +246,7 @@ export async function setAuthCookies(payload: TokenPayload) {
   cookieStore.set("sheegow_refresh", refreshToken, {
     httpOnly: true,
     secure,
-    sameSite: "strict",
+    sameSite: "lax",
     path: "/api/auth",
     maxAge: REFRESH_TOKEN_MAX_AGE,
   });
@@ -258,7 +258,7 @@ export async function setAuthCookies(payload: TokenPayload) {
     {
       httpOnly: true,
       secure,
-      sameSite: "strict",
+      sameSite: "lax",
       path: "/",
       maxAge: ROTATION_MAX_AGE,
     }

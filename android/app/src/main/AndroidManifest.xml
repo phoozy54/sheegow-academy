@@ -40,6 +40,23 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Custom Scheme Deep Linking (e.g. sheegowacademy://course/123) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sheegowacademy" />
+            </intent-filter>
+
+            <!-- Android App Links (HTTPS Deep Linking with Auto-Verify) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="www.sheegowacademy.com" />
+                <data android:scheme="https" android:host="sheegowacademy.com" />
+            </intent-filter>
+
         </activity>
 
         <provider

@@ -128,6 +128,44 @@ export function NativeShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isNative) return;
 
+    let cancelled = false;
+    let listener: PluginListenerHandle | undefined;
+
+    void App.addListener("appUrlOpen", (event) => {
+      if (cancelled || !event.url) return;
+      try {
+        const url = new URL(event.url);
+        if (
+          url.protocol === "sheegowacademy:" ||
+          url.origin === INTERNAL_ORIGIN ||
+          url.hostname === "sheegowacademy.com"
+        ) {
+          const path = url.pathname + url.search + url.hash;
+          if (path && path !== window.location.pathname) {
+            window.location.href = path;
+          }
+        }
+      } catch {
+        /* Ignore malformed deep link URLs */
+      }
+    })
+      .then((handle) => {
+        if (cancelled) void handle.remove();
+        else listener = handle;
+      })
+      .catch(() => {
+        /* App plugin unavailable */
+      });
+
+    return () => {
+      cancelled = true;
+      if (listener) void listener.remove();
+    };
+  }, [isNative]);
+
+  useEffect(() => {
+    if (!isNative) return;
+
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
