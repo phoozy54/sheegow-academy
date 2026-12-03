@@ -27,12 +27,14 @@ async function main() {
     update: {
       role: "super_admin",
       isActive: true,
+      username: "superadmin",
       fullName: "Ciise Mohamed Sheeq (SHEEGOW)",
       password: await bcrypt.hash(finalPassword, 12),
     },
     create: {
       fullName: "Ciise Mohamed Sheeq (SHEEGOW)",
       email,
+      username: "superadmin",
       phone: "634085151",
       password: await bcrypt.hash(finalPassword, 12),
       role: "super_admin",
