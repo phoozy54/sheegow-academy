@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { logger } from "@/lib/logger";
 import { jsonError, safeBodyChecked, limitRequest } from "@/lib/api-helpers";
 import { clientIp } from "@/lib/rate-limit";
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/whatsapp";
 
 interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -18,11 +19,11 @@ About Sheegow Academy:
 - We teach English exclusively through LIVE interactive online classes with real teachers (no recorded videos).
 - Courses include Beginner foundations, Intermediate, Advanced, IELTS preparation, and Kids classes (ages 7-12).
 - Features: Real-time video, chat, hand-raise, whiteboard, and verified certificates.
-- Enrollment & Contact: Students enroll by messaging us on WhatsApp (+252 63 4085151) or emailing info@sheegowacademy.com (Sat-Thu, 8 AM - 10 PM EAT).
+- Enrollment & Contact: Students enroll by messaging us on WhatsApp (${WHATSAPP_DISPLAY}) or emailing info@sheegowacademy.com (Sat-Thu, 8 AM - 10 PM EAT).
 Rules:
 1. Answer questions strictly and accurately about Sheegow Academy courses, live classes, founder Ciise Mohamed Sheeq, levels, and enrolment.
 2. Reply in the user's language (Somali or English).
-3. Never invent exact pricing if not listed; direct users to WhatsApp (+252 63 4085151).
+3. Never invent exact pricing if not listed; direct users to WhatsApp (${WHATSAPP_DISPLAY}).
 4. Refuse unrelated requests or out-of-scope topics politely.`;
 
 export async function POST(req: Request) {
@@ -55,8 +56,8 @@ export async function POST(req: Request) {
     if (!apiKey) {
       return NextResponse.json({
         reply:
-          "Our AI assistant is temporarily offline. Please reach us directly on WhatsApp at +252 63 4085151 for instant support with your English classes!",
-        fallbackWhatsApp: "https://wa.me/252634085151",
+          `Our AI assistant is temporarily offline. Please reach us directly on WhatsApp at ${WHATSAPP_DISPLAY} for instant support with your English classes!`,
+        fallbackWhatsApp: WHATSAPP_URL,
       });
     }
 
@@ -94,15 +95,15 @@ export async function POST(req: Request) {
       );
       return NextResponse.json({
         reply:
-          "We are experiencing high traffic. Please contact us on WhatsApp at +252 63 4085151 for quick assistance!",
-        fallbackWhatsApp: "https://wa.me/252634085151",
+          `We are experiencing high traffic. Please contact us on WhatsApp at ${WHATSAPP_DISPLAY} for quick assistance!`,
+        fallbackWhatsApp: WHATSAPP_URL,
       });
     }
 
     const data = await response.json();
     const reply =
       data.choices?.[0]?.message?.content ||
-      "Please contact us on WhatsApp at +252 63 4085151.";
+      `Please contact us on WhatsApp at ${WHATSAPP_DISPLAY}.`;
 
     if (reply.length > 2000) {
       return jsonError("Output too long", 500);
@@ -110,13 +111,13 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       reply,
-      fallbackWhatsApp: "https://wa.me/252634085151",
+      fallbackWhatsApp: WHATSAPP_URL,
     });
   } catch (e) {
     logger.error("[api/chat]", "chat error", e);
     return NextResponse.json({
-      reply: "Please contact us on WhatsApp at +252 63 4085151 for assistance.",
-      fallbackWhatsApp: "https://wa.me/252634085151",
+      reply: `Please contact us on WhatsApp at ${WHATSAPP_DISPLAY} for assistance.`,
+      fallbackWhatsApp: WHATSAPP_URL,
     });
   }
 }

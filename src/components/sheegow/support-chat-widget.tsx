@@ -5,6 +5,7 @@ import { MessageSquare, X, Send, Bot, PhoneCall, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useI18n } from "@/lib/i18n";
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/whatsapp";
 
 interface Message {
   role: "user" | "assistant";
@@ -198,12 +199,12 @@ export function SupportChatWidget() {
           <div className="border-t bg-card px-3 py-2 flex items-center justify-between text-xs text-muted-foreground">
             <span>{locale === "so" ? "Ma u baahan tahay qof toos ah?" : "Need human support?"}</span>
             <a
-              href="https://wa.me/252634085151"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
             >
-              <PhoneCall className="h-3.5 w-3.5" /> WhatsApp (+252 63 4085151)
+              <PhoneCall className="h-3.5 w-3.5" /> WhatsApp ({WHATSAPP_DISPLAY})
             </a>
           </div>
 
