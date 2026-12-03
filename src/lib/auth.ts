@@ -168,8 +168,44 @@ export function createSocketToken(user: {
   );
 }
 
-export function verifyAccessToken(token: string): TokenPayload | null {
+/** Claims carried by a class-scoped socket token (never an HTTP credential). */
+export interface SocketTokenPayload {
+  userId: string;
+  userName: string;
+  role: string;
+  classId: string;
+  canBroadcast: boolean;
+  canShareScreen: boolean;
+  purpose?: string;
+  sessionVersion?: number;
+  jti?: string;
+  iss?: string;
+  aud?: string;
+  exp?: number;
+}
+
+/**
+ * Verify a socket token minted by createSocketToken. The signaling service
+ * reaches this through /api/socket/verify, so it never needs its own copy of
+ * JWT_SECRET — the one secret that could silently drift and kill every live
+ * class (which is exactly what happened).
+ */
+export function verifySocketToken(token: string): SocketTokenPayload | null {
   try {
+    const payload = jwt.verify(token, getSecret("JWT_SECRET"), {
+      algorithms: ["HS256"],
+    }) as SocketTokenPayload;
+    if (payload.purpose !== "socket") return null;
+    if (!claimAllowsLegacy(payload, "iss", TOKEN_ISSUER)) return null;
+    if (!claimAllowsLegacy(payload, "aud", CHAT_AUDIENCE)) return null;
+    if (!payload.userId || !payload.userName || !payload.classId) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+export function verifyAccessToken(token: string): TokenPayload | null {  try {
     // Algorithm is pinned — an attacker must never be able to select "none".
     const payload = jwt.verify(token, getSecret("JWT_SECRET"), {
       algorithms: ["HS256"],
