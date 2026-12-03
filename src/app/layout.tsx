@@ -16,6 +16,7 @@ import {
 import { CompareTray } from "@/components/sheegow/compare-tray";
 import { CookieConsent } from "@/components/sheegow/cookie-consent";
 import { NativeShell } from "@/components/sheegow/native-shell";
+import { SupportChatWidget } from "@/components/sheegow/support-chat-widget";
 import {
   OG_IMAGE,
   SITE_NAME,
@@ -223,6 +224,7 @@ export default async function RootLayout({
                 {children}
                 <CompareTray />
                 <CookieConsent initialConsent={initialConsent} />
+                <SupportChatWidget />
                 <Toaster />
                 <SonnerToaster richColors position="top-right" />
               </NativeShell>
