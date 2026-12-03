@@ -4,6 +4,8 @@
 
 Founded and led by **Ciise Mohamed Sheeq (SHEEGOW)** — an English language expert with a university degree, multiple language certifications and 15 years of teaching experience. He is the founder, general manager and super admin of the platform.
 
+Lead Software Engineer & Developer: **Foosi Morris** — engineered and developed the full-stack architecture, real-time WebRTC/Socket.io classrooms, secure authentication system, and Android Capacitor integration.
+
 Built with Next.js 16, TypeScript, Prisma/PostgreSQL (Neon), Socket.io, and Tailwind CSS.
 
 **Canonical architecture (DEP-1):** Vercel (Next.js app + API) · Neon Postgres (database) · Render (`sheegow-chat` only) · Cloudflare DNS. See [`DEPLOYMENT.md`](./DEPLOYMENT.md). The older self-host SQLite/Caddy toolchain (`.zscripts/`, `Caddyfile`) is **archived, non-canonical**. Health endpoint: `GET /api/health` (`no-store`, `503` if the DB check fails).

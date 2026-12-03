@@ -2,6 +2,7 @@
   "name": "nextjs_tailwind_shadcn_ts",
   "version": "0.2.1",
   "private": true,
+  "author": "Foosi Morris",
   "scripts": {
     "dev": "next dev -p 3002",
     "build": "prisma generate && next build && node scripts/copy-standalone-assets.mjs",
