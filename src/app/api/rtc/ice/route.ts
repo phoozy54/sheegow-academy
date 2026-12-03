@@ -20,7 +20,7 @@ export async function GET() {
     const metered = await fetchMeteredIceServers(process.env);
     if (metered) {
       return NextResponse.json(
-        { iceServers: [...STUN_SERVERS, ...metered], expiresIn: 3600, metered: meteredStatus() },
+        { iceServers: [...STUN_SERVERS, ...metered], expiresIn: 7200, metered: meteredStatus() },
         { headers: { "Cache-Control": "no-store" } }
       );
     }

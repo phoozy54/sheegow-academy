@@ -43,7 +43,8 @@ const STUN_ONLY_TTL_SECONDS = 3600;
  * students from hammering the provider.
  */
 const METERED_DEFAULT_APP = "sheegowacademy.metered.live";
-const METERED_TTL_MS = 30 * 60 * 1000;
+/** Metered relay credentials are long-lived; refresh them every two hours. */
+const METERED_TTL_MS = 2 * 60 * 60 * 1000;
 
 let meteredCache: { iceServers: IceServer[]; fetchedAt: number } | null = null;
 
