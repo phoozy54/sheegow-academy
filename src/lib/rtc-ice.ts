@@ -120,7 +120,7 @@ export async function fetchMeteredIceServers(
   try {
     const res = await fetchImpl(url, {
       signal:
-        typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(4000) : undefined,
+        typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(2000) : undefined,
     });
     lastMeteredStatus = res.status;
     if (!res.ok) return null;
