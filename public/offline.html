@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="so">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -11,15 +11,27 @@
       @media (prefers-color-scheme: dark) { body { background: #0f172a; color: #e2e8f0; } }
       main { max-width: 28rem; padding: 2rem; text-align: center; }
       h1 { font-size: 1.25rem; margin: 0 0 .75rem; }
-      p { font-size: .95rem; line-height: 1.6; opacity: .8; margin: 0 0 1.5rem; }
-      button { border: 0; border-radius: .75rem; padding: .8rem 1.4rem; font: inherit; font-weight: 600; background: #4f46e5; color: white; cursor: pointer; }
+      p { font-size: .95rem; line-height: 1.6; opacity: .85; margin: 0 0 1.5rem; }
+      p + h1 { margin-top: 2rem; }
+      .retry { display: inline-block; border-radius: .75rem; padding: .8rem 1.4rem; font-weight: 600; background: #4f46e5; color: #fff; text-decoration: none; }
+      .retry:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 3px; }
+      .lang-ar { direction: rtl; }
     </style>
   </head>
   <body>
     <main>
+      <h1>Internet-ka ma jiro</h1>
+      <p>Fasallada tooska ah iyo wada-hadalku waxay u baahan yihiin internet. Dib u xiriir kadib isku day mar kale.</p>
+
       <h1>You are offline</h1>
       <p>Live classes and chat need a connection. Reconnect and try again.</p>
-      <button type="button" onclick="location.reload()">Try again</button>
+
+      <div class="lang-ar">
+        <h1>لا يوجد اتصال بالإنترنت</h1>
+        <p>الدروس المباشرة والمحادثة تحتاج إلى اتصال. أعد الاتصال وحاول مرة أخرى.</p>
+      </div>
+
+      <a class="retry" href="https://www.sheegowacademy.com/">Isku day mar kale · Try again · حاول مرة أخرى</a>
     </main>
   </body>
 </html>

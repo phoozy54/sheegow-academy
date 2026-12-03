@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
+import { App } from "@capacitor/app";
 import { Network, type ConnectionStatus } from "@capacitor/network";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import type { PluginListenerHandle } from "@capacitor/core";
@@ -25,7 +25,8 @@ function isSlowConnection(status: ConnectionStatus | null): boolean {
 /**
  * Native-only behaviour that cannot live in a web component:
  *
- * - Android back gesture: close an open dialog, else go back, else exit.
+ * - Android back gesture: owned by MainActivity (dismiss an open dialog, else
+ *   walk the WebView history, else exit), so it also works on the offline page.
  * - Network banners from Capacitor's real connection status.
  * - External links in the OS browser, never inside the allow-listed WebView.
  * - Status bar configured for edge-to-edge-safe layout.
@@ -78,52 +79,6 @@ export function NativeShell({ children }: { children: ReactNode }) {
       if (listener) void listener.remove();
     };
   }, [isNative]);
-
-  useEffect(() => {
-    if (!isAndroid) return;
-
-    let cancelled = false;
-    let listener: PluginListenerHandle | undefined;
-
-    void App.addListener("backButton", () => {
-      const dialog = document.querySelector<HTMLElement>(
-        '[role="dialog"][aria-modal="true"], dialog[open], [data-native-back-dismiss]',
-      );
-
-      if (dialog) {
-        const dismiss = dialog.querySelector<HTMLElement>(
-          "[data-native-back-dismiss]",
-        );
-        if (dismiss) {
-          dismiss.click();
-          return;
-        }
-        window.history.back();
-        return;
-      }
-
-      if (window.history.length > 1 && window.location.pathname !== "/") {
-        window.history.back();
-        return;
-      }
-
-      void App.exitApp().catch(() => {
-        /* Exit is unavailable outside a real Android runtime. */
-      });
-    })
-      .then((handle) => {
-        if (cancelled) void handle.remove();
-        else listener = handle;
-      })
-      .catch(() => {
-        /* Back plugin unavailable: Capacitor's fallback stays disabled. */
-      });
-
-    return () => {
-      cancelled = true;
-      if (listener) void listener.remove();
-    };
-  }, [isAndroid]);
 
   useEffect(() => {
     if (!isNative) return;
