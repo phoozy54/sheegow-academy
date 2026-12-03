@@ -24,12 +24,16 @@ const config: CapacitorConfig = {
     cleartext: false,
     allowNavigation: [CANONICAL_ORIGIN],
     // Served from `webDir` only if the remote origin cannot be reached.
-    errorPath: "/offline.html",
+    // Capacitor builds the offline URL as `${scheme}://${host}/${errorPath}`,
+    // so a leading slash produces `https://localhost//offline.html`, which the
+    // local server answers with an HTTP error instead of the offline page.
+    errorPath: "offline.html",
   },
 
   plugins: {
     App: {
-      // NativeShell owns the back gesture (history first, exit on root).
+      // MainActivity owns the Android back gesture end to end (dialog, history,
+      // exit), so Capacitor's own handler stays off to avoid two owners.
       disableBackButtonHandler: true,
     },
   },

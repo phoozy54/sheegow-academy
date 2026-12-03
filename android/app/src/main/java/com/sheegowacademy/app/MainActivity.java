@@ -6,6 +6,8 @@ import android.webkit.CookieManager;
 import android.webkit.PermissionRequest;
 import android.webkit.WebView;
 
+import androidx.activity.OnBackPressedCallback;
+
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
@@ -25,6 +27,25 @@ import java.util.List;
  */
 public class MainActivity extends BridgeActivity {
 
+    /** Origin whose pages own the back gesture (dialogs, history, exit). */
+    private static final String LIVE_ORIGIN = "https://www.sheegowacademy.com";
+
+    /**
+     * Closes an open dialog if the page marks one, so back never traps the
+     * user inside a sheet. Reports `true` only when something was dismissed.
+     */
+    private static final String DISMISS_DIALOG_JS =
+            "(function () {"
+                    + "var open = document.querySelector('[data-native-back-dismiss]');"
+                    + "if (open) { open.click(); return true; }"
+                    + "var dialog = document.querySelector('[role=\"dialog\"][aria-modal=\"true\"], dialog[open]');"
+                    + "if (dialog) {"
+                    + "var button = dialog.querySelector('[data-native-back-dismiss], [data-dismiss]');"
+                    + "if (button) { button.click(); return true; }"
+                    + "}"
+                    + "return false;"
+                    + "})()";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         CookieManager cookies = CookieManager.getInstance();
@@ -41,6 +62,9 @@ public class MainActivity extends BridgeActivity {
         cookies.flush();
 
         webView.setWebChromeClient(new SheegowWebChromeClient(bridge));
+
+        // When the live host cannot be reached, show the bundled offline page
+        // instead of Chromium's raw error screen.
         webView.setWebViewClient(new com.getcapacitor.BridgeWebViewClient(bridge) {
             @Override
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
@@ -49,6 +73,34 @@ public class MainActivity extends BridgeActivity {
                     return;
                 }
                 super.onReceivedError(view, errorCode, description, failingUrl);
+            }
+        });
+
+        // One owner for the back gesture, so it also works on the offline page,
+        // which has no React tree to register a listener.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Bridge current = getBridge();
+                WebView view = current == null ? null : current.getWebView();
+                String url = view == null ? null : view.getUrl();
+
+                if (view == null || url == null || !url.startsWith(LIVE_ORIGIN)) {
+                    finish();
+                    return;
+                }
+
+                final WebView target = view;
+                view.evaluateJavascript(DISMISS_DIALOG_JS, dismissed -> {
+                    if (Boolean.parseBoolean(dismissed == null ? "" : dismissed.replace("\"", ""))) {
+                        return;
+                    }
+                    if (target.canGoBack()) {
+                        target.goBack();
+                        return;
+                    }
+                    finish();
+                });
             }
         });
     }
