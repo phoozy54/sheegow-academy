@@ -47,6 +47,26 @@ const METERED_TTL_MS = 30 * 60 * 1000;
 
 let meteredCache: { iceServers: IceServer[]; fetchedAt: number } | null = null;
 
+/**
+ * Last Metered attempt, for the room's diagnostics: the HTTP status (or
+ * "network"/"no-key"). Never the key, never the credential.
+ */
+let lastMeteredStatus: number | string | null = null;
+/** Shape of the configured key — enough to explain a 401, never the key. */
+let lastMeteredHint: string | null = null;
+
+export function meteredStatus() {
+  return { status: lastMeteredStatus, hint: lastMeteredHint };
+}
+
+function describeKey(key: string): string {
+  if (/^vck_/i.test(key)) return "vercel-token";
+  if (/^["'].*["']$/.test(key)) return "quoted";
+  if (/\s/.test(key)) return "internal-whitespace";
+  if (key.length < 20) return "too-short";
+  return "api-key-shape";
+}
+
 /** Test hook: forget the cached Metered credentials. */
 export function resetMeteredCache() {
   meteredCache = null;
@@ -82,7 +102,12 @@ export async function fetchMeteredIceServers(
   nowMs: number = Date.now()
 ): Promise<IceServer[] | null> {
   const apiKey = env.METERED_API_KEY?.trim();
-  if (!apiKey) return null;
+  if (!apiKey) {
+    lastMeteredStatus = "no-key";
+    lastMeteredHint = null;
+    return null;
+  }
+  lastMeteredHint = describeKey(apiKey);
   if (meteredCache && nowMs - meteredCache.fetchedAt < METERED_TTL_MS) {
     return meteredCache.iceServers;
   }
@@ -97,16 +122,21 @@ export async function fetchMeteredIceServers(
       signal:
         typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(4000) : undefined,
     });
+    lastMeteredStatus = res.status;
     if (!res.ok) return null;
     const data = await res.json();
     const list = Array.isArray(data)
       ? data
       : (data as { iceServers?: unknown } | null)?.iceServers;
     const servers = normalizeTurnServers(list);
-    if (!servers.length) return null;
+    if (!servers.length) {
+      lastMeteredStatus = "empty";
+      return null;
+    }
     meteredCache = { iceServers: servers, fetchedAt: nowMs };
     return servers;
   } catch {
+    lastMeteredStatus = "network";
     return null;
   }
 }

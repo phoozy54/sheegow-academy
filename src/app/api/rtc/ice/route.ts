@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { logger } from "@/lib/logger";
 import { requireAuth } from "@/lib/auth";
 import { handleAuthError, jsonError } from "@/lib/api-helpers";
-import { buildIceServers, fetchMeteredIceServers, STUN_SERVERS } from "@/lib/rtc-ice";
+import { buildIceServers, fetchMeteredIceServers, meteredStatus, STUN_SERVERS } from "@/lib/rtc-ice";
 
 /**
  * GET /api/rtc/ice
@@ -20,7 +20,7 @@ export async function GET() {
     const metered = await fetchMeteredIceServers(process.env);
     if (metered) {
       return NextResponse.json(
-        { iceServers: [...STUN_SERVERS, ...metered], expiresIn: 3600 },
+        { iceServers: [...STUN_SERVERS, ...metered], expiresIn: 3600, metered: meteredStatus() },
         { headers: { "Cache-Control": "no-store" } }
       );
     }
@@ -28,7 +28,7 @@ export async function GET() {
     const { iceServers, expiresIn } = buildIceServers(process.env, user.id);
 
     return NextResponse.json(
-      { iceServers, expiresIn },
+      { iceServers, expiresIn, metered: meteredStatus() },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (e) {
