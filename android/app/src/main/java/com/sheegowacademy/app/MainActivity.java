@@ -4,7 +4,10 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.CookieManager;
 import android.webkit.PermissionRequest;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
 import androidx.activity.OnBackPressedCallback;
 
@@ -30,6 +33,17 @@ public class MainActivity extends BridgeActivity {
     /** Origin whose pages own the back gesture (dialogs, history, exit). */
     private static final String LIVE_ORIGIN = "https://www.sheegowacademy.com";
 
+    /** Bundled page shown when the live host is unreachable. */
+    private static final String OFFLINE_PAGE = "file:///android_asset/public/offline.html";
+
+    /** True for the errors that mean "no usable connection", not "bad page". */
+    private static boolean isConnectivityError(int errorCode) {
+        return errorCode == WebViewClient.ERROR_HOST_LOOKUP
+                || errorCode == WebViewClient.ERROR_CONNECT
+                || errorCode == WebViewClient.ERROR_TIMEOUT
+                || errorCode == WebViewClient.ERROR_IO;
+    }
+
     /**
      * Closes an open dialog if the page marks one, so back never traps the
      * user inside a sheet. Reports `true` only when something was dismissed.
@@ -38,9 +52,9 @@ public class MainActivity extends BridgeActivity {
             "(function () {"
                     + "var open = document.querySelector('[data-native-back-dismiss]');"
                     + "if (open) { open.click(); return true; }"
-                    + "var dialog = document.querySelector('[role=\"dialog\"][aria-modal=\"true\"], dialog[open]');"
+                    + "var dialog = document.querySelector('[role=\"dialog\"][data-state=\"open\"], [role=\"dialog\"][aria-modal=\"true\"], dialog[open]');"
                     + "if (dialog) {"
-                    + "var button = dialog.querySelector('[data-native-back-dismiss], [data-dismiss]');"
+                    + "var button = dialog.querySelector('[data-native-back-dismiss], [data-slot=\"dialog-close\"], [data-dismiss]');"
                     + "if (button) { button.click(); return true; }"
                     + "}"
                     + "return false;"
@@ -64,15 +78,16 @@ public class MainActivity extends BridgeActivity {
         webView.setWebChromeClient(new SheegowWebChromeClient(bridge));
 
         // When the live host cannot be reached, show the bundled offline page
-        // instead of Chromium's raw error screen.
+        // instead of Chromium's raw error screen. Only a failed main frame
+        // counts: a broken image must never replace the page the user is on.
         webView.setWebViewClient(new com.getcapacitor.BridgeWebViewClient(bridge) {
             @Override
-            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                if (errorCode == ERROR_HOST_LOOKUP || errorCode == ERROR_CONNECT || errorCode == ERROR_TIMEOUT) {
-                    view.loadUrl("file:///android_asset/public/offline.html");
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame() && isConnectivityError(error.getErrorCode())) {
+                    view.loadUrl(OFFLINE_PAGE);
                     return;
                 }
-                super.onReceivedError(view, errorCode, description, failingUrl);
+                super.onReceivedError(view, request, error);
             }
         });
 

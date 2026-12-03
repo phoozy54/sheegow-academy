@@ -9,7 +9,7 @@
 //     generation token prevents an in-flight fetch from recreating them.
 //   - notification URLs are confined to our own origin.
 
-const CACHE_NAME = "sheegow-v8";
+const CACHE_NAME = "sheegow-v9";
 const CACHE_PREFIX = "sheegow-";
 
 // Bumped on purge; every async cache write checks it before calling put().
@@ -17,6 +17,7 @@ let cacheGeneration = 0;
 
 const CORE_ASSETS = [
   "/manifest.json",
+  "/offline.html",
   "/logo.svg",
   "/icon.svg",
   "/mobile-logo.svg",
@@ -74,7 +75,6 @@ function mayCacheResponse(response) {
 async function putIfCurrent(request, response, generation) {
   if (generation !== cacheGeneration) return;
   try {
-    if (!(await caches.has(CACHE_NAME))) return;
     if (generation !== cacheGeneration) return;
     const cache = await caches.open(CACHE_NAME);
     if (generation !== cacheGeneration) return;
@@ -189,13 +189,16 @@ self.addEventListener("fetch", (event) => {
   if (!isPublicPage(url.pathname)) return;
 
   event.respondWith(
-    fetch(request).catch(
-      () =>
-        new Response("You are offline. Reconnect and try again.", {
-          status: 503,
-          headers: { "Content-Type": "text/plain; charset=utf-8" },
-        }),
-    ),
+    fetch(request).catch(async () => {
+      // A failed navigation shows the same trilingual offline page the Android
+      // shell uses, precached at install; plain text only if it never cached.
+      const offline = await caches.match("/offline.html");
+      if (offline) return offline;
+      return new Response("You are offline. Reconnect and try again.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      });
+    }),
   );
 });
 

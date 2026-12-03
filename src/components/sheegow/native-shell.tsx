@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { Browser } from "@capacitor/browser";
+import { App } from "@capacitor/app";
 import { Network, type ConnectionStatus } from "@capacitor/network";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import type { PluginListenerHandle } from "@capacitor/core";
