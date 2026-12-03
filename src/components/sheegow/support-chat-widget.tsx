@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import { MessageSquare, X, Send, Bot, PhoneCall, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { useI18n } from "@/lib/i18n";
 
 interface Message {
@@ -15,6 +14,7 @@ interface Message {
 export function SupportChatWidget() {
   const { locale } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
+  const [showGreeting, setShowGreeting] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
@@ -27,6 +27,14 @@ export function SupportChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Show greeting bubble automatically after 1.5 seconds on landing
+    const timer = setTimeout(() => {
+      setShowGreeting(true);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -82,10 +90,43 @@ export function SupportChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[90]">
+    <div className="fixed bottom-6 right-6 z-[90] flex flex-col items-end gap-3">
+      {/* Automatic Greeting Popup Bubble */}
+      {!isOpen && showGreeting && (
+        <div className="relative max-w-xs rounded-2xl border bg-card p-4 shadow-xl text-card-foreground animate-in fade-in slide-in-from-bottom-3 duration-500">
+          <button
+            onClick={() => setShowGreeting(false)}
+            className="absolute -top-2 -left-2 flex h-5 w-5 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-destructive hover:text-destructive-foreground transition-colors"
+            aria-label="Close greeting"
+          >
+            <X className="h-3 w-3" />
+          </button>
+          <div
+            onClick={() => {
+              setIsOpen(true);
+              setShowGreeting(false);
+            }}
+            className="cursor-pointer space-y-1"
+          >
+            <div className="flex items-center gap-2 font-bold text-xs text-primary">
+              <Sparkles className="h-3.5 w-3.5" /> Sheegow Assistant
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {locale === "so"
+                ? "Asc! Ma u baahan tahay caawimo ku saabsan koorsooyinka English-ka? 👋"
+                : "Hello! Need help with our live English classes? 👋"}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Chat Trigger Button / Window */}
       {!isOpen ? (
         <Button
-          onClick={() => setIsOpen(true)}
+          onClick={() => {
+            setIsOpen(true);
+            setShowGreeting(false);
+          }}
           size="lg"
           className="h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-2xl hover:scale-105 transition-transform flex items-center justify-center p-0"
           aria-label="Open AI Support Chat"
