@@ -4,10 +4,9 @@ import { TeachView } from "@/components/sheegow/views/teach-view";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title:
-    "Become a Teacher at SHEEGOW ACADEMY | Teach English to Somali Learners",
+  title: "Teach English at SHEEGOW ACADEMY",
   description:
-    "Apply to become a teacher at SHEEGOW ACADEMY. Teach live English classes to thousands of Somali learners worldwide, set your own hours and earn money.",
+    "Apply to teach live interactive English classes online at SHEEGOW ACADEMY. Enjoy flexible hours and guide learners around the world.",
   path: "/teach",
 });
 

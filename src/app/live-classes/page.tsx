@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Live Classes | SHEEGOW ACADEMY",
   description:
-    "Every SHEEGOW ACADEMY lesson is a live, real-time video class with a real teacher: speaking practice, instant correction, and small groups. See how live classes work.",
+    "Every lesson at SHEEGOW ACADEMY is a live video class with a real teacher: speaking practice, instant correction, and small groups. Join today.",
   path: "/live-classes",
 });
 

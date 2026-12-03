@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Contact SHEEGOW ACADEMY | WhatsApp, Phone & Email",
   description:
-    "Talk to a real person at SHEEGOW ACADEMY: WhatsApp +252 63 4085151, phone, or email info@sheegowacademy.com. We answer questions about classes, levels and schedules.",
+    "Contact SHEEGOW ACADEMY via WhatsApp +252 63 4085151, phone, or email info@sheegowacademy.com for help with classes, levels and schedules.",
   path: "/contact",
 });
 

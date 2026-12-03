@@ -5,6 +5,8 @@ import { useT } from "@/lib/i18n";
 import { trackConversion } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { Award, Mic, UserRoundCheck } from "lucide-react";
+import { Testimonials } from "@/components/sheegow/testimonials";
+import { LiveClassGuide } from "@/components/sheegow/live-class-guide";
 
 /** Canonical courses URL — the local /courses route needs a live database. */
 const COURSES_URL = "https://www.sheegowacademy.com/courses";
@@ -208,6 +210,12 @@ export function HomeView() {
           </ol>
         </div>
       </section>
+
+      {/* ─── TESTIMONIALS ──────────────────────────── */}
+      <Testimonials />
+
+      {/* ─── LIVE CLASS GUIDE & REQUIREMENTS ────────── */}
+      <LiveClassGuide />
 
       {/* ─── FINAL INVITATION ──────────────────────── */}
       <section className="bg-[#101828] py-14 dark:bg-[#070B14]">

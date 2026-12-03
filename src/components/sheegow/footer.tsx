@@ -120,12 +120,6 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-muted-foreground">
               {t("footer.brandDesc")}
             </p>
-            <p className="mt-4 text-xs text-muted-foreground">
-              Facebook · YouTube · TikTok · Instagram —{" "}
-              <span className="font-semibold text-foreground">
-                {t("footer.comingSoon")}
-              </span>
-            </p>
           </div>
 
           {/* Quick links */}

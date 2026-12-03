@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <a className="underline" href="mailto:info@sheegowacademy.com">
           info@sheegowacademy.com
         </a>
-        . Last updated: 30 November 2026.
+        . Last updated: 30 March 2026.
       </p>
 
       <h2 className="mt-8 text-xl font-semibold">1. What we collect</h2>
