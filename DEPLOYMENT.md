@@ -52,6 +52,8 @@ Deploy to production for free: **Vercel** (Next.js app) + **Neon** (Postgres dat
    | `TURN_URLS` | *(optional — comma-separated TURN URLs for a static provider, e.g. `turn:relay.example.com:443?transport=tcp`)* |
    | `TURN_USERNAME` | *(optional — static TURN username; used before `TURN_URL`/`TURN_SECRET`)* |
    | `TURN_CREDENTIAL` | *(optional — static TURN credential)* |
+   | `METERED_APP` | *(optional — Metered subdomain, defaults to `sheegowacademy.metered.live`)* |
+   | `METERED_API_KEY` | *(optional — Metered TURN API key; read server-side only, relay credentials are fetched per request)* |
 
 > **Security:** `JWT_SECRET` and `JWT_REFRESH_SECRET` are required in production —
 > the app fails closed without them. `TURN_SECRET` must never use a `NEXT_PUBLIC_`

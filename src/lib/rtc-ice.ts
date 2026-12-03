@@ -36,6 +36,81 @@ export const STUN_SERVERS: IceServer[] = [
 const TURN_TTL_SECONDS = 300;
 const STUN_ONLY_TTL_SECONDS = 3600;
 
+/**
+ * Metered TURN: the app subdomain is public, the API key is not, so the key is
+ * read here (server-side) and the browser only ever receives the resulting
+ * relay URLs and rotating credentials. Cached briefly to keep a class of
+ * students from hammering the provider.
+ */
+const METERED_DEFAULT_APP = "sheegowacademy.metered.live";
+const METERED_TTL_MS = 30 * 60 * 1000;
+
+let meteredCache: { iceServers: IceServer[]; fetchedAt: number } | null = null;
+
+/** Test hook: forget the cached Metered credentials. */
+export function resetMeteredCache() {
+  meteredCache = null;
+}
+
+type FetchLike = (
+  url: string,
+  init?: { signal?: AbortSignal }
+) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
+
+function normalizeTurnServers(value: unknown): IceServer[] {
+  if (!Array.isArray(value)) return [];
+  const servers: IceServer[] = [];
+  for (const entry of value) {
+    if (!entry || typeof entry !== "object") continue;
+    const raw = entry as { urls?: unknown; url?: unknown; username?: unknown; credential?: unknown };
+    const urls = raw.urls ?? raw.url;
+    const list = Array.isArray(urls) ? urls.filter((u): u is string => typeof u === "string") : typeof urls === "string" ? [urls] : [];
+    const turnUrls = list.filter((u) => u.startsWith("turn:") || u.startsWith("turns:"));
+    if (!turnUrls.length) continue;
+    servers.push({
+      urls: turnUrls.length === 1 ? turnUrls[0] : turnUrls,
+      ...(typeof raw.username === "string" ? { username: raw.username } : {}),
+      ...(typeof raw.credential === "string" ? { credential: raw.credential } : {}),
+    });
+  }
+  return servers;
+}
+
+export async function fetchMeteredIceServers(
+  env: Record<string, string | undefined>,
+  fetchImpl: FetchLike = fetch as unknown as FetchLike,
+  nowMs: number = Date.now()
+): Promise<IceServer[] | null> {
+  const apiKey = env.METERED_API_KEY?.trim();
+  if (!apiKey) return null;
+  if (meteredCache && nowMs - meteredCache.fetchedAt < METERED_TTL_MS) {
+    return meteredCache.iceServers;
+  }
+
+  const app = (env.METERED_APP?.trim() || METERED_DEFAULT_APP)
+    .replace(/^https?:\/\//, "")
+    .replace(/\/+$/, "");
+  const url = `https://${app}/api/v1/turn/credentials?apiKey=${encodeURIComponent(apiKey)}`;
+
+  try {
+    const res = await fetchImpl(url, {
+      signal:
+        typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(4000) : undefined,
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const list = Array.isArray(data)
+      ? data
+      : (data as { iceServers?: unknown } | null)?.iceServers;
+    const servers = normalizeTurnServers(list);
+    if (!servers.length) return null;
+    meteredCache = { iceServers: servers, fetchedAt: nowMs };
+    return servers;
+  } catch {
+    return null;
+  }
+}
+
 function splitUrls(value: string | undefined): string[] {
   return (value || "")
     .split(",")

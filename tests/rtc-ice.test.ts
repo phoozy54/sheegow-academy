@@ -1,6 +1,11 @@
-import { describe, expect, it } from "bun:test";
+import { beforeEach, describe, expect, it } from "bun:test";
 import { createHmac } from "crypto";
-import { buildIceServers, STUN_SERVERS } from "../src/lib/rtc-ice";
+import {
+  buildIceServers,
+  fetchMeteredIceServers,
+  resetMeteredCache,
+  STUN_SERVERS,
+} from "../src/lib/rtc-ice";
 
 const NOW = 1_700_000_000_000; // fixed clock so credentials are reproducible
 
@@ -76,5 +81,74 @@ describe("buildIceServers", () => {
     );
 
     expect(iceServers.some((s) => String(s.urls).startsWith("stun:"))).toBe(true);
+  });
+});
+
+describe("fetchMeteredIceServers", () => {
+  beforeEach(() => resetMeteredCache());
+
+  it("returns null without an API key", async () => {
+    expect(await fetchMeteredIceServers({})).toBeNull();
+  });
+
+  it("maps a Metered array response to relay servers", async () => {
+    const calls: string[] = [];
+    const fetchImpl = async (url: string) => {
+      calls.push(url);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => [
+          { urls: "turn:global.relay.metered.ca:80", username: "u", credential: "c" },
+          { urls: ["stun:ignored", "turn:global.relay.metered.ca:443"], username: "u", credential: "c" },
+        ],
+      };
+    };
+
+    const servers = await fetchMeteredIceServers({ METERED_API_KEY: "k" }, fetchImpl as never, 1_000);
+
+    expect(servers?.length).toBe(2);
+    expect(servers?.[0].urls).toBe("turn:global.relay.metered.ca:80");
+    expect(servers?.[1].urls).toBe("turn:global.relay.metered.ca:443");
+    expect(calls[0]).toContain("sheegowacademy.metered.live");
+    expect(calls[0]).toContain("apiKey=k");
+  });
+
+  it("accepts an iceServers envelope", async () => {
+    const fetchImpl = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        iceServers: [{ url: "turn:relay.example.com:443?transport=tcp", username: "u", credential: "c" }],
+      }),
+    });
+
+    const servers = await fetchMeteredIceServers({ METERED_API_KEY: "k" }, fetchImpl as never, 1_000);
+    expect(servers?.[0].urls).toBe("turn:relay.example.com:443?transport=tcp");
+  });
+
+  it("caches credentials between calls", async () => {
+    let hits = 0;
+    const fetchImpl = async () => {
+      hits += 1;
+      return { ok: true, status: 200, json: async () => [{ urls: "turn:a:443", username: "u", credential: "c" }] };
+    };
+
+    await fetchMeteredIceServers({ METERED_API_KEY: "k" }, fetchImpl as never, 1_000);
+    await fetchMeteredIceServers({ METERED_API_KEY: "k" }, fetchImpl as never, 2_000);
+
+    expect(hits).toBe(1);
+  });
+
+  it("falls through when the provider rejects the key", async () => {
+    const fetchImpl = async () => ({
+      ok: false,
+      status: 401,
+      json: async () => ({ error: "Invalid API Key" }),
+    });
+
+    expect(
+      await fetchMeteredIceServers({ METERED_API_KEY: "bad" }, fetchImpl as never, 1_000)
+    ).toBeNull();
   });
 });

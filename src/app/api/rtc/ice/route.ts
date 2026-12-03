@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { logger } from "@/lib/logger";
 import { requireAuth } from "@/lib/auth";
 import { handleAuthError, jsonError } from "@/lib/api-helpers";
-import { buildIceServers } from "@/lib/rtc-ice";
+import { buildIceServers, fetchMeteredIceServers, STUN_SERVERS } from "@/lib/rtc-ice";
 
 /**
  * GET /api/rtc/ice
@@ -14,6 +14,17 @@ import { buildIceServers } from "@/lib/rtc-ice";
 export async function GET() {
   try {
     const user = await requireAuth();
+
+    // A configured TURN provider wins: without a relay, students behind
+    // carrier-grade NAT never receive the video at all.
+    const metered = await fetchMeteredIceServers(process.env);
+    if (metered) {
+      return NextResponse.json(
+        { iceServers: [...STUN_SERVERS, ...metered], expiresIn: 3600 },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     const { iceServers, expiresIn } = buildIceServers(process.env, user.id);
 
     return NextResponse.json(
