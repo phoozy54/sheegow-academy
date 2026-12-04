@@ -7,7 +7,6 @@ import android.webkit.PermissionRequest;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
 
 import androidx.activity.OnBackPressedCallback;
 
@@ -34,14 +33,12 @@ public class MainActivity extends BridgeActivity {
     private static final String LIVE_ORIGIN = "https://www.sheegowacademy.com";
 
     /** Bundled page shown when the live host is unreachable. */
-    private static final String OFFLINE_PAGE = "file:///android_asset/public/offline.html";
+    private static final String OFFLINE_PAGE = "https://localhost/offline.html";
 
-    /** True for the errors that mean "no usable connection", not "bad page". */
-    private static boolean isConnectivityError(int errorCode) {
-        return errorCode == WebViewClient.ERROR_HOST_LOOKUP
-                || errorCode == WebViewClient.ERROR_CONNECT
-                || errorCode == WebViewClient.ERROR_TIMEOUT
-                || errorCode == WebViewClient.ERROR_IO;
+    /** Replace Chromium's error screen with the offline page, once the current load settles. */
+    private static void showOfflinePage(WebView view) {
+        view.stopLoading();
+        view.post(() -> view.loadUrl(OFFLINE_PAGE));
     }
 
     /**
@@ -78,16 +75,39 @@ public class MainActivity extends BridgeActivity {
         webView.setWebChromeClient(new SheegowWebChromeClient(bridge));
 
         // When the live host cannot be reached, show the bundled offline page
-        // instead of Chromium's raw error screen. Only a failed main frame
-        // counts: a broken image must never replace the page the user is on.
+        // instead of Chromium's raw error screen. Any failed main-frame load
+        // counts (Chromium reports "no internet" under several codes, and an
+        // error page is never useful to the student), while a broken image is
+        // left alone. stopLoading + post, because WebView replaces a loadUrl()
+        // issued straight from onReceivedError with its own error page.
         webView.setWebViewClient(new com.getcapacitor.BridgeWebViewClient(bridge) {
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame() && isConnectivityError(error.getErrorCode())) {
-                    view.loadUrl(OFFLINE_PAGE);
+                if (request.isForMainFrame()) {
+                    showOfflinePage(view);
                     return;
                 }
                 super.onReceivedError(view, request, error);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                // Older WebView versions report a main-frame failure only here.
+                if (failingUrl != null && failingUrl.startsWith(LIVE_ORIGIN)) {
+                    showOfflinePage(view);
+                    return;
+                }
+                super.onReceivedError(view, errorCode, description, failingUrl);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                // Safety net: if the error page won the race, replace it.
+                if (url != null && url.startsWith("chrome-error://")) {
+                    showOfflinePage(view);
+                    return;
+                }
+                super.onPageFinished(view, url);
             }
         });
 

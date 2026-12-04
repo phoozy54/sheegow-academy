@@ -1,5 +1,5 @@
 import { createServer } from 'http'
-import { createHmac, timingSafeEqual } from 'crypto'
+import { createHash, createHmac, timingSafeEqual } from 'crypto'
 import { Server } from 'socket.io'
 
 // ============================================================================
@@ -101,7 +101,67 @@ function verifySocketToken(token: unknown): SocketIdentity | null {
 }
 
 if (isProduction && !JWT_SECRET) {
-  console.error('[security] JWT_SECRET is not set — signaling connections will be rejected')
+  console.warn(
+    '[security] JWT_SECRET is not set — tokens will be verified by the app at ' +
+      `${process.env.SOCKET_VERIFY_URL?.trim() || 'https://www.sheegowacademy.com/api/socket/verify'}`
+  )
+}
+
+// ----------------------------------------------------------------------------
+// App-verified tokens
+// ----------------------------------------------------------------------------
+// The service used to depend on a second copy of JWT_SECRET. When that copy
+// drifted from the Next.js app's secret every handshake was rejected and every
+// live class silently lost video and chat. Verification now belongs to the app
+// that mints the token; the service only caches the answer.
+const VERIFY_URL =
+  process.env.SOCKET_VERIFY_URL?.trim() || 'https://www.sheegowacademy.com/api/socket/verify'
+
+const remoteIdentityCache = new Map<
+  string,
+  { identity: SocketIdentity; expiresAt: number }
+>()
+
+function tokenKey(token: string) {
+  return createHash('sha256').update(token).digest('hex')
+}
+
+async function verifyWithApp(token: unknown): Promise<SocketIdentity | null> {
+  if (typeof token !== 'string' || token.length < 20) return null
+  const key = tokenKey(token)
+  const cached = remoteIdentityCache.get(key)
+  if (cached && cached.expiresAt > Date.now()) return cached.identity
+  try {
+    const res = await fetch(VERIFY_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ token }),
+      signal:
+        typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(4000) : undefined,
+    })
+    if (!res.ok) return null
+    const data = (await res.json()) as { identity?: SocketIdentity }
+    const identity = data?.identity
+    if (!identity?.userId || !identity.classId) return null
+    const exp =
+      typeof identity.exp === 'number' ? identity.exp : Math.floor(Date.now() / 1000) + 60
+    if (exp * 1000 <= Date.now()) return null
+    const verified: SocketIdentity = {
+      ...identity,
+      canBroadcast: identity.canBroadcast === true,
+      canShareScreen: identity.canShareScreen === true,
+      exp,
+    }
+    remoteIdentityCache.set(key, {
+      identity: verified,
+      // Revalidate within a minute, but never rely on it past its own expiry.
+      expiresAt: Math.min(exp * 1000, Date.now() + 60_000),
+    })
+    if (remoteIdentityCache.size > 5000) remoteIdentityCache.clear()
+    return verified
+  } catch {
+    return null
+  }
 }
 
 const httpServer = createServer((req, res) => {
@@ -136,14 +196,18 @@ const io = new Server(httpServer, {
   pingInterval: 25000,
 })
 
-// Authenticate the handshake. A missing secret never opens the service up.
-io.use((socket, next) => {
+// Authenticate the handshake. Identity comes from the class-scoped token minted
+// by the Next.js app: verified locally when this service holds the same secret,
+// otherwise verified by the app itself. A missing secret never opens the
+// service up.
+io.use(async (socket, next) => {
   if (allowAnonymousDev) {
     socket.data.identity = null
     next()
     return
   }
-  const identity = verifySocketToken(socket.handshake.auth?.token)
+  const token = socket.handshake.auth?.token
+  const identity = verifySocketToken(token) ?? (await verifyWithApp(token))
   if (!identity) {
     next(new Error('unauthorized'))
     return

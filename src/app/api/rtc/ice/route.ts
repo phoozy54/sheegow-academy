@@ -1,53 +1,34 @@
-import { createHmac } from "crypto";
 import { NextResponse } from "next/server";
 import { logger } from "@/lib/logger";
 import { requireAuth } from "@/lib/auth";
 import { handleAuthError, jsonError } from "@/lib/api-helpers";
-
-const STUN_SERVERS = [
-  { urls: "stun:stun.l.google.com:19302" },
-  { urls: "stun:stun1.l.google.com:19302" },
-  { urls: "stun:global.stun.twilio.com:3478" },
-];
-
-const TURN_TTL_SECONDS = 300;
+import { buildIceServers, fetchMeteredIceServers, meteredStatus, STUN_SERVERS } from "@/lib/rtc-ice";
 
 /**
  * GET /api/rtc/ice
  * Return ICE servers for WebRTC. Public STUN servers are always available.
- * When a TURN server is configured, short-lived coturn REST credentials are
- * minted per authenticated user instead of shipping a permanent secret to the
+ * When a TURN provider is configured, its short-lived credentials are minted
+ * server-side per authenticated user; a permanent secret never reaches the
  * browser.
  */
 export async function GET() {
   try {
     const user = await requireAuth();
-    const turnUrl = process.env.TURN_URL?.trim();
-    const turnSecret = process.env.TURN_SECRET?.trim();
 
-    if (!turnUrl || !turnSecret) {
+    // A configured TURN provider wins: without a relay, students behind
+    // carrier-grade NAT never receive the video at all.
+    const metered = await fetchMeteredIceServers(process.env);
+    if (metered) {
       return NextResponse.json(
-        { iceServers: STUN_SERVERS, expiresIn: 3600 },
+        { iceServers: [...STUN_SERVERS, ...metered], expiresIn: 7200, metered: meteredStatus() },
         { headers: { "Cache-Control": "no-store" } }
       );
     }
 
-    // coturn REST API: username = "<unix-expiry>:<user-id>",
-    // credential = base64(HMAC-SHA1(shared-secret, username)).
-    const expiry = Math.floor(Date.now() / 1000) + TURN_TTL_SECONDS;
-    const username = `${expiry}:${user.id}`;
-    const credential = createHmac("sha1", turnSecret)
-      .update(username)
-      .digest("base64");
+    const { iceServers, expiresIn } = buildIceServers(process.env, user.id);
 
     return NextResponse.json(
-      {
-        iceServers: [
-          ...STUN_SERVERS,
-          { urls: turnUrl, username, credential },
-        ],
-        expiresIn: TURN_TTL_SECONDS,
-      },
+      { iceServers, expiresIn, metered: meteredStatus() },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (e) {

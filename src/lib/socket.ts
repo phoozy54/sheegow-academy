@@ -8,6 +8,21 @@ let tokenTimer: ReturnType<typeof setInterval> | null = null;
 let authPending: Promise<boolean> | null = null;
 let currentClassId: string | null = null;
 let currentMode: "host" | "viewer" | undefined = undefined;
+let recoveryAttempts = 0;
+let recoveryTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** Signaling state surfaced to the room so a dead socket is never silent. */
+export type SocketStatus =
+  | { state: "connected" }
+  | { state: "retrying"; reason: string }
+  | { state: "failed"; reason: string };
+
+const MAX_RECOVERY_ATTEMPTS = 5;
+
+function emitStatus(status: SocketStatus) {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent("sheegow:socket-status", { detail: status }));
+}
 
 /**
  * Default production chat service (same URL used in DEPLOYMENT.md).
@@ -21,34 +36,43 @@ async function fetchSocketToken(
   classId: string | null,
   mode?: "host" | "viewer"
 ): Promise<string | null> {
-  try {
-    const params = new URLSearchParams();
-    if (classId) params.set("classId", classId);
-    if (mode) params.set("mode", mode);
-    const query = params.toString() ? `?${params.toString()}` : "";
-    const res = await fetch(`/api/socket/token${query}`, {
-      credentials: "include",
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      const data = (await res.json().catch(() => null)) as { error?: string } | null;
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(
-          new CustomEvent("sheegow:socket-auth-error", {
-            detail: {
-              message: data?.error || "You are not allowed to join this class.",
-              status: res.status,
-            },
-          })
-        );
+  const params = new URLSearchParams();
+  if (classId) params.set("classId", classId);
+  if (mode) params.set("mode", mode);
+  const query = params.toString() ? `?${params.toString()}` : "";
+
+  // A transient 5xx or a dropped request must not leave the class permanently
+  // silent; a decision the server made (4xx) is final and is surfaced.
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const res = await fetch(`/api/socket/token${query}`, {
+        credentials: "include",
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const data = (await res.json().catch(() => null)) as { token?: string } | null;
+        return typeof data?.token === "string" ? data.token : null;
       }
-      return null;
+      if (res.status < 500) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(
+            new CustomEvent("sheegow:socket-auth-error", {
+              detail: {
+                message: data?.error || "You are not allowed to join this class.",
+                status: res.status,
+              },
+            })
+          );
+        }
+        return null;
+      }
+    } catch {
+      /* network hiccup — retry below */
     }
-    const data = (await res.json().catch(() => null)) as { token?: string } | null;
-    return typeof data?.token === "string" ? data.token : null;
-  } catch {
-    return null;
+    await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
   }
+  return null;
 }
 
 /**
@@ -78,6 +102,35 @@ async function authenticateAndConnect(s: Socket, isProd: boolean) {
   } finally {
     authPending = null;
   }
+}
+
+/**
+ * Re-arm a socket that will not retry on its own. Socket.io stops after its
+ * reconnection budget, and a token rejected during the handshake is never
+ * retried at all, so a class that loses signaling used to stay dead until a
+ * full page reload. Bounded, so a real outage ends as a visible "failed".
+ */
+async function recoverSignaling(s: Socket, reason: string, immediate = false) {
+  if (recoveryTimer) return;
+  if (recoveryAttempts >= MAX_RECOVERY_ATTEMPTS) {
+    emitStatus({ state: "failed", reason });
+    return;
+  }
+  recoveryAttempts += 1;
+  if (!immediate) emitStatus({ state: "retrying", reason });
+  const delay = immediate
+    ? 0
+    : Math.min(30_000, 1_000 * 2 ** (recoveryAttempts - 1));
+  recoveryTimer = setTimeout(async () => {
+    recoveryTimer = null;
+    const token = await fetchSocketToken(currentClassId, currentMode);
+    if (!token) {
+      void recoverSignaling(s, "token");
+      return;
+    }
+    s.auth = { token };
+    s.connect();
+  }, delay);
 }
 
 /**
@@ -127,6 +180,7 @@ export function getSocket(classId?: string, mode?: "host" | "viewer"): Socket {
 
     socket = io(target, {
       transports: ["websocket", "polling"],
+      tryAllTransports: true,
       autoConnect: false,
       reconnection: true,
       reconnectionAttempts: 10,
@@ -135,7 +189,38 @@ export function getSocket(classId?: string, mode?: "host" | "viewer"): Socket {
       timeout: 20000,
     });
 
-    void authenticateAndConnect(socket, isProd);
+    const created = socket;
+    created.on("connect", () => {
+      recoveryAttempts = 0;
+      if (recoveryTimer) {
+        clearTimeout(recoveryTimer);
+        recoveryTimer = null;
+      }
+      emitStatus({ state: "connected" });
+    });
+    created.on("connect_error", (error: Error) => {
+      void recoverSignaling(created, error?.message || "handshake");
+    });
+    // The server disconnects a socket when its 5-minute token expires, and
+    // socket.io never retries a server-initiated disconnect — the class used to
+    // lose video and chat exactly five minutes in, permanently.
+    created.on("disconnect", (reason: string) => {
+      if (reason === "io server disconnect") {
+        void recoverSignaling(created, "token-expired", true);
+      }
+    });
+    created.io.on("reconnect_failed", () => {
+      void recoverSignaling(created, "reconnect");
+    });
+    if (typeof window !== "undefined") {
+      window.addEventListener("online", () => {
+        if (!created.connected) void recoverSignaling(created, "offline");
+      });
+    }
+
+    void authenticateAndConnect(created, isProd).then((ok) => {
+      if (!ok && !created.connected) void recoverSignaling(created, "token");
+    });
 
     // Keep a fresh token in `socket.auth` so every reconnect is authorized.
     if (!tokenTimer && typeof window !== "undefined") {
@@ -159,6 +244,11 @@ export function useSocket() {
 }
 
 export function disconnectSocket() {
+  if (recoveryTimer) {
+    clearTimeout(recoveryTimer);
+    recoveryTimer = null;
+  }
+  recoveryAttempts = 0;
   if (socket) {
     socket.disconnect();
     socket = null;

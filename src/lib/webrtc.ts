@@ -109,7 +109,28 @@ export class LiveStreamManager {
     this.socket.on("webrtc-offer", this.onOffer);
     this.socket.on("webrtc-answer", this.onAnswer);
     this.socket.on("webrtc-ice", this.onIce);
+    this.socket.on("connect", this.onSignalingConnected);
   }
+
+  /**
+   * Host: the signaling socket reconnects every few minutes (the class token
+   * is short-lived and the server drops the host entry on disconnect). Without
+   * re-announcing, the teacher keeps seeing his own preview while every student
+   * waits for a stream that no longer exists.
+   */
+  private onSignalingConnected = () => {
+    if (this.mode !== "host" || !this.broadcasting) return;
+    // The server dropped this host when the socket died, so every viewer was
+    // told the broadcast ended and closed its side. Old peer connections are
+    // now one-sided: close them and announce again to build fresh ones.
+    this.peers.forEach((_pc, id) => this.closePeer(id));
+    this.pendingIce.clear();
+    this.emitWhenConnected("broadcast-start", {
+      classId: this.classId,
+      userId: this.userId,
+      userName: this.userName,
+    });
+  };
 
   get isBroadcasting() {
     return this.broadcasting;
@@ -312,6 +333,7 @@ export class LiveStreamManager {
     this.socket.off("webrtc-offer", this.onOffer);
     this.socket.off("webrtc-answer", this.onAnswer);
     this.socket.off("webrtc-ice", this.onIce);
+    this.socket.off("connect", this.onSignalingConnected);
     this.stopBroadcast();
   }
 

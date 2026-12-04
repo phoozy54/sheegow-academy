@@ -107,6 +107,10 @@ export function LiveRoomView({ classId }: { classId: string }) {
   const [chatInput, setChatInput] = useState("");
   const [sending, setSending] = useState(false);
   const [socketConnected, setSocketConnected] = useState(false);
+  // "retrying" while the client re-arms signaling, "failed" once it gives up.
+  const [signalIssue, setSignalIssue] = useState<"retrying" | "failed" | null>(
+    null
+  );
 
   // Video controls
   const [micOn, setMicOn] = useState(true);
@@ -134,14 +138,24 @@ export function LiveRoomView({ classId }: { classId: string }) {
   const remoteVideoRef = useRef<HTMLVideoElement | null>(null);
 
   // Admin join-mode selector: "host" (broadcast) or "viewer" (observe as
-  // student). Non-admins skip the selector entirely.
+  // student). The assigned teacher is not asked — they are here to teach.
+  const isAssignedTeacher =
+    !!user && !!liveClass && user.id === liveClass.teacherId;
   const isEligibleForHost =
     !!user &&
     !!liveClass &&
-    (user.id === liveClass.teacherId ||
+    (isAssignedTeacher ||
       user.role === "admin" ||
       user.role === "super_admin");
   const [joinMode, setJoinMode] = useState<"host" | "viewer" | null>(null);
+
+  // A teacher who lands on the picker can choose "student" and leave the whole
+  // class without video, which is exactly what students then report. Only
+  // admins need the choice; an explicit switch in the room still wins.
+  useEffect(() => {
+    if (!isAssignedTeacher) return;
+    setJoinMode((current) => current ?? "host");
+  }, [isAssignedTeacher]);
 
   // Socket instance — created on mount, destroyed on unmount
   const socketRef = useRef<ReturnType<typeof getSocket> | null>(null);
@@ -220,6 +234,20 @@ export function LiveRoomView({ classId }: { classId: string }) {
     window.addEventListener("sheegow:socket-auth-error", onAccessError);
     return () =>
       window.removeEventListener("sheegow:socket-auth-error", onAccessError);
+  }, []);
+
+  /* ─── Signaling health — never leave a dead socket unexplained ─── */
+  useEffect(() => {
+    const onStatus = (event: Event) => {
+      const detail = (event as CustomEvent<{ state?: string }>).detail;
+      setSignalIssue(
+        detail?.state === "retrying" || detail?.state === "failed"
+          ? (detail.state as "retrying" | "failed")
+          : null
+      );
+    };
+    window.addEventListener("sheegow:socket-status", onStatus);
+    return () => window.removeEventListener("sheegow:socket-status", onStatus);
   }, []);
 
   const handleRequestTrial = async () => {
@@ -838,6 +866,17 @@ export function LiveRoomView({ classId }: { classId: string }) {
           </Badge>
         </div>
       </div>
+
+      {signalIssue && (
+        <div
+          role="status"
+          className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs font-medium text-amber-800"
+        >
+          {signalIssue === "failed"
+            ? t("liveRoom.signalFailed")
+            : t("liveRoom.signalRetrying")}
+        </div>
+      )}
 
       {/* ─── Main grid ──────────────────────────────────── */}
       <div

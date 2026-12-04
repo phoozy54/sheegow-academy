@@ -49,11 +49,18 @@ Deploy to production for free: **Vercel** (Next.js app) + **Neon** (Postgres dat
    | `DEMO_MODE` | `false` *(never enable mock payments in production)* |
    | `TURN_URL` | *(optional — coturn URL, e.g. `turn:turn.example.com:3478?transport=udp`)* |
    | `TURN_SECRET` | *(optional — coturn REST secret; short-lived credentials are minted server-side)* |
+   | `TURN_URLS` | *(optional — comma-separated TURN URLs for a static provider, e.g. `turn:relay.example.com:443?transport=tcp`)* |
+   | `TURN_USERNAME` | *(optional — static TURN username; used before `TURN_URL`/`TURN_SECRET`)* |
+   | `TURN_CREDENTIAL` | *(optional — static TURN credential)* |
+   | `METERED_APP` | *(optional — Metered subdomain, defaults to `sheegowacademy.metered.live`)* |
+   | `METERED_API_KEY` | *(optional — Metered TURN API key; read server-side only, relay credentials are fetched per request)* |
 
 > **Security:** `JWT_SECRET` and `JWT_REFRESH_SECRET` are required in production —
 > the app fails closed without them. `TURN_SECRET` must never use a `NEXT_PUBLIC_`
-> prefix because those values are bundled into browser JavaScript. Also set the
-> **same** `JWT_SECRET` on the chat service in Step 4.
+> prefix because those values are bundled into browser JavaScript. The chat
+> service no longer needs a copy of `JWT_SECRET`: it verifies each class token
+> through `/api/socket/verify` on this app, so a rotated secret cannot silently
+> kill live classes.
 
 5. Click **Deploy** — wait ~3 min. It will build and deploy.
 6. You'll get a URL like `https://sheegow-academy-xxx.vercel.app`. **Save this.**
