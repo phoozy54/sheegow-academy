@@ -52,7 +52,10 @@ export async function POST(req: Request) {
       return jsonError("Message too long (max 1000 characters)", 400);
     }
 
-    const apiKey = process.env.DEEPSEEK_API_KEY?.trim();
+    const apiKey = (
+      process.env.DEEPSEEK_API_KEY ||
+      process.env.deepseek_api_key
+    )?.trim();
     if (!apiKey) {
       return NextResponse.json({
         reply:
