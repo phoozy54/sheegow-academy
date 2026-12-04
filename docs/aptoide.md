@@ -46,7 +46,7 @@ Enrolment and payment are handled on sheegowacademy.com.
 
 ## Steps
 
-1. Sign in at **dashboard.aptoide.com** (free; email or GitHub).
+1. Sign in at **connect.aptoide.com** (free; email or GitHub). Note: `dashboard.aptoide.com` is unreachable from this network — `connect.aptoide.com` is the working portal.
 2. **Add app** → upload `sheegow-academy-1.0.1.apk`.
 3. Fill the listing copy, upload the icon and two screenshots.
 4. Select category **Education** and the countries (all, or Somalia + diaspora).
