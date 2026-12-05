@@ -21,7 +21,7 @@ export function HomeAppSection() {
   if (isNative) return null;
 
   return (
-    <section className="bg-white py-16 dark:bg-[#0B1220] sm:py-20">
+    <section id="download-app" className="scroll-mt-24 bg-white py-16 dark:bg-[#0B1220] sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#4338CA] via-[#4F46E5] to-[#7C3AED] p-8 shadow-[0_30px_80px_-30px_rgba(79,70,229,0.55)] sm:p-12 lg:p-16">
           <div
