@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { X, Send, PhoneCall, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +15,7 @@ interface Message {
 
 export function SupportChatWidget() {
   const { locale } = useI18n();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -103,6 +105,10 @@ export function SupportChatWidget() {
     }
   };
 
+  // Support is a landing-page invitation. Inside the dashboard, a live class
+  // or checkout it would only cover the lesson the student is attending.
+  if (pathname !== "/") return null;
+
   return (
     <div className="fixed bottom-4 right-4 z-[90] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {/* Floating Chat Trigger Button / Window */}
@@ -112,14 +118,14 @@ export function SupportChatWidget() {
             setIsOpen(true);
           }}
           size="lg"
-          className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 p-0 text-white shadow-[0_12px_30px_-8px_rgba(79,70,229,0.75)] ring-1 ring-inset ring-white/10 transition-all duration-300 hover:scale-105 hover:shadow-[0_16px_36px_-8px_rgba(79,70,229,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 p-0 text-white shadow-[0_12px_30px_-8px_rgba(79,70,229,0.75)] ring-1 ring-inset ring-white/10 transition-all duration-300 hover:scale-105 hover:shadow-[0_16px_36px_-8px_rgba(79,70,229,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           aria-label={locale === "so" ? "Fur Sheegow Assistant" : "Open Sheegow Assistant"}
         >
           <span
             aria-hidden
             className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_60%)]"
           />
-          <Sparkles className="relative h-6 w-6 transition-transform duration-300 group-hover:rotate-12" />
+          <Sparkles className="relative h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
         </Button>
       ) : (
         <div ref={panelRef} className="flex h-[min(480px,calc(100dvh-8rem))] w-[min(360px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300">
