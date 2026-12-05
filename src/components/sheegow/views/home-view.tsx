@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Award, Mic, UserRoundCheck } from "lucide-react";
 import { Testimonials } from "@/components/sheegow/testimonials";
 import { LiveClassGuide } from "@/components/sheegow/live-class-guide";
+import { HomeAppSection } from "@/components/sheegow/views/home-app-section";
 
 /** Canonical courses URL — the local /courses route needs a live database. */
 const COURSES_URL = "https://www.sheegowacademy.com/courses";
@@ -216,6 +217,9 @@ export function HomeView() {
 
       {/* ─── LIVE CLASS GUIDE & REQUIREMENTS ────────── */}
       <LiveClassGuide />
+
+      {/* ─── APP DOWNLOAD ──────────────────────────── */}
+      <HomeAppSection />
 
       {/* ─── FINAL INVITATION ──────────────────────── */}
       <section className="bg-[#101828] py-14 dark:bg-[#070B14]">
