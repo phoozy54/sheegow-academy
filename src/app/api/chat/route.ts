@@ -3,6 +3,7 @@ import { logger } from "@/lib/logger";
 import { jsonError, safeBodyChecked, limitRequest } from "@/lib/api-helpers";
 import { clientIp } from "@/lib/rate-limit";
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/whatsapp";
+import { answerFromKnowledge, resolveLocale } from "@/lib/support-kb";
 
 interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -12,6 +13,7 @@ interface ChatMessage {
 interface ChatBody {
   messages?: ChatMessage[];
   message?: string;
+  locale?: string;
 }
 
 const SYSTEM_PROMPT = `You are the official AI support assistant for SHEEGOW ACADEMY (sheegowacademy.com), a premier live English speaking academy founded by Ciise Mohamed Sheeq (SHEEGOW), an English expert with 15 years of teaching experience.
@@ -52,15 +54,20 @@ export async function POST(req: Request) {
       return jsonError("Message too long (max 1000 characters)", 400);
     }
 
+    const locale = resolveLocale(body.locale, userMessage);
+    // Deterministic answers, used whenever the AI cannot answer: a visitor
+    // should still get courses, prices, enrolment and contact, not "offline".
+    const knowledge = answerFromKnowledge(userMessage, locale);
+
     const apiKey = (
       process.env.DEEPSEEK_API_KEY ||
       process.env.deepseek_api_key
     )?.trim();
     if (!apiKey) {
       return NextResponse.json({
-        reply:
-          `Our AI assistant is temporarily offline. Please reach us directly on WhatsApp at ${WHATSAPP_DISPLAY} for instant support with your English classes!`,
+        reply: knowledge.reply,
         fallbackWhatsApp: WHATSAPP_URL,
+        source: "knowledge",
       });
     }
 
@@ -97,9 +104,9 @@ export async function POST(req: Request) {
         null,
       );
       return NextResponse.json({
-        reply:
-          `We are experiencing high traffic. Please contact us on WhatsApp at ${WHATSAPP_DISPLAY} for quick assistance!`,
+        reply: knowledge.reply,
         fallbackWhatsApp: WHATSAPP_URL,
+        source: "knowledge",
       });
     }
 
@@ -118,9 +125,11 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     logger.error("[api/chat]", "chat error", e);
+    const fallback = answerFromKnowledge("", "en");
     return NextResponse.json({
-      reply: `Please contact us on WhatsApp at ${WHATSAPP_DISPLAY} for assistance.`,
+      reply: fallback.reply,
       fallbackWhatsApp: WHATSAPP_URL,
+      source: "knowledge",
     });
   }
 }

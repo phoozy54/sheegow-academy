@@ -51,6 +51,7 @@ export function SupportChatWidget() {
         body: JSON.stringify({
           messages: [...messages, userMsg],
           message: text,
+          locale,
         }),
       });
       const data = await res.json();
