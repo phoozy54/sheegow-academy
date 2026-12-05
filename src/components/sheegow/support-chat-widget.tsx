@@ -27,12 +27,33 @@ export function SupportChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, isOpen]);
+
+  // Tapping anywhere outside the panel (or pressing Escape) closes it.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (panelRef.current && target && !panelRef.current.contains(target)) {
+        setIsOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
 
   const handleSend = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -83,7 +104,7 @@ export function SupportChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[90] flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-[90] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {/* Floating Chat Trigger Button / Window */}
       {!isOpen ? (
         <Button
@@ -101,17 +122,19 @@ export function SupportChatWidget() {
           <Sparkles className="relative h-6 w-6 transition-transform duration-300 group-hover:rotate-12" />
         </Button>
       ) : (
-        <div className="flex flex-col h-[520px] w-[365px] sm:w-[400px] rounded-2xl border bg-card text-card-foreground shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div ref={panelRef} className="flex h-[min(480px,calc(100dvh-8rem))] w-[min(360px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300">
           {/* Header */}
-          <div className="flex items-center justify-between border-b bg-primary px-4 py-3 text-primary-foreground">
+          <div className="flex items-center justify-between border-b border-indigo-700/40 bg-indigo-600 px-4 py-3 text-white dark:border-white/10 dark:bg-indigo-600">
             <div className="flex items-center gap-2.5">
               <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
                 <Sparkles className="h-5 w-5 text-amber-300" />
               </div>
               <div>
-                <h3 className="font-bold text-sm leading-tight">Sheegow Assistant</h3>
-                <p className="text-[11px] text-white/85 flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                <h3 className="text-sm font-bold leading-tight text-white">
+                  Sheegow Assistant
+                </h3>
+                <p className="flex items-center gap-1.5 text-[11px] text-white/85">
+                  <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
                   {locale === "so" ? "Online · Wuu jawaabayaa" : "Online · AI Support"}
                 </p>
               </div>
@@ -120,14 +143,14 @@ export function SupportChatWidget() {
               variant="ghost"
               size="icon"
               onClick={() => setIsOpen(false)}
-              className="h-8 w-8 rounded-full text-primary-foreground hover:bg-white/20"
+              className="h-8 w-8 rounded-full text-white hover:bg-white/20 hover:text-white"
             >
               <X className="h-4 w-4" />
             </Button>
           </div>
 
           {/* Messages */}
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-muted/30">
+          <div ref={scrollRef} className="flex-1 space-y-3.5 overflow-y-auto bg-muted/30 p-4 dark:bg-black/20">
             {messages.map((m, idx) => (
               <div
                 key={idx}
@@ -136,10 +159,10 @@ export function SupportChatWidget() {
                 }`}
               >
                 <div
-                  className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm shadow-sm leading-relaxed ${
+                  className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
                     m.role === "user"
-                      ? "bg-primary text-primary-foreground rounded-br-none"
-                      : "bg-card border text-card-foreground rounded-bl-none"
+                      ? "rounded-br-none bg-indigo-600 text-white"
+                      : "rounded-bl-none border bg-card text-card-foreground dark:border-white/10 dark:bg-white/[0.05]"
                   }`}
                 >
                   {m.content}
@@ -148,10 +171,10 @@ export function SupportChatWidget() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="bg-card border rounded-2xl rounded-bl-none px-4 py-3 text-sm shadow-sm flex items-center gap-1.5 text-muted-foreground">
-                  <span className="h-2 w-2 rounded-full bg-primary animate-bounce"></span>
-                  <span className="h-2 w-2 rounded-full bg-primary animate-bounce [animation-delay:0.2s]"></span>
-                  <span className="h-2 w-2 rounded-full bg-primary animate-bounce [animation-delay:0.4s]"></span>
+                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-none border bg-card px-4 py-3 text-sm text-muted-foreground shadow-sm dark:border-white/10 dark:bg-white/[0.05]">
+                  <span className="h-2 w-2 animate-bounce rounded-full bg-indigo-500"></span>
+                  <span className="h-2 w-2 animate-bounce rounded-full bg-indigo-500 [animation-delay:0.2s]"></span>
+                  <span className="h-2 w-2 animate-bounce rounded-full bg-indigo-500 [animation-delay:0.4s]"></span>
                 </div>
               </div>
             )}
