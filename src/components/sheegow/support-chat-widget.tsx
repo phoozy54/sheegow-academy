@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { MessageSquare, X, Send, Bot, PhoneCall, Sparkles } from "lucide-react";
+import { X, Send, PhoneCall, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useI18n } from "@/lib/i18n";
@@ -11,6 +11,9 @@ interface Message {
   role: "user" | "assistant";
   content: string;
 }
+
+/** Remembered per device so the greeting never repeats for a returning learner. */
+const GREETING_SEEN_KEY = "sheegow_assistant_greeted";
 
 export function SupportChatWidget() {
   const { locale } = useI18n();
@@ -30,10 +33,22 @@ export function SupportChatWidget() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Show greeting bubble automatically after 1.5 seconds on landing
+    // One greeting per visitor, and only after they have had time to look
+    // around: a returning learner must never be interrupted by it again.
+    if (typeof window === "undefined") return;
+    try {
+      if (window.localStorage.getItem(GREETING_SEEN_KEY)) return;
+    } catch {
+      return;
+    }
     const timer = setTimeout(() => {
       setShowGreeting(true);
-    }, 1500);
+      try {
+        window.localStorage.setItem(GREETING_SEEN_KEY, "1");
+      } catch {
+        /* private mode — the bubble simply stays silent next time */
+      }
+    }, 12000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -92,31 +107,38 @@ export function SupportChatWidget() {
 
   return (
     <div className="fixed bottom-6 right-6 z-[90] flex flex-col items-end gap-3">
-      {/* Automatic Greeting Popup Bubble */}
+      {/* First-visit greeting — shown once per device, never again */}
       {!isOpen && showGreeting && (
-        <div className="relative max-w-xs rounded-2xl border bg-card p-4 shadow-xl text-card-foreground animate-in fade-in slide-in-from-bottom-3 duration-500">
+        <div className="relative max-w-[17rem] overflow-hidden rounded-2xl border border-indigo-100 bg-card p-4 pr-8 text-card-foreground shadow-[0_20px_50px_-20px_rgba(79,70,229,0.45)] animate-in fade-in slide-in-from-bottom-3 duration-500 dark:border-indigo-900/60">
           <button
             onClick={() => setShowGreeting(false)}
-            className="absolute -top-2 -left-2 flex h-5 w-5 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-destructive hover:text-destructive-foreground transition-colors"
+            className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             aria-label="Close greeting"
           >
-            <X className="h-3 w-3" />
+            <X className="h-3.5 w-3.5" />
           </button>
           <div
             onClick={() => {
               setIsOpen(true);
               setShowGreeting(false);
             }}
-            className="cursor-pointer space-y-1"
+            className="flex cursor-pointer items-start gap-3"
           >
-            <div className="flex items-center gap-2 font-bold text-xs text-primary">
-              <Sparkles className="h-3.5 w-3.5" /> Sheegow Assistant
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm">
+              <Sparkles className="h-4 w-4" />
+            </span>
+            <div className="space-y-0.5">
+              <p className="text-[13px] font-bold text-foreground">
+                Sheegow Assistant
+              </p>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {locale === "so"
+                  ? "Asc! Ma u baahan tahay caawimo ku saabsan koorsooyinka English-ka?"
+                  : locale === "ar"
+                    ? "مرحباً! هل تحتاج مساعدة في دورات اللغة الإنجليزية؟"
+                    : "Hello! Need help with our live English classes?"}
+              </p>
             </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {locale === "so"
-                ? "Asc! Ma u baahan tahay caawimo ku saabsan koorsooyinka English-ka? 👋"
-                : "Hello! Need help with our live English classes? 👋"}
-            </p>
           </div>
         </div>
       )}
@@ -129,14 +151,14 @@ export function SupportChatWidget() {
             setShowGreeting(false);
           }}
           size="lg"
-          className="h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-2xl hover:scale-105 transition-transform flex items-center justify-center p-0"
-          aria-label="Open AI Support Chat"
+          className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 p-0 text-white shadow-[0_12px_30px_-8px_rgba(79,70,229,0.75)] ring-1 ring-inset ring-white/10 transition-all duration-300 hover:scale-105 hover:shadow-[0_16px_36px_-8px_rgba(79,70,229,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          aria-label={locale === "so" ? "Fur Sheegow Assistant" : "Open Sheegow Assistant"}
         >
-          <Bot className="h-7 w-7" />
-          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500"></span>
-          </span>
+          <span
+            aria-hidden
+            className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_60%)]"
+          />
+          <Sparkles className="relative h-6 w-6 transition-transform duration-300 group-hover:rotate-12" />
         </Button>
       ) : (
         <div className="flex flex-col h-[520px] w-[365px] sm:w-[400px] rounded-2xl border bg-card text-card-foreground shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
