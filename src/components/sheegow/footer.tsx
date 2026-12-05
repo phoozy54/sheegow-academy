@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { LogoImage } from "./logo-image";
+import { useCapacitorPlatform } from "@/lib/capacitor-platform";
 
 type FooterLink = {
   labelKey: string;
@@ -24,6 +25,7 @@ type FooterLink = {
 export function Footer() {
   const { openAuthModal } = useStore();
   const t = useT();
+  const { isNative } = useCapacitorPlatform();
 
   const learnLinks: FooterLink[] = [
     { labelKey: "footer.allCourses", href: "/courses" },
@@ -39,6 +41,8 @@ export function Footer() {
     { labelKey: "footer.terms", href: "/terms" },
     { labelKey: "footer.privacyPolicy", href: "/privacy" },
     { labelKey: "footer.deleteAccount", href: "/delete-account" },
+    // Pointless inside the installed app: the learner is already using it.
+    ...(isNative ? [] : [{ labelKey: "footer.downloadApp", href: "/download" }]),
   ];
 
   return (
