@@ -12,13 +12,9 @@ interface Message {
   content: string;
 }
 
-/** Remembered per device so the greeting never repeats for a returning learner. */
-const GREETING_SEEN_KEY = "sheegow_assistant_greeted";
-
 export function SupportChatWidget() {
   const { locale } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
-  const [showGreeting, setShowGreeting] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
@@ -31,26 +27,6 @@ export function SupportChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // One greeting per visitor, and only after they have had time to look
-    // around: a returning learner must never be interrupted by it again.
-    if (typeof window === "undefined") return;
-    try {
-      if (window.localStorage.getItem(GREETING_SEEN_KEY)) return;
-    } catch {
-      return;
-    }
-    const timer = setTimeout(() => {
-      setShowGreeting(true);
-      try {
-        window.localStorage.setItem(GREETING_SEEN_KEY, "1");
-      } catch {
-        /* private mode — the bubble simply stays silent next time */
-      }
-    }, 12000);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -107,48 +83,11 @@ export function SupportChatWidget() {
 
   return (
     <div className="fixed bottom-6 right-6 z-[90] flex flex-col items-end gap-3">
-      {/* First-visit greeting — shown once per device, never again */}
-      {!isOpen && showGreeting && (
-        <div className="relative max-w-[17rem] overflow-hidden rounded-2xl border border-indigo-100 bg-card p-4 pr-8 text-card-foreground shadow-[0_20px_50px_-20px_rgba(79,70,229,0.45)] animate-in fade-in slide-in-from-bottom-3 duration-500 dark:border-indigo-900/60">
-          <button
-            onClick={() => setShowGreeting(false)}
-            className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            aria-label="Close greeting"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-          <div
-            onClick={() => {
-              setIsOpen(true);
-              setShowGreeting(false);
-            }}
-            className="flex cursor-pointer items-start gap-3"
-          >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <div className="space-y-0.5">
-              <p className="text-[13px] font-bold text-foreground">
-                Sheegow Assistant
-              </p>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {locale === "so"
-                  ? "Asc! Ma u baahan tahay caawimo ku saabsan koorsooyinka English-ka?"
-                  : locale === "ar"
-                    ? "مرحباً! هل تحتاج مساعدة في دورات اللغة الإنجليزية؟"
-                    : "Hello! Need help with our live English classes?"}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Floating Chat Trigger Button / Window */}
       {!isOpen ? (
         <Button
           onClick={() => {
             setIsOpen(true);
-            setShowGreeting(false);
           }}
           size="lg"
           className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 p-0 text-white shadow-[0_12px_30px_-8px_rgba(79,70,229,0.75)] ring-1 ring-inset ring-white/10 transition-all duration-300 hover:scale-105 hover:shadow-[0_16px_36px_-8px_rgba(79,70,229,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
